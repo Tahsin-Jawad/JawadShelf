@@ -334,12 +334,12 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 109462
       },
       {
-        "id": "ch 5.html",
+        "id": "ch-5.html",
         "title": "Ch 5",
-        "filename": "ch 5.html",
+        "filename": "ch-5.html",
         "type": "HTML",
         "extension": "html",
-        "url": "/materials/CSE%20345/Others/ch%205.html",
+        "url": "/materials/CSE%20345/Others/ch-5.html",
         "sizeInBytes": 63691
       },
       {
@@ -395,6 +395,15 @@ export const generatedCourses: CourseData[] = [
         "extension": "html",
         "url": "/materials/CSE%20345/Others/CH-10.html",
         "sizeInBytes": 142155
+      },
+      {
+        "id": "Ch-11_Register_Assignment.html",
+        "title": "Ch 11 Register Assignment",
+        "filename": "Ch-11_Register_Assignment.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/CSE%20345/Others/Ch-11_Register_Assignment.html",
+        "sizeInBytes": 13298
       }
     ]
   },

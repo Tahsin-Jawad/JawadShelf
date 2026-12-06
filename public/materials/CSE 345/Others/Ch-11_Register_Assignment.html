@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DLD Chapter 11 – Shift Register Assignment</title>
+<style>
+@page{size:A4 landscape;margin:10mm}
+body{font-family:Georgia,serif;margin:0;background:#e9edf5;color:#1a1a2e}
+.pg{background:#fff;max-width:1000px;margin:16px auto;padding:20px 28px;box-shadow:0 2px 10px #0003;break-after:page}
+.hd{border-bottom:3px solid #1565c0;margin-bottom:12px;padding-bottom:6px}
+.hd h1{margin:0;font-size:24px;color:#0d3b78}.hd p{margin:3px 0;font-size:13px;color:#444}
+h2{background:linear-gradient(90deg,#1565c0,#5e35b1);color:#fff;padding:7px 14px;border-radius:6px;font-size:19px;margin:8px 0}
+h3{margin:10px 0 4px;color:#0d3b78;font-size:15px}
+.meta{font-size:13px;background:#f3f6fd;border-left:4px solid #1565c0;padding:6px 10px;margin:6px 0}
+svg{width:100%;height:auto;display:block;border:1px solid #cfd6e6;border-radius:4px;background:#fff}
+.w svg{max-width:900px}
+table{border-collapse:collapse;font:13px Arial;margin:8px 0}td,th{border:1px solid #9aa6c0;padding:3px 12px;text-align:center}th{background:#dfe7f8}
+.chip{display:inline-block;border:1px solid #1565c0;border-radius:4px;margin:2px;font:13px Arial;text-align:center;min-width:34px}.chip i{display:block;background:#dfe7f8;font-size:10px;font-style:normal}.chip b{padding:1px 6px}
+.ok{font:13px Arial;color:#1b5e20;background:#e8f5e9;padding:5px 10px;border-radius:4px}
+@media print{body{background:#fff}.pg{box-shadow:none;margin:0;padding:0}}
+</style></head><body><div id="root"></div>
+<script>
+const X=i=>120+(3-i)*190,Y0=140,C={d:'#1565c0',k:'#d32f2f',c:'#2e7d32',m:'#7b1fa2'};
+const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.z||14}" fill="${o.c||'#111'}" text-anchor="${o.a||'start'}" font-weight="${o.w||400}">${s}</text>`;
+const pl=(p,c,ar)=>`<polyline points="${p.map(q=>q.join()).join(' ')}" fill="none" stroke="${c}" stroke-width="2.2"${ar?' marker-end="url(#a)"':''}/>`;
+const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`;
+const DEF='<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9z" fill="context-stroke"/></marker></defs>';
+const svg=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">${DEF}${b}</svg>`;
+const st=a=>a.slice().reverse().join(''),B=s=>[...s].map(Number),E=(n,m)=>Array.from({length:m},(_,k)=>+(k<n));
+function ff(i){const x=X(i),y=Y0;return `<rect x="${x}" y="${y}" width="80" height="80" rx="3" fill="#fff8dc" stroke="#222" stroke-width="2.2"/>`+tx(x+8,y+25,'D'+i,{w:700})+tx(x+72,y+25,'Q'+i,{a:'end',w:700})+tx(x+42,y+46,'FF'+i,{a:'middle',c:'#555',z:13})+`<path d="M${x} ${y+53}L${x+12} ${y+59}L${x} ${y+65}" fill="none" stroke="#222" stroke-width="2"/><circle cx="${x-5}" cy="${y+59}" r="5" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="${x+40}" cy="${y+85}" r="5" fill="#fff" stroke="#222" stroke-width="2"/>`+tx(x+16,y+63,'CK',{z:11})+tx(x+40,y+75,'Cr',{a:'middle',z:11})}
+function circuit(c){const {t,d}=c,R=d=='R',yb=i=>Y0+(i%2?112:100),qx=i=>X(i)+80,yc=Y0+135,yr=Y0+160;let s='';
+ s+=tx(10,24,c.fig+' – 4-bit '+t+' '+(R?'right':'left')+'-shift register',{z:16,w:700})+tx(10,44,R?'Shift direction: FF3 → FF2 → FF1 → FF0  (Q(i) feeds D(i−1))':'Shift direction: FF0 → FF1 → FF2 → FF3  (Q(i) feeds D(i+1))',{z:12,c:'#555'});
+ for(let i=3;i>=0;i--){s+=ff(i)+pl([[X(i)-10,Y0+59],[X(i)-18,Y0+59],[X(i)-18,yc]],C.k)+dot(X(i)-18,yc,C.k)+pl([[X(i)+40,Y0+90],[X(i)+40,yr]],C.c)+dot(X(i)+40,yr,C.c)}
+ s+=pl([[50,yc],[X(0)-18,yc]],C.k)+tx(8,yc+5,'CK',{c:C.k,w:700})+pl([[50,yr],[X(0)+40,yr]],C.c)+tx(8,yr+5,'Cr',{c:C.c,w:700});
+ if(t!='PISO'){
+  if(R){for(let i=3;i>0;i--)s+=pl([[qx(i),160],[X(i-1),160]],C.d,1);
+   s+=pl([[50,160],[X(3),160]],C.d,1)+tx(8,148,'SI = D_R',{c:C.d,w:700});
+   s+=t=='SISO'?pl([[qx(0),160],[qx(0)+70,160]],C.d,1)+tx(qx(0)+70,148,'SO = Q_R',{a:'end',c:'#e65100',w:700}):pl([[qx(0),160],[qx(0)+14,160]],C.d)}
+  else{for(let i=0;i<3;i++)s+=pl([[qx(i),160],[qx(i)+14,160],[qx(i)+14,yb(i)],[X(i+1)-30,yb(i)],[X(i+1)-30,160],[X(i+1),160]],C.d,1);
+   s+=pl([[860,160],[860,yb(-1)],[X(0)-30,yb(-1)],[X(0)-30,160],[X(0),160]],C.d,1)+tx(860,148,'SI = D_L',{a:'end',c:C.d,w:700});
+   s+=t=='SISO'?pl([[qx(3),160],[qx(3)+14,160],[qx(3)+14,100]],C.d,1)+tx(qx(3)+22,88,'SO = Q_L',{a:'end',c:'#e65100',w:700}):pl([[qx(3),160],[qx(3)+14,160]],C.d)}
+  if(t=='SIPO')for(let i=0;i<4;i++)s+=dot(qx(i)+14,160,C.d)+pl([[qx(i)+14,160],[qx(i)+14,100]],C.d,1)+tx(qx(i)+14,88,'Q'+i,{a:'middle',w:700})
+ }else{
+  s+=pl([[X(3)-43,118],[X(0)-43,118]],C.m)+tx(X(0)-35,122,'M (1 = load, 0 = shift)',{c:C.m,w:700,z:13});
+  for(let i=3;i>=0;i--){const x=X(i);
+   s+=`<path d="M${x-60} 140L${x-26} 150V170L${x-60} 180Z" fill="#e8f5e9" stroke="#222" stroke-width="2"/>`+tx(x-57,157,'1',{z:11})+tx(x-57,177,'0',{z:11})+tx(x-38,168,'MUX',{z:9,c:'#555'})+pl([[x-26,160],[x,160]],C.d,1)+pl([[x-43,118],[x-43,146]],C.m)+dot(x-43,118,C.m)+pl([[x-68,85],[x-68,150],[x-60,150]],C.d,1)+tx(x-68,74,'P'+i,{a:'middle',w:700});
+   if(R?i==3:i==0)s+=pl([[x-84,170],[x-60,170]],C.d,1)+tx(x-98,174,'0',{c:C.d,w:700});
+   else if(R)s+=pl([[X(i+1)+80,160],[x-90,160],[x-90,170],[x-60,170]],C.d,1);
+   else s+=pl([[qx(i-1),160],[qx(i-1)+14,160],[qx(i-1)+14,yb(i-1)],[x-80,yb(i-1)],[x-80,170],[x-60,170]],C.d,1)}
+  s+=R?pl([[qx(0),160],[qx(0)+70,160]],C.d,1)+tx(qx(0)+70,148,'SO = Q_R',{a:'end',c:'#e65100',w:700}):pl([[qx(3),160],[qx(3)+14,160],[qx(3)+14,100]],C.d,1)+tx(qx(3)+22,88,'SO = Q_L',{a:'end',c:'#e65100',w:700})}
+ s+=tx(10,Y0+195,'Blue = data   Red = clock CK (bubble + triangle = falling-edge triggered)   Green = clear Cr (active-low)'+(t=='PISO'?'   Purple = mode M':''),{z:12,c:'#555'});
+ return svg(900,Y0+205,s)}
+function sim(c){const {t,d}=c,N=c.en.length;let q=[0,0,0,0];const h=[q.slice()];
+ for(let k=0;k<N;k++){if(c.en[k]){let n=q.slice();
+  if(t=='PISO'&&c.M[k])n=c.P.slice();
+  else{const si=t=='PISO'?0:c.SI[k];if(d=='R'){n[3]=si;n[2]=q[3];n[1]=q[2];n[0]=q[1]}else{n[0]=si;n[1]=q[0];n[2]=q[1];n[3]=q[2]}}
+  q=n}h.push(q.slice())}return h}
+function arrows(c,h){const {t,d}=c,R=d=='R',A=[];
+ c.en.forEach((e,k)=>{if(!e)return;
+  if(t=='PISO'&&c.M[k]){for(let i=3;i>=0;i--)A.push([k,'P'+i,'Q'+i,c.P[i],h[k+1][i]]);return}
+  const si=t=='PISO'?0:c.SI[k],q=h[k],ch=R?[['SI','Q3',si,3],['Q3','Q2',q[3],2],['Q2','Q1',q[2],1],['Q1','Q0',q[1],0]]:[['SI','Q0',si,0],['Q0','Q1',q[0],1],['Q1','Q2',q[1],2],['Q2','Q3',q[2],3]];
+  ch.forEach(([a,b,v,i])=>A.push([k,a,b,v,h[k+1][i]]))});return A}
+function wave(c,h){const {t,d}=c,N=c.en.length,x0=140,w=62,rh=46,top=40,R=d=='R',so=t=='SIPO'?-1:(R?0:3);
+ let rows=[['CK',C.k,0,'ck','CK']];
+ if(t=='PISO'){rows.push(['M (1=load)',C.m,c.M,'in','M']);for(let i=3;i>=0;i--)rows.push(['P'+i,C.d,Array(N).fill(c.P[i]),'in','P'+i])}
+ const si=['SI (D_'+d+')',C.d,c.SI,'in','SI'];if(t=='PISO'){si[0]='SI = 0 (fixed)';si[2]=Array(N).fill(0)}
+ if(R)rows.push(si);
+ for(let i=3;i>=0;i--)rows.push(['Q'+i+(i==so?' = SO':''),i==so?'#e65100':'#00695c',h.map(a=>a[i]),'out','Q'+i]);
+ if(!R)rows.push(si);
+ const idx={};rows.forEach((r,j)=>idx[r[4]]=j);
+ const W=x0+w*N+30,H=top+rows.length*rh+16,fd=c.en.indexOf(0);let b='',n=0;
+ for(let k=0;k<=N;k++)b+=`<line x1="${x0+w*k}" x2="${x0+w*k}" y1="${top-6}" y2="${H-10}" stroke="#e3e6ee"/>`;
+ for(let k=0;k<N;k++)if(c.en[k]){n++;const f=x0+w*k+w/2;b+=`<line x1="${f}" x2="${f}" y1="${top-6}" y2="${H-10}" stroke="#d32f2f" stroke-dasharray="4 3" opacity=".6"/>`+tx(f,top-14,'↓T'+n,{a:'middle',z:12,c:'#d32f2f',w:700})}
+ rows.forEach((r,j)=>{const y=top+j*rh,hi=y+8,lo=y+32,L=v=>v?hi:lo;let p,lab='';b+=tx(8,y+25,r[0],{c:r[1],w:700,z:13});
+  if(r[3]=='ck'){p=`M${x0} ${lo}`;for(let k=0;k<N;k++){const x=x0+w*k;p+=c.en[k]?`L${x} ${lo}L${x} ${hi}L${x+w/2} ${hi}L${x+w/2} ${lo}L${x+w} ${lo}`:`L${x+w} ${lo}`}
+   if(fd>=0)lab=tx(x0+w*(fd+(N-fd)/2),y+22,'clock stopped – read parallel',{a:'middle',z:11,c:'#d32f2f'})}
+  else{let sg=[];const v=r[2];
+   if(r[3]=='in')for(let k=0;k<N;k++)sg.push([x0+w*k,x0+w*(k+1),v[k]]);
+   else{sg.push([x0,x0+w/2,v[0]]);for(let k=0;k<N;k++)sg.push([x0+w*k+w/2,k==N-1?x0+w*N:x0+w*(k+1)+w/2,v[k+1]])}
+   p=`M${sg[0][0]} ${L(sg[0][2])}`;sg.forEach(([a,e,u],ix)=>{p+=`L${a} ${L(u)}L${e} ${L(u)}`;if(e-a>=30){const isi=r[4]=='SI';lab+=tx(r[3]=='in'?a+12:(a+e)/2,y+25,isi&&!c.en[ix]?'×':u,isi?{a:'middle',z:13,c:C.d,w:700}:{a:'middle',z:11,c:'#777'})}})}
+  b+=`<path d="${p}" fill="none" stroke="${r[1]}" stroke-width="2.4"/>`+lab});
+ arrows(c,h).forEach(([k,a,g,v])=>{const f=x0+w*k+w/2,lv=v?8:32;b+=`<line x1="${f-8}" y1="${top+idx[a]*rh+lv}" x2="${f+14}" y2="${top+idx[g]*rh+lv}" stroke="${v?'#d81b60':'#9e9e9e'}" stroke-width="${v?2.6:1.4}" marker-end="url(#a)"/>`});
+ return svg(W,H,b)}
+function seq(c){const n=c.en.reduce((a,b)=>a+b,0),dn=c.d=='R'?'downward (SI → Q3 → Q2 → Q1 → Q0)':'upward (SI → Q0 → Q1 → Q2 → Q3)';
+ const ch=(a,s=0)=>a.slice(s,n).map((v,j)=>`<span class="chip"><i>T${j+s+1}</i><b>${v}</b></span>`).join('');
+ const q=c.t=='PISO'?`<b>Mode input M</b> (T1…T${n}): ${ch(c.M)}<br><b>Parallel word</b> P3P2P1P0 = ${c.pw}, loaded at T1 (M = 1).<br><b>Serial input SI</b> (hard-wired 0, enters at shift pulses T2…T${n}): ${ch(Array(n).fill(0),1)}`:`<b>Complete serial input sequence</b> (T1…T${n}) = <b>${c.SI.slice(0,n).join('')}</b> &nbsp; ${ch(c.SI)}${n<c.en.length?`<br>After T${n} the clock is stopped, so the later SI values (×) are ignored.`:''}`;
+ return `<div class="meta">${q}<br><b>Reading the arrows:</b> each diagonal arrow starts at the bit held by the source (SI, P or Q) just before falling edge T<sub>k</sub> and ends at the destination Q after that edge. They run ${dn}${c.t=='PISO'?' while shifting, and P<sub>i</sub> → Q<sub>i</sub> at the load pulse T1':''}. <span style="color:#d81b60"><b>Pink = 1</b></span>, <span style="color:#757575"><b>grey = 0</b></span>.</div>`}
+function table(c,h){const {t,d}=c,R=d=='R';let n=0,r=`<tr><th>Pulse</th><th>${t=='PISO'?'Mode / data (SI=0)':'SI (D_'+d+')'}</th><th>Q3 Q2 Q1 Q0</th><th>${t=='SIPO'?'Parallel read':'SO = '+(R?'Q0':'Q3')}</th></tr><tr><td>init</td><td>–</td><td>${st(h[0]).split('').join(' ')}</td><td>–</td></tr>`;
+ c.en.forEach((e,k)=>{const s=h[k+1];if(e)n++;r+=`<tr><td>${e?'T'+n:'stopped'}</td><td>${t=='PISO'?(c.M[k]?'M=1 load '+c.pw:'M=0 shift, 0 in'):(e?c.SI[k]:'–')}</td><td>${st(s).split('').join(' ')}</td><td>${t=='SIPO'?(e?'–':st(s)):(R?s[0]:s[3])}</td></tr>`});
+ return `<table>${r}</table>`}
+const CF=[
+{t:'SISO',d:'R',fig:'Fig. 11.2/11.3',en:E(8,8),SI:B('10110000'),note:'SI = 1,0,1,1 then 0,0,0,0 (word 1101 entered LSB-first; first bit reaches Q0 = SO).',v:[[4,'1101'],[8,'0000']]},
+{t:'SISO',d:'L',fig:'Fig. 11.4',en:E(8,8),SI:B('10110000'),note:'SI = 1,0,1,1 then 0,0,0,0 (word 1011 entered MSB-first; first bit reaches Q3 = SO).',v:[[4,'1011'],[8,'0000']]},
+{t:'SIPO',d:'R',fig:'Fig. 11.6',en:E(4,6),SI:B('101100'),note:'SI = 1,0,1,1 in four pulses, then the clock is stopped and Q3..Q0 are read in parallel.',v:[[4,'1101']]},
+{t:'SIPO',d:'L',fig:'Fig. 11.7',en:E(4,6),SI:B('101100'),note:'SI = 1,0,1,1 in four pulses, then the clock is stopped and Q3..Q0 are read in parallel.',v:[[4,'1011']]},
+{t:'PISO',d:'R',fig:'Fig. 11.11',en:E(6,6),M:B('100000'),pw:'1011',note:'P3P2P1P0 = 1011. Pulse T1: M = 1 loads the word; T2–T6: M = 0, shift right, 0 enters FF3 (book: D_R = 0). SO = Q0 gives 1,1,0,1 (LSB first).',v:[[1,'1011'],[5,'0000']]},
+{t:'PISO',d:'L',fig:'Fig. 11.13',en:E(6,6),M:B('100000'),pw:'1011',note:'P3P2P1P0 = 1011. Pulse T1: M = 1 loads the word; T2–T6: M = 0, shift left, 0 enters FF0. SO = Q3 gives 1,0,1,1 (MSB first).',v:[[1,'1011'],[2,'0110'],[5,'0000']]}];
+const NM={SISO:'Serial-In Serial-Out',SIPO:'Serial-In Parallel-Out',PISO:'Parallel-In Serial-Out'};
+document.getElementById('root').innerHTML=CF.map((c,i)=>{if(c.pw)c.P=B(c.pw).reverse();const h=sim(c),A=arrows(c,h),ok=c.v.every(([k,s])=>st(h[k])==s)&&A.every(a=>a[3]==a[4]);
+ return `<section class="pg">${i?'':'<div class="hd"><h1>Digital Logic Design – Chapter 11: Registers</h1><p>Assignment: 4-bit SISO, SIPO and PISO shift registers (Right and Left) &nbsp;|&nbsp; Reference: Chapter 11 textbook (Figs. 11.2–11.13)</p><p>Name: ____________________ &nbsp; ID: ____________ &nbsp; East West University, CSE</p></div>'}
+<h2>Section ${i+1}: ${c.t} – ${c.d=='R'?'Right':'Left'} Shift <small style="font-weight:400">(${NM[c.t]})</small></h2>
+<div class="meta"><b>Setup:</b> D flip-flops, falling-edge triggered (textbook notation); initial state Q3Q2Q1Q0 = 0000 (cleared by Cr). ${c.note} Textbook reference: ${c.fig}.${c.t=='PISO'?' Design assumption: the book’s A/B AND gates + OR gate are drawn as one 2:1 MUX (select M); parallel inputs D3..D0 of the book are written P3..P0.':''}</div>
+<h3>Circuit Diagram ${i+1}</h3>${circuit(c)}<h3>Timing Waveform ${i+1}</h3>${seq(c)}<div class="w">${wave(c,h)}</div>${table(c,h)}
+<div class="ok">${ok?'✔':'✘'} Verification (simulated from circuit equations, compared with hand calculation): ${c.v.map(([k,s])=>'after T'+k+' Q3Q2Q1Q0 = '+st(h[k])+' (expected '+s+')').join('; ')}. All ${A.length} waveform arrows checked (bit sent = bit received).</div></section>`}).join('');
+</script></body></html>
