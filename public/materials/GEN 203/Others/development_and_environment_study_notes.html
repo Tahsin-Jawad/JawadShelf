@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEN203: Development and Environment — Complete Study Notes</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-alt: #f8faf9;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --info: #1d4ed8;
+      --info-light: #dbeafe;
+      --bangla-bg: #f0fdf4;
+      --bangla-border: #16a34a;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --sidebar-w: 300px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      font-size: 16px;
+    }
+
+    /* Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #10b981, #f59e0b);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: #0f172a;
+      color: #e2e8f0;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+      padding: 20px 16px 32px;
+      z-index: 900;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-header {
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 14px;
+    }
+
+    .course-badge {
+      display: inline-block;
+      background: #0f766e;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-header h1 {
+      font-size: 18px;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .sidebar-header p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    /* Search box */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 32px 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: #14b8a6;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 15px;
+      display: none;
+    }
+
+    #search-status {
+      font-size: 12px;
+      color: #5eead4;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    /* Nav Links */
+    .nav-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin: 14px 0 6px 6px;
+      font-weight: 700;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-list li {
+      margin-bottom: 3px;
+    }
+
+    .nav-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-list a:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .nav-list a.active {
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .page-pill {
+      font-size: 10.5px;
+      background: rgba(255,255,255,0.12);
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-left: 6px;
+    }
+
+    .sidebar-actions {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #1e293b;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-small {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 7px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-small:hover {
+      background: #334155;
+    }
+
+    /* Mobile Header */
+    .mobile-topbar {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0 16px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 950;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .menu-btn {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 32px 40px 64px;
+      max-width: 1100px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 32px 34px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hero-tag {
+      background: rgba(255,255,255,0.16);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 15.5px;
+      max-width: 780px;
+    }
+
+    /* Module Card */
+    .module {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 24px;
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .module-num {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .module-header h2 {
+      font-size: 24px;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .pdf-badge {
+      background: #0f172a;
+      color: #5eead4;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h3 {
+      font-size: 19px;
+      color: var(--primary-dark);
+      margin: 22px 0 10px;
+    }
+
+    h4 {
+      font-size: 16.5px;
+      color: #0f172a;
+      margin: 16px 0 8px;
+    }
+
+    p { margin-bottom: 12px; }
+
+    ul, ol {
+      margin: 8px 0 14px 22px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    /* Callout Boxes */
+    .box {
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin: 16px 0;
+      border-left: 4px solid;
+    }
+
+    .box-bangla {
+      background: var(--bangla-bg);
+      border-color: var(--bangla-border);
+    }
+
+    .box-bangla .box-title {
+      color: #15803d;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 5px;
+    }
+
+    .box-example {
+      background: var(--accent-light);
+      border-color: var(--accent);
+    }
+
+    .box-example .box-title {
+      color: #b45309;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 5px;
+    }
+
+    .box-slide {
+      background: var(--info-light);
+      border-color: var(--info);
+    }
+
+    .box-slide .box-title {
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 5px;
+    }
+
+    .box-warn {
+      background: var(--danger-light);
+      border-color: var(--danger);
+    }
+
+    .box-warn .box-title {
+      color: #991b1b;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 5px;
+    }
+
+    /* Concept Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .card-top {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 16px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .num-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th {
+      background: #0f766e;
+      color: #ffffff;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    /* Exam Section */
+    .exam-zone {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 2px dashed #cbd5e1;
+    }
+
+    .exam-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .exam-pill {
+      background: #d97706;
+      color: #fff;
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .q-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .tag-slide {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .tag-likely {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tag-marks {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    details {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 13px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #0f172a;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    details[open] summary {
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    details[open] summary::after {
+      content: '−';
+    }
+
+    .answer-body {
+      padding: 15px 18px;
+      background: #ffffff;
+      font-size: 15px;
+    }
+
+    /* Definition list box */
+    .def-list {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .def-item {
+      padding: 7px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .def-item:last-child { border-bottom: none; }
+
+    /* True/False styling */
+    .tf-status-true {
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .tf-status-false {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+
+    /* Search Highlight */
+    mark.hl {
+      background: #fde047;
+      color: #0f172a;
+      padding: 1px 2px;
+      border-radius: 3px;
+    }
+
+    /* Prev / Next Buttons */
+    .module-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .module-nav a {
+      text-decoration: none;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      transition: background 0.15s;
+    }
+
+    .module-nav a:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Back to Top */
+    #top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 850;
+    }
+
+    /* Print Styling */
+    @media print {
+      .sidebar, .mobile-topbar, #top-btn, .module-nav, #progress-bar { display: none !important; }
+      .main { margin-left: 0; padding: 0; max-width: 100%; }
+      .module { box-shadow: none; break-inside: avoid; }
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .mobile-topbar { display: flex; }
+      .sidebar {
+        transform: translateX(-100%);
+        top: 56px;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main {
+        margin-left: 0;
+        padding: 76px 16px 48px;
+      }
+      .module {
+        padding: 20px 18px;
+      }
+      .hero h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- Mobile Top Bar -->
+<div class="mobile-topbar">
+  <strong>GEN203 Study Notes</strong>
+  <button class="menu-btn" onclick="toggleSidebar()">☰ Contents</button>
+</div>
+
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="course-badge">GEN203 • EWU</span>
+      <h1>Development &amp; Environment</h1>
+      <p>Complete 18-Page Offline Study Guide</p>
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search topic, term, EKC, GDP..." oninput="handleSearch()" />
+      <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+    </div>
+    <div id="search-status"></div>
+
+    <div class="nav-section-title">Slide-by-Slide Modules</div>
+    <ul class="nav-list" id="navList">
+      <li><a href="#mod-1" onclick="closeSidebarMobile()"><span>1. Three Meanings of Development</span><span class="page-pill">P. 1–2</span></a></li>
+      <li><a href="#mod-2" onclick="closeSidebarMobile()"><span>2. Measuring Dev &amp; Env (GDP, HDI, EPI)</span><span class="page-pill">P. 3</span></a></li>
+      <li><a href="#mod-3" onclick="closeSidebarMobile()"><span>3. Two-Way Coupled Relationship</span><span class="page-pill">P. 4</span></a></li>
+      <li><a href="#mod-4" onclick="closeSidebarMobile()"><span>4. Theory Map &amp; Modernization</span><span class="page-pill">P. 5–8</span></a></li>
+      <li><a href="#mod-5" onclick="closeSidebarMobile()"><span>5. Bangladesh River Pollution Case</span><span class="page-pill">P. 9</span></a></li>
+      <li><a href="#mod-6" onclick="closeSidebarMobile()"><span>6. Decoupling &amp; Degrowth</span><span class="page-pill">P. 10–11</span></a></li>
+      <li><a href="#mod-7" onclick="closeSidebarMobile()"><span>7. Eco-Modernization vs Env Justice</span><span class="page-pill">P. 12</span></a></li>
+      <li><a href="#mod-8" onclick="closeSidebarMobile()"><span>8. Decoupling BD River Pollution</span><span class="page-pill">P. 13–14</span></a></li>
+      <li><a href="#mod-9" onclick="closeSidebarMobile()"><span>9. Environmental Kuznets Curve (EKC)</span><span class="page-pill">P. 15</span></a></li>
+      <li><a href="#mod-10" onclick="closeSidebarMobile()"><span>10. Globalization &amp; Environment</span><span class="page-pill">P. 16–18</span></a></li>
+    </ul>
+
+    <div class="nav-section-title">Exam &amp; Revision</div>
+    <ul class="nav-list">
+      <li><a href="#mod-revision" onclick="closeSidebarMobile()"><span>★ Final Revision Hub</span><span class="page-pill">All 18 P.</span></a></li>
+    </ul>
+
+    <div class="sidebar-actions">
+      <button class="btn-small" onclick="toggleAllDetails(true)">Expand All Q&amp;A</button>
+      <button class="btn-small" onclick="toggleAllDetails(false)">Collapse All</button>
+      <button class="btn-small" onclick="window.print()" style="grid-column: span 2;">🖨 Print / Save PDF</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="mainContent">
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="hero-tag">Course: GEN203 — Ecological System and Environment</span>
+        <span class="hero-tag">Instructor: Md. Ekhtekharul Islam (Adjunct Faculty, DSR, EWU)</span>
+        <span class="hero-tag">Coverage: All 18 PDF Pages</span>
+      </div>
+      <h1>Development and Environment: Complete University Study Notes</h1>
+      <p>
+        Designed from scratch for first-time learners. Every slide from Page 1 to Page 18 is explained in simple English with helpful Bangla explanations, step-by-step diagrams, Bangladesh examples, and exam-ready 2-mark, 5-mark, and 6-mark answers.
+      </p>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- MODULE 1: PAGES 1–2 -->
+    <!-- ===================================================== -->
+    <section class="module" id="mod-1">
+      <div class="module-header">
+        <div>
+          <span class="module-num">Module 1 • Foundations</span>
+          <h2>Introduction &amp; Three Meanings of Development</h2>
+        </div>
+        <span class="pdf-badge">PDF Pages 1–2 (Slides 1 &amp; 4)</span>
+      </div>
+
+      <h3>1.1 Title Slide Overview (PDF Page 1)</h3>
+      <p>
+        <strong>PDF Page 1</strong> introduces the lecture: <strong>"Development and Environment"</strong> under the course <em>GEN203: Ecological System and Environment</em>, taught by <strong>Md. Ekhtekharul Islam</strong> (Adjunct Faculty, DSR, East West University). The cover illustration shows people watering plants on the globe, planting flowers, and cleaning the Earth—symbolizing that human progress must go hand-in-hand with caring for nature.
+      </p>
+
+      <h3>1.2 Development Is More Than Economic Growth (PDF Page 2)</h3>
+      <p>
+        Many people think "development" only means making more money or building big highways and skyscrapers. However, Slide 4 (PDF Page 2) teaches a crucial lesson: <strong>Development has at least three meanings, and each meaning leads to different environmental choices.</strong>
+      </p>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা (Simple Bangla Explanation)</div>
+        সাধারণত আমরা মনে করি ‘উন্নয়ন’ (Development) মানেই শুধু টাকা বাড়া বা বড় বড় বিল্ডিং বানানো। কিন্তু স্লাইডে বলা হয়েছে, উন্নয়নের অন্তত ৩টি অর্থ আছে: (১) অর্থনৈতিক প্রবৃদ্ধি (Economic Growth), (২) মানব উন্নয়ন (Human Development), এবং (৩) টেকসই উন্নয়ন (Sustainable Development)। আমরা কোন অর্থটিকে গুরুত্ব দেব, তার ওপর নির্ভর করবে পরিবেশের ক্ষতি হবে নাকি রক্ষা হবে।
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-top"><span class="num-circle">1</span> Economic Growth</div>
+          <p><strong>Slide Meaning:</strong> More income, production, trade, investment, and infrastructure.</p>
+          <p><strong>Core Question:</strong> <em>"How much more?"</em></p>
+          <p><strong>How it works:</strong> Focuses on increasing the size of the economy—more factories, more exports, higher GDP. If done blindly, it often ignores pollution.</p>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="num-circle">2</span> Human Development</div>
+          <p><strong>Slide Meaning:</strong> Better health, education, dignity, security, and capabilities.</p>
+          <p><strong>Core Question:</strong> <em>"Better lives for whom?"</em></p>
+          <p><strong>How it works:</strong> Focuses on people, not just money. Even if a country is rich, if poor people lack clean water, hospitals, or schools, human development is low.</p>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="num-circle">3</span> Sustainable Development</div>
+          <p><strong>Slide Meaning:</strong> Meeting present needs without reducing future generations' options.</p>
+          <p><strong>Core Question:</strong> <em>"At what environmental cost?"</em></p>
+          <p><strong>How it works:</strong> Balances today's needs with protecting nature so our children and grandchildren also have clean air, rivers, forests, and resources.</p>
+        </div>
+      </div>
+
+      <p><em>Slide Source Mentioned (Page 2):</em> UN Sustainable Development Goals (SDGs); UNDP Human Development Index.</p>
+
+      <h3>1.3 Comparison Table: The Three Meanings of Development</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Meaning of Development</th>
+              <th>Main Focus</th>
+              <th>Simple Question Asked (Slide)</th>
+              <th>Environmental Choice / Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Economic Growth</strong></td>
+              <td>Income, production, trade, investment, infrastructure</td>
+              <td>"How much more?"</td>
+              <td>Often prioritizes fast profit and production; may cause heavy pollution if unregulated.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Human Development</strong></td>
+              <td>Health, education, dignity, security, capabilities</td>
+              <td>"Better lives for whom?"</td>
+              <td>Cares about fairness and human wellbeing; recognizes that pollution harms health and dignity.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Sustainable Development</strong></td>
+              <td>Present needs + protecting future generations' options</td>
+              <td>"At what environmental cost?"</td>
+              <td>Chooses clean energy, conservation, and responsible resource use for long-term survival.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box box-example">
+        <div class="box-title">Bangladesh Real-Life Example</div>
+        Suppose Bangladesh builds a new industrial zone near Dhaka.
+        <ul>
+          <li><strong>Economic Growth lens:</strong> Counts how many crore taka of goods are exported and how many factories are built.</li>
+          <li><strong>Human Development lens:</strong> Asks whether factory workers get fair wages, safe working conditions, healthcare, and education for their children.</li>
+          <li><strong>Sustainable Development lens:</strong> Asks whether those factories are dumping toxic dyes into the Buriganga or Shitalakshya river, destroying water for future generations.</li>
+        </ul>
+      </div>
+
+      <!-- Exam Zone Module 1 -->
+      <div class="exam-zone">
+        <div class="exam-heading"><span class="exam-pill">Exam Prep</span> Module 1 Questions &amp; Answers</div>
+
+        <div class="def-list">
+          <strong>Key Definitions to Memorize:</strong>
+          <div class="def-item"><strong>Economic Growth:</strong> Increase in income, production, trade, investment, and infrastructure.</div>
+          <div class="def-item"><strong>Human Development:</strong> Improvement in people's health, education, dignity, security, and capabilities.</div>
+          <div class="def-item"><strong>Sustainable Development:</strong> Meeting present needs without reducing future generations' options.</div>
+        </div>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">Short (2–3 Marks)</span> What is the simple distinction among Economic Growth, Human Development, and Sustainable Development?</span></summary>
+          <div class="answer-body">
+            According to the lecture slides, the simple distinction is based on the core question each concept asks:
+            <ul>
+              <li><strong>Economic Growth</strong> asks: <em>"How much more?"</em> (focusing on quantity of income and output).</li>
+              <li><strong>Human Development</strong> asks: <em>"Better lives for whom?"</em> (focusing on human wellbeing and fairness).</li>
+              <li><strong>Sustainable Development</strong> asks: <em>"At what environmental cost?"</em> (focusing on protecting nature for future generations).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="q-tag tag-likely">Likely Exam</span><span class="q-tag tag-marks">5–6 Marks</span> "Development is more than economic growth." Explain the three meanings of development and discuss how each leads to different environmental choices.</span></summary>
+          <div class="answer-body">
+            <p><strong>Introduction:</strong> Traditionally, development was equated only with making more money. However, modern environmental studies recognize that development has at least three distinct meanings, and each meaning shapes how a society treats the environment.</p>
+            <p><strong>1. Economic Growth ("How much more?"):</strong><br />
+            Economic growth refers to an increase in income, industrial production, trade, investment, and infrastructure. When a country focuses only on economic growth, it tends to prioritize rapid industrialization and higher output. As a result, it may accept air pollution, river contamination, and deforestation as secondary issues.</p>
+            <p><strong>2. Human Development ("Better lives for whom?"):</strong><br />
+            Human development focuses on improving people's health, education, dignity, security, and capabilities (as measured by the UNDP Human Development Index). This lens asks who actually benefits from progress. Because polluted air and toxic water directly harm human health and dignity, human development encourages cleaner living environments and safer workplaces.</p>
+            <p><strong>3. Sustainable Development ("At what environmental cost?"):</strong><br />
+            Sustainable development means meeting present needs without reducing future generations' options (aligned with the UN Sustainable Development Goals). This approach directly places nature at the center of decision-making. It encourages renewable energy, effluent treatment, and resource conservation so future generations can also thrive.</p>
+            <p><strong>Bangladesh Context:</strong> In Bangladesh, expanding RMG and leather factories brings strong economic growth, but without clean water and worker safety, human development suffers; without treating river waste, sustainable development fails.</p>
+            <p><strong>Conclusion:</strong> True development cannot be measured by money alone. Combining economic growth with human wellbeing and environmental sustainability is essential for lasting progress.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="module-nav">
+        <span></span>
+        <a href="#mod-2">Next: Module 2 — Measuring Development &amp; Environment →</a>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- MODULE 2: PAGE 3 -->
+    <!-- ===================================================== -->
+    <section class="module" id="mod-2">
+      <div class="module-header">
+        <div>
+          <span class="module-num">Module 2 • Measurement Tools</span>
+          <h2>How Do We Measure Development and Environment?</h2>
+        </div>
+        <span class="pdf-badge">PDF Page 3 (Slide 5)</span>
+      </div>
+
+      <p>
+        If we want to know whether a country is truly developing or destroying its nature, we need measurement tools (indicators). <strong>PDF Page 3 (Slide 5)</strong> introduces <strong>four major indicators</strong>: <strong>GDP</strong>, <strong>HDI</strong>, <strong>EPI</strong>, and <strong>Ecological Footprint</strong>.
+      </p>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা (Simple Bangla Explanation)</div>
+        একটি দেশ কতটা উন্নত হচ্ছে এবং পরিবেশের অবস্থা কেমন, তা মাপার জন্য ৪টি প্রধান সূচক (Indicator) ব্যবহার করা হয়:
+        <br />• <strong>GDP:</strong> শুধু দেশের অর্থনীতির আকার মাপে, কিন্তু মানুষের সুখ বা পরিবেশের ক্ষতি মাপে না।
+        <br />• <strong>HDI:</strong> মানুষের আয়ু, শিক্ষা এবং জীবনযাত্রার মান—এই ৩টি বিষয় মাপে।
+        <br />• <strong>EPI:</strong> একটি দেশের সরকারি নীতি (Policy) পরিবেশ রক্ষায় কতটা সফল, তা নম্বর দিয়ে দেখায়।
+        <br />• <strong>Footprint (Ecological Footprint):</strong> মানুষ প্রকৃতির সম্পদের ওপর কতটা চাপ (Pressure) সৃষ্টি করছে, তা দেখায়।
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-top"><span class="num-circle">1</span> GDP (Gross Domestic Product)</div>
+          <p><strong>Slide Point:</strong> <em>"Useful for economy; weak for wellbeing and nature."</em></p>
+          <p><strong>Why?</strong> GDP measures the total money value of goods and services produced in a country. If a factory pollutes a river and then people spend money buying medicine for waterborne diseases, GDP actually goes <em>up</em>! So GDP ignores environmental damage and human happiness.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="num-circle">2</span> HDI (Human Development Index)</div>
+          <p><strong>Slide Point:</strong> Evaluates average achievement in <strong>three basic dimensions</strong> of human development:</p>
+          <ol>
+            <li>A long and healthy life (health/life expectancy)</li>
+            <li>Access to knowledge (education)</li>
+            <li>A decent standard of living (income)</li>
+          </ol>
+          <p><strong>Why it is better than GDP:</strong> It looks beyond money to see if people are actually healthy and educated.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="num-circle">3</span> EPI (Environmental Performance Index)</div>
+          <p><strong>Slide Point:</strong> A method of quantifying and numerically marking the <strong>environmental performance of a state's policies</strong>, highlighting the degradation of the planet's life-supporting systems on which humanity depends.</p>
+          <p><strong>How it works:</strong> It gives countries a numerical score/ranking showing how well their government policies protect air, water, ecosystems, and climate.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="num-circle">4</span> Ecological Footprint</div>
+          <p><strong>Slide Point:</strong> <em>"Resource demand on nature. Shows pressure; can be hard to calculate locally."</em></p>
+          <p><strong>How it works:</strong> It measures how much land, water, and natural resources a person, city, or country uses to produce what it consumes and absorb its waste. Its limitation is that accurate local-level data is often difficult to calculate.</p>
+        </div>
+      </div>
+
+      <h3>2.1 Quick Comparison Table: GDP vs. HDI vs. EPI vs. Ecological Footprint</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Indicator</th>
+              <th>Full Form</th>
+              <th>What It Measures</th>
+              <th>Strength</th>
+              <th>Limitation / Weakness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GDP</strong></td>
+              <td>Gross Domestic Product</td>
+              <td>Total economic output / money value of goods &amp; services</td>
+              <td>Useful for tracking economic size and growth</td>
+              <td>Weak for human wellbeing and nature (ignores pollution)</td>
+            </tr>
+            <tr>
+              <td><strong>HDI</strong></td>
+              <td>Human Development Index</td>
+              <td>Health (long &amp; healthy life), education (knowledge), decent standard of living</td>
+              <td>Captures real human progress beyond income</td>
+              <td>Does not directly measure environmental degradation</td>
+            </tr>
+            <tr>
+              <td><strong>EPI</strong></td>
+              <td>Environmental Performance Index</td>
+              <td>Numerical score of a state's environmental policies &amp; ecosystem health</td>
+              <td>Highlights degradation of life-supporting systems &amp; policy effectiveness</td>
+              <td>Focuses on national policy scores; depends on data quality</td>
+            </tr>
+            <tr>
+              <td><strong>Footprint</strong></td>
+              <td>Ecological Footprint</td>
+              <td>Human resource demand and pressure on nature</td>
+              <td>Clearly shows human pressure on ecosystems</td>
+              <td>Can be hard to calculate accurately at the local level</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box box-example">
+        <div class="box-title">Bangladesh Real-Life Example</div>
+        Bangladesh has achieved strong <strong>GDP</strong> growth over the last two decades and steady improvements in <strong>HDI</strong> (higher life expectancy and school enrollment). However, due to severe air pollution in Dhaka and polluted rivers, Bangladesh often scores low on the <strong>EPI</strong>. Meanwhile, fast urbanization in Dhaka is increasing its <strong>Ecological Footprint</strong> (demand for electricity, water, bricks, and land).
+      </div>
+
+      <!-- Exam Zone Module 2 -->
+      <div class="exam-zone">
+        <div class="exam-heading"><span class="exam-pill">Exam Prep</span> Module 2 Questions &amp; Answers</div>
+
+        <div class="def-list">
+          <strong>Key Definitions:</strong>
+          <div class="def-item"><strong>GDP:</strong> Gross Domestic Product; measures economic production, useful for the economy but weak for wellbeing and nature.</div>
+          <div class="def-item"><strong>HDI:</strong> Human Development Index; evaluates average achievement in a long and healthy life, access to knowledge, and a decent standard of living.</div>
+          <div class="def-item"><strong>EPI:</strong> Environmental Performance Index; quantifies and numerically marks the environmental performance of a state's policies, highlighting degradation of life-supporting systems.</div>
+          <div class="def-item"><strong>Ecological Footprint:</strong> Measures resource demand and pressure on nature (can be hard to calculate locally).</div>
+        </div>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">Short (2–3 Marks)</span> What are the three basic dimensions measured by the Human Development Index (HDI)?</span></summary>
+          <div class="answer-body">
+            The Human Development Index (HDI) evaluates average achievement in three basic dimensions:
+            <ol>
+              <li>A long and healthy life (health)</li>
+              <li>Access to knowledge (education)</li>
+              <li>A decent standard of living (income)</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">Short (2–3 Marks)</span> Why is GDP considered weak for measuring wellbeing and nature?</span></summary>
+          <div class="answer-body">
+            GDP only measures economic output (income and production). It does not account for whether people are healthy, educated, or happy, nor does it subtract the cost of pollution, deforestation, or resource depletion. Therefore, while GDP is useful for tracking the economy, it is weak for measuring true human wellbeing and environmental health.
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="q-tag tag-likely">Likely Exam</span><span class="q-tag tag-marks">5–6 Marks</span> Explain the four major indicators used to measure development and the environment (GDP, HDI, EPI, and Ecological Footprint) with their strengths and limitations.</span></summary>
+          <div class="answer-body">
+            <p><strong>Introduction:</strong> Because development includes economic, human, and environmental dimensions, no single indicator can tell the full story. Four key indicators are used together to measure development and environmental health.</p>
+            <p><strong>1. Gross Domestic Product (GDP):</strong> Measures the economic output of a country. <em>Strength:</em> Very useful for tracking economic growth, trade, and production. <em>Limitation:</em> Weak for measuring human wellbeing and environmental damage.</p>
+            <p><strong>2. Human Development Index (HDI):</strong> Evaluates average achievement in three basic human dimensions: a long and healthy life, access to knowledge, and a decent standard of living. <em>Strength:</em> Captures people-centered progress. <em>Limitation:</em> Does not directly measure ecological damage.</p>
+            <p><strong>3. Environmental Performance Index (EPI):</strong> Quantifies and numerically marks the environmental performance of a country's policies, highlighting the degradation of the planet's life-supporting systems. <em>Strength:</em> Helps compare how effectively governments protect nature.</p>
+            <p><strong>4. Ecological Footprint:</strong> Measures human resource demand on nature. <em>Strength:</em> Clearly shows the ecological pressure created by consumption and production. <em>Limitation:</em> Can be difficult to calculate accurately at the local level.</p>
+            <p><strong>Conclusion:</strong> Relying only on GDP gives a misleading picture. Policymakers in countries like Bangladesh must combine GDP with HDI, EPI, and Ecological Footprint to ensure balanced and sustainable development.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="module-nav">
+        <a href="#mod-1">← Previous: Module 1</a>
+        <a href="#mod-3">Next: Module 3 — Two-Way Coupled System →</a>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- MODULE 3: PAGE 4 -->
+    <!-- ===================================================== -->
+    <section class="module" id="mod-3">
+      <div class="module-header">
+        <div>
+          <span class="module-num">Module 3 • Systems Thinking</span>
+          <h2>The Core Relationship: A Two-Way Coupled System</h2>
+        </div>
+        <span class="pdf-badge">PDF Page 4 (Slide 7)</span>
+      </div>
+
+      <p>
+        <strong>PDF Page 4 (Slide 7)</strong> explains the most fundamental rule of this entire course: <strong>"Development changes the environment. Environmental change reshapes development."</strong> This means development and the environment are not separate—they are a <strong>coupled two-way system</strong> with a <strong>feedback loop</strong>.
+      </p>
+
+      <!-- Custom SVG Diagram of Page 4 -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-way coupled relationship between Development Activities and Environmental Impacts">
+          <defs>
+            <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+            </marker>
+            <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <!-- Left Box -->
+          <rect x="20" y="25" width="270" height="250" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+          <text x="155" y="62" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Development Activities</text>
+          <line x1="50" y1="76" x2="260" y2="76" stroke="#bbf7d0" stroke-width="2"/>
+          <text x="155" y="110" text-anchor="middle" font-size="16" fill="#1e293b">• Industry</text>
+          <text x="155" y="142" text-anchor="middle" font-size="16" fill="#1e293b">• Transport</text>
+          <text x="155" y="174" text-anchor="middle" font-size="16" fill="#1e293b">• Urban expansion</text>
+          <text x="155" y="206" text-anchor="middle" font-size="16" fill="#1e293b">• Agriculture</text>
+          <text x="155" y="238" text-anchor="middle" font-size="16" fill="#1e293b">• Energy use</text>
+
+          <!-- Right Box -->
+          <rect x="530" y="25" width="270" height="250" rx="14" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+          <text x="665" y="62" text-anchor="middle" font-size="18" font-weight="700" fill="#7f1d1d">Environmental Impacts</text>
+          <line x1="560" y1="76" x2="770" y2="76" stroke="#fecaca" stroke-width="2"/>
+          <text x="665" y="110" text-anchor="middle" font-size="16" fill="#1e293b">• Emissions</text>
+          <text x="665" y="142" text-anchor="middle" font-size="16" fill="#1e293b">• Pollution</text>
+          <text x="665" y="174" text-anchor="middle" font-size="16" fill="#1e293b">• Resource depletion</text>
+          <text x="665" y="206" text-anchor="middle" font-size="16" fill="#1e293b">• Biodiversity loss</text>
+          <text x="665" y="238" text-anchor="middle" font-size="16" fill="#1e293b">• Health risks</text>
+
+          <!-- Big Double-Headed Arrow (Coupled) -->
+          <polygon points="310,135 355,95 355,118 465,118 465,95 510,135 465,175 465,152 355,152 355,175" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+          <text x="410" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Coupled</text>
+
+          <!-- Feedback Loop Arrow -->
+          <path d="M 510 218 L 320 218" stroke="#15803d" stroke-width="3" fill="none" marker-end="url(#arrowGreen)"/>
+          <text x="415" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">Feedback Loop</text>
+          <text x="415" y="242" text-anchor="middle" font-size="12.5" fill="#475569">(Environmental damage strikes back</text>
+          <text x="415" y="258" text-anchor="middle" font-size="12.5" fill="#475569">and slows down development)</text>
+        </svg>
+        <div class="diagram-caption">Figure 1: Step-by-step recreation of Slide 7 (PDF Page 4) — Coupled Two-Way System &amp; Feedback Loop.</div>
+      </div>
+
+      <h3>3.1 Step-by-Step Explanation of the Diagram</h3>
+      <ol>
+        <li><strong>Left Box (Development Activities):</strong> Industry, transport, urban expansion, agriculture, and energy use are the engines of economic growth.</li>
+        <li><strong>Forward Arrow (Left → Right):</strong> These activities release greenhouse gas <em>emissions</em>, cause water/air <em>pollution</em>, use up water/forests (<em>resource depletion</em>), kill wildlife (<em>biodiversity loss</em>), and create <em>health risks</em>.</li>
+        <li><strong>Double Arrow ("Coupled"):</strong> "Coupled" means tightly linked together. You cannot push one side without moving the other side.</li>
+        <li><strong>Bottom Arrow ("Feedback Loop", Right → Left):</strong> Environmental impacts do not just stay in nature—they hit back! For example, polluted air makes workers sick (lowering productivity), climate change causes floods that destroy roads and agriculture, and depleted groundwater forces factories and cities to spend huge money finding clean water. Thus, environmental damage reshapes and slows down development.</li>
+      </ol>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা (Simple Bangla Explanation)</div>
+        উন্নয়ন এবং পরিবেশের সম্পর্ক একমুখী নয়, বরং দ্বিমুখী (Two-way / Coupled)।
+        <br />১) শিল্পকারখানা, যানবাহন, নগরায়ণ, কৃষি ও জ্বালানি ব্যবহারের ফলে দূষণ, সম্পদের ক্ষয়, জীববৈচিত্র্য হ্রাস ও স্বাস্থ্যঝুঁকি তৈরি হয়।
+        <br />২) এরপর একটি <strong>Feedback Loop</strong> কাজ করে—অর্থাৎ পরিবেশের এই ক্ষতি আবার ফিরে এসে উন্নয়নকেই বাধাগ্রস্ত করে (যেমন: জলবায়ু পরিবর্তনে বন্যায় ফসল ও রাস্তা নষ্ট হওয়া, বায়ুদূষণে মানুষ অসুস্থ হয়ে কাজ করতে না পারা)।
+      </div>
+
+      <div class="box box-slide">
+        <div class="box-title">Slide Critical Question (PDF Page 4)</div>
+        <strong>"Question: Is environmental damage an unavoidable cost of progress or a design failure?"</strong>
+        <p style="margin-top:6px; margin-bottom:0;">
+          <strong>How to think about it:</strong> In the past, people believed pollution was an unavoidable price of becoming rich. Today, environmental scientists argue that severe environmental damage is mostly a <strong>design failure</strong>—caused by poor urban planning, weak laws, dirty technology, and ignoring waste management. With clean technology and smart laws, progress does not have to destroy nature.
+        </p>
+      </div>
+
+      <!-- Exam Zone Module 3 -->
+      <div class="exam-zone">
+        <div class="exam-heading"><span class="exam-pill">Exam Prep</span> Module 3 Questions &amp; Answers</div>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">Short (2–3 Marks)</span> What is meant by a "coupled" two-way relationship and "feedback loop" between development and environment?</span></summary>
+          <div class="answer-body">
+            A <strong>coupled two-way relationship</strong> means development activities (industry, transport, urban expansion, agriculture, energy use) directly cause environmental impacts (emissions, pollution, resource depletion, biodiversity loss, health risks). Through a <strong>feedback loop</strong>, those environmental damages bounce back and reshape or harm future development (for example, health risks reduce worker productivity and climate disasters damage infrastructure).
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">5–6 Marks</span> Explain the two-way relationship between development and environment with a neat diagram. Is environmental damage an unavoidable cost of progress or a design failure?</span></summary>
+          <div class="answer-body">
+            <p><strong>Introduction:</strong> Development and the environment form a tightly coupled two-way system: development changes the environment, and environmental change in turn reshapes development.</p>
+            <p><strong>1. How Development Changes the Environment:</strong><br />
+            Five major development activities listed in the lecture—<em>industry, transport, urban expansion, agriculture, and energy use</em>—generate major environmental impacts: greenhouse gas <em>emissions</em>, air/water/soil <em>pollution</em>, <em>resource depletion</em>, <em>biodiversity loss</em>, and human <em>health risks</em>.</p>
+            <p><strong>2. The Feedback Loop (How Environmental Change Reshapes Development):</strong><br />
+            Environmental damage loops back to hurt the economy and society. For example, in Bangladesh, unchecked industrial waste pollutes rivers, killing fisheries (biodiversity loss), causing skin and waterborne diseases (health risks), and forcing cities to spend massive funds on water treatment.</p>
+            <p><strong>3. Unavoidable Cost or Design Failure?</strong><br />
+            While some minor resource use is natural during growth, severe pollution and ecosystem collapse are a <strong>design failure</strong>, not an unavoidable cost. Damage happens when factories are built without Effluent Treatment Plants (ETPs), cities expand without sewage systems, and energy relies heavily on dirty coal. Through clean technology, strong regulation, and smart planning, societies can achieve progress while minimizing harm.</p>
+            <p><em>(Tip for exam: Draw the two boxes "Development Activities" and "Environmental Impacts" connected by the double arrow "Coupled" and the bottom arrow "Feedback Loop".)</em></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="module-nav">
+        <a href="#mod-2">← Previous: Module 2</a>
+        <a href="#mod-4">Next: Module 4 — Theory Map &amp; Modernization →</a>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- MODULE 4: PAGES 5–8 -->
+    <!-- ===================================================== -->
+    <section class="module" id="mod-4">
+      <div class="module-header">
+        <div>
+          <span class="module-num">Module 4 • Theory 1 &amp; Real-World Evidence</span>
+          <h2>Theory Map, Modernization Theory, and Unprecedented Pollution</h2>
+        </div>
+        <span class="pdf-badge">PDF Pages 5–8 (Slides 8–9 + Photo Slides)</span>
+      </div>
+
+      <h3>4.1 A Theory Map: Two Lenses (PDF Page 5 / Slide 8)</h3>
+      <p>
+        To understand how scholars think about development and environment, <strong>PDF Page 5</strong> gives us a simple <strong>Theory Map with Two Lenses</strong>:
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-top"><span class="num-circle">1</span> Modernization</div>
+          <p>Focuses on <strong>growth and technology</strong>—believing industrialization and modern tools transform traditional societies into modern ones.</p>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="num-circle">2</span> EKC (Environmental Kuznets Curve)</div>
+          <p>Suggests that <strong>pollution may rise first, then fall</strong> after a society reaches a certain level of income and economic growth (covered in detail in Module 9 / Page 15).</p>
+        </div>
+      </div>
+
+      <h3>4.2 Theory 1: Modernization and Growth-First Thinking (PDF Page 6 / Slide 9)</h3>
+      <p>
+        <strong>Core Claim (Slide 9):</strong> <em>"Growth, industrialisation and technology can move societies from 'traditional' to 'modern'."</em>
+      </p>
+      <p>
+        In simple words, Modernization Theory says that poor ("traditional") agricultural countries should focus on fast economic growth, building factories, and adopting modern technology to become rich ("modern") industrial nations—often following a <strong>"grow first, clean up later"</strong> mindset.
+      </p>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা (Simple Bangla Explanation)</div>
+        <strong>Modernization Theory (আধুনিকায়ন তত্ত্ব)</strong> বলে যে, অর্থনৈতিক প্রবৃদ্ধি, শিল্পায়ন এবং প্রযুক্তির মাধ্যমে একটি অনুন্নত বা ঐতিহ্যবাহী (Traditional) সমাজ আধুনিক (Modern) সমাজে পরিণত হতে পারে। এর ভালো দিক হলো—অবকাঠামো, বিদ্যুৎ ও প্রযুক্তির উন্নতি হয়। কিন্তু এর বড় সমস্যা হলো ‘আগে উন্নতি করি, পরে পরিবেশ পরিষ্কার করব’ (Growth-first) মানসিকতা, যা মারাত্মক কার্বন নিঃসরণ ও বায়ু-পানি দূষণ ডেকে আনে।
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-top">What Modernization Helps Us See (Strengths)</div>
+          <ul>
+            <li><strong>Infrastructure can improve lives</strong> (roads, bridges, hospitals).</li>
+            <li><strong>Energy access matters</strong> (electricity powers homes, schools, and factories).</li>
+            <li><strong>Technology can reduce some pollution</strong> (cleaner machines over time).</li>
+            <li><strong>Institutions can improve over time</strong> (better laws and governance as countries develop).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">Critical Question &amp; Slide Example (Limitations)</div>
+          <p><strong>Slide Critical Question:</strong> <em>"Does every country need to follow the same high-carbon development path first, and clean up later?"</em></p>
+          <p><strong>Slide Example:</strong> <em>"Coal-powered industrialization can create jobs, but also locks in emissions and air pollution."</em></p>
+          <p><strong>Why "locks in" matters:</strong> Once a country builds expensive coal power plants, they run for 30–40 years, trapping the country in high carbon emissions and dirty air.</p>
+        </div>
+      </div>
+
+      <h3>4.3 Visual Evidence: Growth Leading to Unprecedented Pollution (PDF Pages 7–8)</h3>
+      <p>
+        Pages 7 and 8 show powerful real-world photographs illustrating what happens when countries follow blind, unregulated "growth-first" development:
+      </p>
+      <ul>
+        <li><strong>PDF Page 7 (Photos: Al Jazeera):</strong>
+          <ul>
+            <li><em>Top photo ("The hopeful eyes of the girl make a living by rubbish" by Quoc Nguyen Linh Vinh):</em> Shows a waste picker and a young girl standing beside a massive burning garbage dump—highlighting how rapid urban consumption creates huge solid waste and exposes poor communities to toxic smoke.</li>
+            <li><em>Bottom photo:</em> Shows dark purple/black untreated chemical effluent flowing directly into a river (like Dhaka's rivers) right next to wooden boats and workers—showing industrial pollution destroying waterways.</li>
+          </ul>
+        </li>
+        <li><strong>PDF Page 8 (Photos: BBC):</strong>
+          <ul>
+            <li><em>Top &amp; Bottom photos:</em> Show people drinking/performing rituals and bathing in a river covered with thick, snow-like toxic white chemical foam (Yamuna River), while modern bridges and high-rise skyscrapers stand in the smoggy background.</li>
+            <li><strong>Key Lesson of Pages 7–8:</strong> Skyscrapers and bridges (economic growth) can exist right next to poisoned rivers and burning waste dumps when growth is not combined with environmental protection!</li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- Exam Zone Module 4 -->
+      <div class="exam-zone">
+        <div class="exam-heading"><span class="exam-pill">Exam Prep</span> Module 4 Questions &amp; Answers</div>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">Short (2–3 Marks)</span> What is the core claim of Modernization Theory? Give the slide example of its risk.</span></summary>
+          <div class="answer-body">
+            <strong>Core Claim:</strong> Modernization Theory claims that economic growth, industrialization, and technology can move societies from "traditional" to "modern."<br />
+            <strong>Slide Example of Risk:</strong> Coal-powered industrialization can create jobs, but it also locks in carbon emissions and severe air pollution for decades.
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">5–6 Marks</span> Explain Modernization Theory and growth-first thinking. What does it help us see, and why is the "pollute first, clean up later" path criticized?</span></summary>
+          <div class="answer-body">
+            <p><strong>Introduction:</strong> Modernization Theory is one of the two major theoretical lenses used to understand development and environment. Its core claim is that growth, industrialization, and technology move societies from "traditional" to "modern."</p>
+            <p><strong>What Modernization Theory Helps Us See (Strengths):</strong></p>
+            <ul>
+              <li><strong>Infrastructure improves lives:</strong> Roads, ports, and utilities raise living standards.</li>
+              <li><strong>Energy access matters:</strong> Reliable electricity is vital for industry, education, and health.</li>
+              <li><strong>Technology can reduce some pollution:</strong> Modern innovations can make production cleaner over time.</li>
+              <li><strong>Institutions improve over time:</strong> Stronger economies can gradually build better regulatory agencies.</li>
+            </ul>
+            <p><strong>Criticism of Growth-First Thinking ("Pollute First, Clean Up Later"):</strong></p>
+            <ul>
+              <li><strong>Carbon lock-in:</strong> As the slide example shows, coal-powered industrialization creates jobs but locks in high emissions and air pollution for decades.</li>
+              <li><strong>Unprecedented pollution:</strong> Rapid, unregulated growth leads to massive garbage dumps, toxic chemical foam in rivers, and untreated factory waste (as seen in South Asian cities and rivers).</li>
+              <li><strong>Irreversible damage:</strong> Some ecological damage (like species extinction or dead rivers) cannot simply be "cleaned up later."</li>
+            </ul>
+            <p><strong>Conclusion:</strong> Developing countries like Bangladesh do not need to repeat the high-carbon mistakes of rich nations; instead, they should leapfrog to cleaner technologies early.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="module-nav">
+        <a href="#mod-3">← Previous: Module 3</a>
+        <a href="#mod-5">Next: Module 5 — Bangladesh River Pollution Case →</a>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- MODULE 5: PAGE 9 -->
+    <!-- ===================================================== -->
+    <section class="module" id="mod-5">
+      <div class="module-header">
+        <div>
+          <span class="module-num">Module 5 • Bangladesh Case Study</span>
+          <h2>Developing-Country Case: Bangladesh River Pollution</h2>
+        </div>
+        <span class="pdf-badge">PDF Page 9 (Slide 17)</span>
+      </div>
+
+      <p>
+        <strong>PDF Page 9 (Slide 17)</strong> applies our concepts directly to Bangladesh! Its core message is:
+        <strong>"Growth in exports and jobs can create serious environmental and health costs when regulation is weak."</strong>
+      </p>
+      <p><em>Slide Source Mentioned:</em> World Bank / research on Bangladesh tannery pollution; Dhaka leather industry pollution reporting.</p>
+
+      <!-- SVG Diagram for Page 9 -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bangladesh River Pollution: Development Gains vs Environmental Costs">
+          <defs>
+            <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+            </marker>
+          </defs>
+          <!-- Gains Box -->
+          <rect x="20" y="20" width="320" height="220" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+          <text x="180" y="55" text-anchor="middle" font-size="18" font-weight="700" fill="#065f46">Development Gains</text>
+          <line x1="50" y1="68" x2="310" y2="68" stroke="#a7f3d0" stroke-width="2"/>
+          <text x="55" y="102" font-size="16" fill="#1e293b">✓ Employment</text>
+          <text x="55" y="136" font-size="16" fill="#1e293b">✓ Export earnings</text>
+          <text x="55" y="170" font-size="16" fill="#1e293b">✓ Urban livelihoods</text>
+          <text x="55" y="204" font-size="16" fill="#1e293b">✓ Industrial skills &amp; value chains</text>
+
+          <!-- Connecting Arrow -->
+          <line x1="350" y1="130" x2="465" y2="130" stroke="#b91c1c" stroke-width="4" marker-end="url(#arrowGray)"/>
+          <text x="408" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">When regulation</text>
+          <text x="408" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">is weak</text>
+
+          <!-- Costs Box -->
+          <rect x="480" y="20" width="320" height="220" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="640" y="55" text-anchor="middle" font-size="18" font-weight="700" fill="#991b1b">Environmental Costs</text>
+          <line x1="510" y1="68" x2="770" y2="68" stroke="#fecaca" stroke-width="2"/>
+          <text x="515" y="102" font-size="16" fill="#1e293b">✗ Untreated effluent</text>
+          <text x="515" y="136" font-size="16" fill="#1e293b">✗ River contamination</text>
+          <text x="515" y="170" font-size="16" fill="#1e293b">✗ Worker &amp; community health risk</text>
+          <text x="515" y="204" font-size="16" fill="#1e293b">✗ Ecosystem degradation</text>
+        </svg>
+        <div class="diagram-caption">Figure 2: Recreation of Slide 17 (PDF Page 9) — Bangladesh Tannery/Leather Industry Trade-off.</div>
+      </div>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা (Simple Bangla Explanation)</div>
+        বাংলাদেশের চামড়া ও ট্যানারি শিল্প (যেমন হাজারীবাগ ও সাভার) একদিকে দারুণ অর্থনৈতিক উন্নতি এনেছে—কর্মসংস্থান, বৈদেশিক মুদ্রা (Export earnings), শহুরে জীবিকা এবং শিল্প দক্ষতা। কিন্তু দুর্বল আইনের প্রয়োগের (Weak regulation) কারণে এর ভয়াবহ পরিবেশগত মূল্য দিতে হচ্ছে—অপরিশোধিত রাসায়নিক বর্জ্য (Untreated effluent) সরাসরি নদীতে (বুড়িগঙ্গা, ধলেশ্বরী) পড়ছে, নদী দূষিত হচ্ছে, শ্রমিক ও স্থানীয় মানুষ চর্মরোগ ও ক্যান্সারের ঝুঁকিতে পড়ছে এবং নদীর জলজ পরিবেশ ধ্বংস হচ্ছে।
+      </div>
+
+      <h3>5.1 Detailed Breakdown of Gains vs. Costs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Development Gains (Benefits)</th>
+              <th>Environmental Costs (Harms)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Employment:</strong> Thousands of jobs for factory workers and technicians.</td>
+              <td><strong>1. Untreated Effluent:</strong> Toxic liquid waste (chromium, dyes, acids) dumped without treatment.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Export Earnings:</strong> Valuable foreign currency from exporting leather and garments.</td>
+              <td><strong>2. River Contamination:</strong> Rivers around Dhaka (Buriganga, Turag, Dhaleshwari, Shitalakshya) turn black and toxic.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Urban Livelihoods:</strong> Supports transport, shops, housing, and families in cities.</td>
+              <td><strong>3. Worker &amp; Community Health Risk:</strong> Skin diseases, respiratory problems, cancer, and unsafe drinking water.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Industrial Skills &amp; Value Chains:</strong> Builds local expertise and connects Bangladesh to global markets.</td>
+              <td><strong>4. Ecosystem Degradation:</strong> Death of fish, aquatic plants, and wetland biodiversity.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Exam Zone Module 5 -->
+      <div class="exam-zone">
+        <div class="exam-heading"><span class="exam-pill">Exam Prep</span> Module 5 Questions &amp; Answers</div>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">5–6 Marks</span> Discuss the Bangladesh river pollution case study by comparing its development gains and environmental costs.</span></summary>
+          <div class="answer-body">
+            <p><strong>Introduction:</strong> Bangladesh's rapid industrial growth—particularly in the Dhaka leather and tannery sector—illustrates a classic developing-country dilemma: growth in exports and jobs can create serious environmental and health costs when regulation is weak.</p>
+            <p><strong>Development Gains:</strong></p>
+            <ul>
+              <li><strong>Employment:</strong> Provides jobs to hundreds of thousands of workers.</li>
+              <li><strong>Export earnings:</strong> Generates crucial foreign exchange for the national economy.</li>
+              <li><strong>Urban livelihoods:</strong> Supports wider urban economic activities and reduces poverty.</li>
+              <li><strong>Industrial skills and value chains:</strong> Develops manufacturing expertise and integrates Bangladesh into global supply chains.</li>
+            </ul>
+            <p><strong>Environmental Costs:</strong></p>
+            <ul>
+              <li><strong>Untreated effluent:</strong> Factories discharge toxic chemical wastewater directly without proper treatment.</li>
+              <li><strong>River contamination:</strong> Major rivers around Dhaka become severely polluted and biologically dead in dry seasons.</li>
+              <li><strong>Worker and community health risks:</strong> Exposure to heavy metals and polluted water causes severe illnesses among workers and nearby residents.</li>
+              <li><strong>Ecosystem degradation:</strong> Fish populations collapse and river ecosystems lose their natural balance.</li>
+            </ul>
+            <p><strong>Conclusion:</strong> The case proves that economic gains are not enough if environmental laws are poorly enforced. Bangladesh must decouple industrial growth from river pollution through strict regulation and effluent treatment.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="module-nav">
+        <a href="#mod-4">← Previous: Module 4</a>
+        <a href="#mod-6">Next: Module 6 — Decoupling &amp; Degrowth →</a>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- MODULE 6: PAGES 10–11 -->
+    <!-- ===================================================== -->
+    <section class="module" id="mod-6">
+      <div class="module-header">
+        <div>
+          <span class="module-num">Module 6 • Breaking the Link</span>
+          <h2>Decoupling (Page 10) &amp; Degrowth (Page 11 Companion Concept)</h2>
+        </div>
+        <span class="pdf-badge">PDF Pages 10–11</span>
+      </div>
+
+      <h3>6.1 Decoupling (PDF Page 10)</h3>
+      <p>
+        Remember in Module 3 (Page 4) we saw that Development and Environmental Damage are <strong>"Coupled"</strong> (tied together)? <strong>Decoupling</strong> means <strong>breaking that tie</strong>!
+      </p>
+      <div class="box box-slide">
+        <div class="box-title">Exact Slide Definition (PDF Page 10)</div>
+        "Decoupling is an innovative concept proposing that <strong>economic growth can be achieved independently of environmental degradation</strong>. This approach suggests that through <strong>technological advancement</strong> and <strong>smarter resource management</strong>, it's possible to enhance economic productivity while minimizing environmental degradation."
+      </div>
+
+      <p>
+        <strong>Slide Visual Explained (Page 10):</strong> The slide shows a white <strong>electric car</strong> charging at a green electric charging station in front of a modern city skyline. Why? Because an electric car powered by clean energy lets people keep traveling and growing the economy (<em>economic growth</em>) while cutting tailpipe smoke and carbon emissions (<em>minimizing environmental degradation</em>).
+      </p>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা (Simple Bangla Explanation)</div>
+        <strong>Decoupling (ডিকাপলিং)</strong> মানে হলো অর্থনৈতিক প্রবৃদ্ধি এবং পরিবেশের ক্ষতির মধ্যকার সম্পর্কটি বিচ্ছিন্ন করে দেওয়া। অর্থাৎ, আধুনিক প্রযুক্তি (যেমন ইলেকট্রিক গাড়ি, সোলার পাওয়ার, ETP) এবং সম্পদের স্মার্ট ব্যবহারের মাধ্যমে অর্থনীতি ঠিকই বাড়বে, কিন্তু পরিবেশের ক্ষতি কমতে থাকবে।
+      </div>
+
+      <h3>6.2 Degrowth (Companion Concept — PDF Page 11 Context)</h3>
+      <div class="box box-warn">
+        <div class="box-title">Important Note on PDF Page 11</div>
+        In the uploaded PDF, <strong>Page 11</strong> appears as a blank/gradient transition slide (no text rendered in the PDF export). However, in GEN203, <strong>Degrowth</strong> is taught directly alongside <strong>Decoupling</strong> as the contrasting approach to solving the ecological crisis. Below is a clear, concise explanation so you are 100% ready for exam comparisons.
+      </div>
+
+      <p>
+        <strong>What is Degrowth?</strong> While <em>Decoupling</em> believes we can keep growing the economy forever using green technology, <strong>Degrowth</strong> questions whether endless economic growth is possible on a finite planet. Degrowth argues that wealthy, over-consuming societies should <strong>deliberately reduce unnecessary production and consumption</strong> (especially resource-heavy goods) and shift focus from GDP growth to human wellbeing, sharing, local resilience, and ecological balance.
+      </p>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা (Degrowth)</div>
+        <strong>Degrowth (ডি-গ্রোথ)</strong> মনে করে পৃথিবীর সম্পদ সীমিত, তাই শুধু প্রযুক্তি দিয়ে অনন্তকাল অর্থনৈতিক প্রবৃদ্ধি চালিয়ে যাওয়া সম্ভব নয়। বরং ধনী দেশগুলোর অপ্রয়োজনীয় উৎপাদন ও ভোগ (Consumption) পরিকল্পিতভাবে কমাতে হবে এবং GDP বাড়ানোর বদলে মানুষের সুস্থতা, ন্যায্যতা ও প্রকৃতি রক্ষাকে গুরুত্ব দিতে হবে।
+      </div>
+
+      <h3>6.3 Comparison Table: Decoupling vs. Degrowth</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Decoupling (PDF Page 10)</th>
+              <th>Degrowth (Companion Concept)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Core Idea</strong></td>
+              <td>Keep economic growth going while separating it from environmental damage.</td>
+              <td>Intentionally reduce excessive production and consumption to stay within planetary limits.</td>
+            </tr>
+            <tr>
+              <td><strong>Main Tool</strong></td>
+              <td>Technological advancement, renewable energy, smarter resource management, green efficiency.</td>
+              <td>Lifestyle change, reduced waste, shorter working hours, sharing economy, prioritizing wellbeing over GDP.</td>
+            </tr>
+            <tr>
+              <td><strong>View on GDP Growth</strong></td>
+              <td>Supports continued ("green") economic growth.</td>
+              <td>Skeptical of endless GDP growth on a finite planet.</td>
+            </tr>
+            <tr>
+              <td><strong>Example</strong></td>
+              <td>Switching from petrol cars to solar-charged electric vehicles; green LEED-certified RMG factories in Bangladesh.</td>
+              <td>Buying fewer fast-fashion clothes, repairing items instead of replacing them, reducing flights and luxury waste.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Exam Zone Module 6 -->
+      <div class="exam-zone">
+        <div class="exam-heading"><span class="exam-pill">Exam Prep</span> Module 6 Questions &amp; Answers</div>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">Short (2–3 Marks)</span> Define Decoupling. How does it work?</span></summary>
+          <div class="answer-body">
+            <strong>Decoupling</strong> is the concept that economic growth can be achieved independently of environmental degradation. It works through <strong>technological advancement</strong> (such as electric vehicles and clean energy) and <strong>smarter resource management</strong> to increase economic productivity while minimizing pollution and resource depletion.
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="q-tag tag-likely">Likely Exam</span><span class="q-tag tag-marks">5–6 Marks</span> Compare and contrast Decoupling and Degrowth as strategies for addressing environmental degradation.</span></summary>
+          <div class="answer-body">
+            <p><strong>Introduction:</strong> Because traditional economic growth is tightly coupled with pollution and resource depletion, scholars propose two main alternatives: Decoupling and Degrowth.</p>
+            <p><strong>1. Decoupling:</strong> Proposes that economic growth can continue independently of environmental harm. It relies on technological innovation (e.g., electric vehicles, renewable energy, Effluent Treatment Plants) and smarter resource management to raise productivity while cutting emissions and waste.</p>
+            <p><strong>2. Degrowth:</strong> Questions whether infinite growth is possible on a finite planet. It argues that high-income, over-consuming societies should intentionally scale down unnecessary material production and consumption, shifting the goal from GDP maximization to human wellbeing and ecological balance.</p>
+            <p><strong>Key Differences:</strong></p>
+            <ul>
+              <li><strong>Goal:</strong> Decoupling aims for "green growth"; Degrowth aims for "sufficiency and wellbeing."</li>
+              <li><strong>Method:</strong> Decoupling trusts technology and efficiency; Degrowth emphasizes reducing consumption and changing economic priorities.</li>
+            </ul>
+            <p><strong>Relevance to Developing Countries:</strong> For developing nations like Bangladesh that still need poverty reduction and infrastructure, <em>decoupling</em> (clean industrialization) is more practical, whereas <em>degrowth</em> is mainly discussed for wealthy, over-consuming nations.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="module-nav">
+        <a href="#mod-5">← Previous: Module 5</a>
+        <a href="#mod-7">Next: Module 7 — Ecological Modernization vs. Environmental Justice →</a>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- MODULE 7: PAGE 12 -->
+    <!-- ===================================================== -->
+    <section class="module" id="mod-7">
+      <div class="module-header">
+        <div>
+          <span class="module-num">Module 7 • Two Solution Lenses</span>
+          <h2>Ecological Modernization vs. Environmental Justice</h2>
+        </div>
+        <span class="pdf-badge">PDF Page 12 (Slide 14)</span>
+      </div>
+
+      <p>
+        <strong>PDF Page 12 (Slide 14)</strong> presents <strong>"Two useful but different lenses for solutions"</strong> to environmental problems: <strong>Ecological Modernization</strong> and <strong>Environmental Justice</strong>. Notice that both are useful, and both have a specific <strong>risk</strong>!
+      </p>
+
+      <div class="grid-2">
+        <div class="card" style="border-top: 4px solid #0f766e;">
+          <div class="card-top">Lens A: Ecological Modernization</div>
+          <p><strong>Core Idea (Slide):</strong> <em>Cleaner technology, circular economy, efficiency, renewable energy, and better regulation can make development greener.</em></p>
+          <p><strong>How it works:</strong> Believes we do not need to stop modern development—we just need to "modernize" it ecologically by upgrading factories, recycling waste (circular economy), using solar/wind energy, and enforcing smart laws.</p>
+          <p style="color:#b91c1c;"><strong>Key Risk (Slide):</strong> <em>May over-trust technology.</em> (Thinking machines alone will solve everything while ignoring power, greed, or unfairness.)</p>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #d97706;">
+          <div class="card-top">Lens B: Environmental Justice</div>
+          <p><strong>Core Idea (Slide):</strong> Ask five fairness questions:</p>
+          <ol>
+            <li><strong>Who causes harm?</strong></li>
+            <li><strong>Who benefits?</strong></li>
+            <li><strong>Who is exposed?</strong></li>
+            <li><strong>Who participates</strong> (in decision-making)?</li>
+            <li><strong>Who receives compensation?</strong></li>
+          </ol>
+          <p style="color:#b91c1c;"><strong>Key Risk (Slide):</strong> <em>May diagnose injustice without offering implementation pathways.</em> (Great at pointing out what is unfair, but sometimes lacks practical technical steps to fix it.)</p>
+        </div>
+      </div>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা (Simple Bangla Explanation)</div>
+        পরিবেশ সমস্যা সমাধানের দুটি ভিন্ন দৃষ্টিভঙ্গি আছে:
+        <br />১) <strong>Ecological Modernization (পরিবেশবান্ধব আধুনিকায়ন):</strong> বলে যে পরিষ্কার প্রযুক্তি, সার্কুলার ইকোনমি (পুনর্ব্যবহার), নবায়নযোগ্য জ্বালানি ও ভালো আইনের মাধ্যমে উন্নয়নকে সবুজ করা সম্ভব। <em>ঝুঁকি:</em> এটি প্রযুক্তির ওপর অতিরিক্ত ভরসা করে ফেলতে পারে।
+        <br />২) <strong>Environmental Justice (পরিবেশগত ন্যায়বিচার):</strong> ন্যায্যতার প্রশ্ন তোলে—দূষণ কে করছে? লাভবান কে হচ্ছে? ক্ষতিগ্রস্ত কে হচ্ছে? সিদ্ধান্তে কাদের মতামত নেওয়া হচ্ছে? আর ক্ষতিপূরণ কে পাচ্ছে? <em>ঝুঁকি:</em> এটি অন্যায় চিহ্নিত করতে পারলেও অনেক সময় বাস্তব সমাধানের পথ (Implementation pathways) দেখায় না।
+      </div>
+
+      <div class="box box-example">
+        <div class="box-title">Bangladesh Example: Tannery Relocation &amp; River Pollution</div>
+        <ul>
+          <li><strong>Ecological Modernization lens</strong> asks: "How do we build a high-tech Central Effluent Treatment Plant (CETP) in Savar and recycle leather waste?"</li>
+          <li><strong>Environmental Justice lens</strong> asks: "Why do factory owners earn export profits while poor fishermen and villagers along the Dhaleshwari river suffer from toxic water, have no voice in planning, and receive no compensation?"</li>
+        </ul>
+        <strong>Best Solution:</strong> Combine BOTH lenses—use clean technology (Ecological Modernization) AND ensure fairness, community voice, and compensation (Environmental Justice)!
+      </div>
+
+      <h3>7.1 Comparison Table: Ecological Modernization vs. Environmental Justice</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Criteria</th>
+              <th>Ecological Modernization</th>
+              <th>Environmental Justice</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Main Focus</strong></td>
+              <td>Green technology, efficiency, circular economy, renewables, regulation</td>
+              <td>Fairness, human rights, inequality, participation, compensation</td>
+            </tr>
+            <tr>
+              <td><strong>Core Question</strong></td>
+              <td>How can we make production and growth greener?</td>
+              <td>Who causes harm, who benefits, who is exposed, who participates, who gets compensated?</td>
+            </tr>
+            <tr>
+              <td><strong>Key Risk (Slide)</strong></td>
+              <td>May over-trust technology</td>
+              <td>May diagnose injustice without offering implementation pathways</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Exam Zone Module 7 -->
+      <div class="exam-zone">
+        <div class="exam-heading"><span class="exam-pill">Exam Prep</span> Module 7 Questions &amp; Answers</div>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">Short (2–3 Marks)</span> What are the five questions asked by the Environmental Justice lens, and what is its main risk?</span></summary>
+          <div class="answer-body">
+            Environmental Justice asks: (1) Who causes harm? (2) Who benefits? (3) Who is exposed? (4) Who participates? and (5) Who receives compensation?<br />
+            <strong>Main Risk:</strong> It may diagnose injustice without offering clear implementation pathways.
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">5–6 Marks</span> Compare Ecological Modernization and Environmental Justice as two lenses for environmental solutions, including their risks and how they apply to Bangladesh.</span></summary>
+          <div class="answer-body">
+            <p><strong>Introduction:</strong> Solving environmental problems requires looking beyond a single viewpoint. The lecture highlights two useful but different lenses: Ecological Modernization and Environmental Justice.</p>
+            <p><strong>1. Ecological Modernization:</strong> Argues that development can be made greener through cleaner technology, circular economy, energy efficiency, renewable energy, and better regulation. For example, building LEED-certified green garment factories or modern effluent treatment plants in Bangladesh. <em>Risk:</em> It may over-trust technology and ignore deeper social inequalities.</p>
+            <p><strong>2. Environmental Justice:</strong> Focuses on fairness and power by asking five key questions: who causes harm, who benefits, who is exposed, who participates, and who receives compensation. In Bangladesh, poor riverine communities often bear the health costs of industrial pollution while receiving few benefits. <em>Risk:</em> It may diagnose injustice clearly without offering practical implementation pathways.</p>
+            <p><strong>Conclusion:</strong> Neither lens is complete alone. Effective policy must combine the technical tools of Ecological Modernization with the fairness and accountability of Environmental Justice.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="module-nav">
+        <a href="#mod-6">← Previous: Module 6</a>
+        <a href="#mod-8">Next: Module 8 — Decoupling Bangladesh River Pollution →</a>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- MODULE 8: PAGES 13–14 -->
+    <!-- ===================================================== -->
+    <section class="module" id="mod-8">
+      <div class="module-header">
+        <div>
+          <span class="module-num">Module 8 • Action Plan for Bangladesh</span>
+          <h2>How Can Bangladesh Decouple River Pollution from Development Gains?</h2>
+        </div>
+        <span class="pdf-badge">PDF Pages 13–14</span>
+      </div>
+
+      <p>
+        <strong>PDF Page 13</strong> opens with a classroom reflection prompt: <em>"Question for you:"</em> leading directly into <strong>PDF Page 14</strong>, which provides a complete <strong>3-Pillar Action Plan</strong> answering: <strong>"How can Bangladesh decouple river pollution from development gains?"</strong>
+      </p>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা (Simple Bangla Explanation)</div>
+        বাংলাদেশ কীভাবে শিল্পায়ন ও রপ্তানি (Development gains) বজায় রেখেই নদীদূষণ বন্ধ করতে (Decouple) পারে? স্লাইড ১৪-তে এর ৩টি স্তম্ভ বা উপায় দেওয়া হয়েছে:
+        <br />১) <strong>আইনের কঠোর প্রয়োগ (Regulatory Enforcement):</strong> কারখানায় ETP বাধ্যতামূলক করা, বড় জরিমানা, ডিজিটাল সেন্সর বসানো, DoE-এর জনবল বাড়ানো এবং নদীকে ‘জীবন্ত সত্তা’ হিসেবে রক্ষা করা।
+        <br />২) <strong>অবকাঠামো সম্প্রসারণ (Infrastructure Expansion):</strong> যৌথ শোধনাগার (Shared industrial treatment zones), আধুনিক পয়ঃনিষ্কাশন ও বর্জ্য ব্যবস্থা এবং বিশ্বব্যাংকের মতো সংস্থার অর্থায়ন।
+        <br />৩) <strong>টেকসই নীতি ও প্রণোদনা (Sustainable Policy &amp; Incentives):</strong> আন্তর্জাতিক অডিট, সমন্বিত টাস্ক ফোর্স, গ্রিন ফ্যাক্টরিতে প্রণোদনা, GDP-তে পরিবেশগত সূচক যুক্ত করা এবং ডেল্টা প্ল্যান অনুযায়ী পানি বণ্টন।
+      </div>
+
+      <!-- 3 Pillars Infographic Cards -->
+      <div class="grid-3">
+        <div class="card" style="border-top: 4px solid #1d4ed8;">
+          <div class="card-top"><span class="num-circle" style="background:#1d4ed8;">1</span> Regulatory Enforcement</div>
+          <p style="font-size:13px; color:#475569;"><em>Icon on slide: LAW document, handshake &amp; judge's gavel</em></p>
+          <ul>
+            <li><strong>Mandate effluent plants (ETPs)</strong> for factories.</li>
+            <li><strong>Impose steep fines</strong> on polluters (so polluting costs more than treating waste).</li>
+            <li><strong>Deploy real-time digital sensors</strong> to monitor factory discharge 24/7.</li>
+            <li><strong>Empower DoE</strong> (Department of Environment) with more skilled personnel.</li>
+            <li><strong>Enforce rivers as living entities</strong> (protecting their legal rights).</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #0f766e;">
+          <div class="card-top"><span class="num-circle" style="background:#0f766e;">2</span> Infrastructure Expansion</div>
+          <p style="font-size:13px; color:#475569;"><em>Icon on slide: Industrial treatment pipes &amp; clean river</em></p>
+          <ul>
+            <li><strong>Shared industrial treatment zones</strong> (like CETPs for clusters of small factories).</li>
+            <li><strong>Upgrade municipal sewage systems</strong> (so household sewage doesn't enter rivers raw).</li>
+            <li><strong>Expand solid waste networks</strong> (proper collection &amp; disposal instead of river dumping).</li>
+            <li><strong>Secure project funding</strong> (e.g., World Bank) to build expensive clean infrastructure.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #15803d;">
+          <div class="card-top"><span class="num-circle" style="background:#15803d;">3</span> Sustainable Policy &amp; Incentives</div>
+          <p style="font-size:13px; color:#475569;"><em>Icon on slide: Gears, wrench &amp; hand holding globe with sprout</em></p>
+          <ul>
+            <li><strong>Strict international compliance audits</strong> (global buyers checking environmental standards).</li>
+            <li><strong>Inter-agency action task forces</strong> (coordination among ministries, WASA, DoE, city corporations).</li>
+            <li><strong>Incentivize green factory conversions</strong> (tax breaks/green loans for eco-friendly factories).</li>
+            <li><strong>Include ecological safety metrics in GDP</strong> (so nature's health counts in national progress).</li>
+            <li><strong>Sustainable water allocation</strong> (e.g., Bangladesh Delta Plan 2100).</li>
+          </ul>
+        </div>
+      </div>
+
+      <p><em>Slide Footer Note (Page 14):</em> <strong>"**Action towards a sustainable future."</strong></p>
+
+      <!-- Exam Zone Module 8 -->
+      <div class="exam-zone">
+        <div class="exam-heading"><span class="exam-pill">Exam Prep</span> Module 8 Questions &amp; Answers</div>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">Short (2–3 Marks)</span> Name the three main pillars through which Bangladesh can decouple river pollution from development gains.</span></summary>
+          <div class="answer-body">
+            According to the lecture slide, Bangladesh can decouple river pollution from development gains through three pillars:
+            <ol>
+              <li><strong>Regulatory Enforcement</strong> (e.g., mandatory ETPs, steep fines, real-time digital sensors, empowering DoE, enforcing rivers as living entities).</li>
+              <li><strong>Infrastructure Expansion</strong> (e.g., shared treatment zones, upgraded sewage, solid waste networks, World Bank funding).</li>
+              <li><strong>Sustainable Policy &amp; Incentives</strong> (e.g., international audits, green factory incentives, ecological metrics in GDP, Delta Plan water allocation).</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">6 Marks (Very High Priority!)</span> How can Bangladesh decouple river pollution from development gains? Explain all three strategic pillars with concrete measures.</span></summary>
+          <div class="answer-body">
+            <p><strong>Introduction:</strong> Decoupling means maintaining economic growth (jobs and export earnings) while eliminating river contamination. Bangladesh can decouple river pollution from industrial development through three coordinated pillars:</p>
+            <p><strong>1. Regulatory Enforcement:</strong></p>
+            <ul>
+              <li>Mandate functional Effluent Treatment Plants (ETPs) for all polluting factories.</li>
+              <li>Impose steep fines so violating environmental laws becomes financially unprofitable.</li>
+              <li>Deploy real-time digital sensors at discharge points to prevent factories from secretly shutting off ETPs.</li>
+              <li>Empower the Department of Environment (DoE) with adequate personnel and resources.</li>
+              <li>Enforce the legal recognition of rivers as "living entities" to protect them from encroachment and dumping.</li>
+            </ul>
+            <p><strong>2. Infrastructure Expansion:</strong></p>
+            <ul>
+              <li>Build shared industrial treatment zones (Central ETPs) for clusters of factories.</li>
+              <li>Upgrade municipal sewage systems so urban domestic waste is treated before reaching rivers.</li>
+              <li>Expand solid waste collection and management networks.</li>
+              <li>Secure international project funding (such as from the World Bank) to finance large-scale water infrastructure.</li>
+            </ul>
+            <p><strong>3. Sustainable Policy &amp; Incentives:</strong></p>
+            <ul>
+              <li>Require strict international compliance audits linked to export markets.</li>
+              <li>Form inter-agency action task forces for better coordination across government bodies.</li>
+              <li>Incentivize green factory conversions through financial rewards or green financing.</li>
+              <li>Include ecological safety metrics alongside GDP when measuring national success.</li>
+              <li>Ensure sustainable water allocation through long-term frameworks like the Bangladesh Delta Plan.</li>
+            </ul>
+            <p><strong>Conclusion:</strong> Combining strict laws, modern waste infrastructure, and smart economic incentives will allow Bangladesh to keep growing its exports while restoring its rivers for future generations.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="module-nav">
+        <a href="#mod-7">← Previous: Module 7</a>
+        <a href="#mod-9">Next: Module 9 — Environmental Kuznets Curve (EKC) →</a>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- MODULE 9: PAGE 15 -->
+    <!-- ===================================================== -->
+    <section class="module" id="mod-9">
+      <div class="module-header">
+        <div>
+          <span class="module-num">Module 9 • Theory 2 &amp; Graph Analysis</span>
+          <h2>Theory 2: Environmental Kuznets Curve (EKC)</h2>
+        </div>
+        <span class="pdf-badge">PDF Page 15</span>
+      </div>
+
+      <div class="box box-slide">
+        <div class="box-title">Exact Slide Definition (PDF Page 15)</div>
+        "The environmental Kuznets curve suggests that <strong>economic development initially leads to a deterioration in the environment</strong>, but <strong>after a certain level of economic growth</strong>, a society begins to improve its relationship with the environment and <strong>levels of environmental degradation reduces</strong>."
+      </div>
+
+      <!-- Crisp SVG Graph of EKC -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Environmental Kuznets Curve (EKC) Inverted U-Shaped Graph">
+          <defs>
+            <marker id="axisArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+            </marker>
+            <marker id="redArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+          </defs>
+
+          <!-- Axes -->
+          <line x1="100" y1="350" x2="100" y2="55" stroke="#0f172a" stroke-width="3.5" marker-end="url(#axisArrow)"/>
+          <line x1="100" y1="350" x2="740" y2="350" stroke="#0f172a" stroke-width="3.5" marker-end="url(#axisArrow)"/>
+
+          <!-- Axis Labels -->
+          <text x="20" y="38" font-size="15" font-weight="700" fill="#0f172a">Level of</text>
+          <text x="20" y="58" font-size="15" font-weight="700" fill="#0f172a">environmental</text>
+          <text x="20" y="78" font-size="15" font-weight="700" fill="#0f172a">degradation</text>
+
+          <text x="650" y="380" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">GDP per capita</text>
+          <text x="650" y="400" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">(econ growth)</text>
+
+          <!-- Stage Dividers (Dashed) -->
+          <line x1="285" y1="65" x2="285" y2="350" stroke="#475569" stroke-width="2" stroke-dasharray="8,6"/>
+          <line x1="515" y1="65" x2="515" y2="350" stroke="#475569" stroke-width="2" stroke-dasharray="8,6"/>
+
+          <!-- Turning Point Dotted Line -->
+          <line x1="400" y1="142" x2="400" y2="350" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,5"/>
+
+          <!-- Inverted U-Curve -->
+          <path d="M 135 330 Q 250 140 400 140 T 665 330" fill="none" stroke="#0f766e" stroke-width="4.5"/>
+
+          <!-- Peak Dot -->
+          <circle cx="400" cy="140" r="6" fill="#dc2626"/>
+
+          <!-- Stage Labels -->
+          <text x="192" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Pre-industrial</text>
+          <text x="192" y="155" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">economies</text>
+
+          <text x="400" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Industrial</text>
+          <text x="400" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Economies</text>
+
+          <text x="625" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Post-industrial</text>
+          <text x="625" y="135" text-anchor="middle" font-size="14" font-weight="600" fill="#334155">(service sector</text>
+          <text x="625" y="154" text-anchor="middle" font-size="14" font-weight="600" fill="#334155">based economy)</text>
+
+          <!-- Turning Point Label & Red Arrow -->
+          <text x="400" y="106" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">Turning Point</text>
+          <line x1="400" y1="112" x2="400" y2="132" stroke="#dc2626" stroke-width="2.5" marker-end="url(#redArrow)"/>
+
+          <!-- Trend Red Arrows -->
+          <line x1="165" y1="215" x2="265" y2="165" stroke="#dc2626" stroke-width="2.5" marker-end="url(#redArrow)"/>
+          <line x1="535" y1="168" x2="635" y2="225" stroke="#dc2626" stroke-width="2.5" marker-end="url(#redArrow)"/>
+        </svg>
+        <div class="diagram-caption">Figure 3: Exact recreation of the Environmental Kuznets Curve (EKC) graph from PDF Page 15.</div>
+      </div>
+
+      <h3>9.1 Step-by-Step Guide to Reading the EKC Graph</h3>
+      <ul>
+        <li><strong>Shape of the Curve:</strong> An <strong>Inverted U-Shape</strong> (∩).</li>
+        <li><strong>X-Axis (Horizontal):</strong> <strong>GDP per capita (economic growth)</strong> — moving left to right means the country is getting richer.</li>
+        <li><strong>Y-Axis (Vertical):</strong> <strong>Level of environmental degradation</strong> — moving bottom to top means pollution and ecological damage are getting worse.</li>
+        <li><strong>Stage 1 — Pre-industrial Economies (Left Side, Rising Red Arrow ↗):</strong> As a poor, agricultural society starts developing and building early factories, people prioritize basic income and jobs over nature. Environmental degradation rises sharply.</li>
+        <li><strong>Stage 2 — Industrial Economies &amp; The Turning Point (Middle Peak ↓):</strong> Heavy industrialization pushes pollution to its maximum height. At the peak sits the <strong>Turning Point</strong>—the specific income level where society becomes wealthy enough to afford cleaner technology, citizens demand clean air/water, and governments pass strict environmental laws.</li>
+        <li><strong>Stage 3 — Post-Industrial / Service-Sector Based Economy (Right Side, Falling Red Arrow ↘):</strong> The economy shifts from dirty heavy manufacturing to cleaner service sectors (IT, finance, education, healthcare) and green technology. As GDP per capita keeps rising, environmental degradation falls!</li>
+      </ul>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা (Simple Bangla Explanation)</div>
+        <strong>Environmental Kuznets Curve (EKC)</strong> দেখতে একটি উল্টো U-আকৃতির (Inverted U-shape) গ্রাফ।
+        <br />• <strong>প্রথম ধাপ (Pre-industrial):</strong> দেশ যখন গরিব অবস্থা থেকে উন্নয়ন শুরু করে, তখন পরিবেশ দূষণ দ্রুত বাড়তে থাকে।
+        <br />• <strong>মধ্যম ধাপ (Industrial &amp; Turning Point):</strong> শিল্পায়নের চূড়ান্ত পর্যায়ে দূষণ সর্বোচ্চ হয়। এখানেই আসে <strong>Turning Point</strong>—যখন মানুষের আয় যথেষ্ট বাড়ে এবং তারা পরিষ্কার পরিবেশ দাবি করে।
+        <br />• <strong>তৃতীয় ধাপ (Post-industrial / Service economy):</strong> এরপর দেশ ভারী শিল্প থেকে সেবা খাতে (Service sector) ও আধুনিক পরিষ্কার প্রযুক্তিতে চলে যায়, ফলে আয় বাড়লেও পরিবেশ দূষণ কমতে থাকে।
+      </div>
+
+      <div class="box box-example">
+        <div class="box-title">Connecting EKC to Bangladesh</div>
+        Bangladesh is currently moving from a pre-industrial/agricultural economy into an <strong>industrializing economy</strong> (rising part of the EKC). That is why air pollution in Dhaka and river pollution around industrial zones have increased alongside GDP growth. The big goal of environmental policy (Module 8) is to reach the <strong>turning point much earlier</strong>—so Bangladesh does not have to suffer extreme pollution before getting clean!
+      </div>
+
+      <!-- Exam Zone Module 9 -->
+      <div class="exam-zone">
+        <div class="exam-heading"><span class="exam-pill">Exam Prep</span> Module 9 Questions &amp; Answers</div>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">Short (2–3 Marks)</span> What is the "turning point" on the Environmental Kuznets Curve (EKC)?</span></summary>
+          <div class="answer-body">
+            The <strong>turning point</strong> is the peak of the inverted U-shaped Environmental Kuznets Curve. It represents the specific level of GDP per capita (economic growth) at which environmental degradation reaches its maximum and begins to decline because the society shifts toward cleaner technology, stronger regulations, and a service-based economy.
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">6 Marks (Very High Priority!)</span> Explain the Environmental Kuznets Curve (EKC) with a properly labeled diagram, describing its axes, three stages, and turning point.</span></summary>
+          <div class="answer-body">
+            <p><strong>Definition:</strong> The Environmental Kuznets Curve (EKC) suggests that economic development initially leads to environmental deterioration, but after reaching a certain level of economic growth, a society improves its relationship with the environment and degradation declines.</p>
+            <p><strong>Graph Axes &amp; Shape:</strong> The EKC is an <strong>inverted U-shaped curve</strong> where the horizontal X-axis represents <em>GDP per capita (economic growth)</em> and the vertical Y-axis represents the <em>level of environmental degradation</em>.</p>
+            <p><strong>Three Stages of the Curve:</strong></p>
+            <ol>
+              <li><strong>Pre-industrial economies:</strong> In early development, countries prioritize income, basic infrastructure, and resource extraction. Environmental degradation rises rapidly as GDP per capita grows.</li>
+              <li><strong>Industrial economies &amp; Turning Point:</strong> Heavy manufacturing drives pollution to its peak. At this <em>turning point</em>, higher incomes allow investment in cleaner technology, public awareness rises, and stricter environmental laws are adopted.</li>
+              <li><strong>Post-industrial (service-sector based) economy:</strong> As the economy shifts from heavy industry to cleaner services (banking, IT, education) and green technology, environmental degradation falls even while GDP per capita continues to rise.</li>
+            </ol>
+            <p><strong>Conclusion:</strong> While EKC offers hope that richer societies can become cleaner, developing countries like Bangladesh should not wait passively for the turning point—they must use strong policies and clean technology to reduce pollution early.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="module-nav">
+        <a href="#mod-8">← Previous: Module 8</a>
+        <a href="#mod-10">Next: Module 10 — Globalization &amp; Environment →</a>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- MODULE 10: PAGES 16–18 -->
+    <!-- ===================================================== -->
+    <section class="module" id="mod-10">
+      <div class="module-header">
+        <div>
+          <span class="module-num">Module 10 • Global Connections</span>
+          <h2>Globalization, Global Supply Chains &amp; 4 Environmental Effects</h2>
+        </div>
+        <span class="pdf-badge">PDF Pages 16–18</span>
+      </div>
+
+      <h3>10.1 What Is Globalization? (PDF Page 16)</h3>
+      <div class="box box-slide">
+        <div class="box-title">Exact Slide Definition (PDF Page 16)</div>
+        "<strong>Globalization</strong> is the growing <strong>interdependence and integration</strong> of the world's economies, cultures, and populations through <strong>cross-border trade, investment, technology, and the movement of people and information</strong>."
+      </div>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা (Simple Bangla Explanation)</div>
+        <strong>Globalization (বিশ্বায়ন)</strong> হলো আন্তঃসীমান্ত বাণিজ্য, বিনিয়োগ, প্রযুক্তি এবং মানুষ ও তথ্যের চলাচলের মাধ্যমে বিশ্বের বিভিন্ন দেশের অর্থনীতি, সংস্কৃতি ও জনগণের একে অপরের ওপর ক্রমবর্ধমান নির্ভরতা ও সংযুক্তি। সহজ কথায়, আজকের পৃথিবীতে একটি সাধারণ পণ্যও কোনো একটি দেশে একা তৈরি হয় না।
+      </div>
+
+      <h3>10.2 Slide Infographic: "Who Actually Makes Your iPhone?" (PDF Page 16)</h3>
+      <p>
+        Page 16 shows an exploded diagram of an iPhone to prove how globally connected modern production is (Apple's supply chain spans more than 20+ countries; the slide highlights 6 key nations):
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Country</th>
+              <th>Role in Making the iPhone (Slide Page 16)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>USA</strong></td><td>Design + engineering</td></tr>
+            <tr><td><strong>Taiwan</strong></td><td>Advanced chips / semiconductors</td></tr>
+            <tr><td><strong>Japan</strong></td><td>Camera sensors + electronic components</td></tr>
+            <tr><td><strong>South Korea</strong></td><td>OLED displays + memory chips</td></tr>
+            <tr><td><strong>China</strong></td><td>iPhone assembly + manufacturing</td></tr>
+            <tr><td><strong>India</strong></td><td>iPhone assembly + manufacturing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>10.3 Four Effects of Globalization on the Environment (PDF Page 17)</h3>
+      <p>
+        <strong>PDF Page 17</strong> (citing <em>Harvard Business School Online</em>) explains <strong>4 major effects of globalization on the environment</strong>—3 negative effects and 1 positive effect—each paired with a specific real-world example on the slide!
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Effect of Globalization</th>
+              <th>How It Impacts the Environment (Slide Text)</th>
+              <th>Exact Slide Example (PDF Page 17)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Increased Transport of Goods</strong><br /><span style="color:#b91c1c; font-size:12px;">(Negative)</span></td>
+              <td>Shipping products globally harms the environment by <strong>increasing emissions</strong>, <strong>destroying habitats</strong>, and <strong>spreading invasive species</strong>.</td>
+              <td>A <strong>smartphone sold in Bangladesh</strong> may contain rare earth minerals mined in the <strong>Democratic Republic of Congo</strong>, chips made in <strong>Taiwan</strong>, screens in <strong>South Korea</strong>, assembled in <strong>China</strong>, and shipped worldwide. Ships, trucks, and planes generate significant greenhouse gas emissions.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Economic Specialization</strong><br /><span style="color:#b91c1c; font-size:12px;">(Negative)</span></td>
+              <td>While specialization fosters trade and cooperation, it can <strong>quickly deplete natural resources</strong>.</td>
+              <td>International demand for <strong>palm oil</strong> has driven the conversion of tropical forests in <strong>Indonesia and Malaysia</strong> into palm plantations.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Decreased Biodiversity</strong><br /><span style="color:#b91c1c; font-size:12px;">(Negative)</span></td>
+              <td><strong>Habitat loss and climate change</strong>—among other factors—have led to population decline across organisms.</td>
+              <td><strong>Brazil's Amazon region</strong> has expanded <strong>soybean production and cattle ranching</strong> to serve global markets, especially exports to <strong>China and Europe</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Increased Awareness</strong><br /><span style="color:#15803d; font-size:12px;">(Positive)</span></td>
+              <td>As more people learn about globalization's impact, they can <strong>develop new laws and regulations to mitigate it</strong>.</td>
+              <td>Global communication and cooperation helped create international agreements such as the <strong>Paris Agreement (2015)</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box box-bangla">
+        <div class="box-title">বাংলা ব্যাখ্যা: বিশ্বায়নের ৪টি পরিবেশগত প্রভাব</div>
+        ১) <strong>পণ্য পরিবহন বৃদ্ধি (Increased Transport):</strong> বাংলাদেশে বিক্রি হওয়া একটি স্মার্টফোনের খনিজ কঙ্গো থেকে, চিপ তাইওয়ান থেকে, স্ক্রিন দক্ষিণ কোরিয়া থেকে, সংযোজন চীন থেকে হয়ে জাহাজ-বিমানে সারা বিশ্বে আসে—যাতে প্রচুর গ্রিনহাউস গ্যাস নিঃসরণ হয়।
+        <br />২) <strong>অর্থনৈতিক বিশেষায়ন (Economic Specialization):</strong> বিশ্ববাজারে পাম তেলের চাহিদা মেটাতে ইন্দোনেশিয়া ও মালয়েশিয়ার গ্রীষ্মমণ্ডলীয় বন উজাড় করে পাম বাগান করা হয়েছে।
+        <br />৩) <strong>জীববৈচিত্র্য হ্রাস (Decreased Biodiversity):</strong> চীন ও ইউরোপে রপ্তানির জন্য ব্রাজিলের আমাজন বন কেটে সয়াবিন চাষ ও গবাদি পশু পালন বাড়ানো হয়েছে।
+        <br />৪) <strong>সচেতনতা বৃদ্ধি (Increased Awareness — ইতিবাচক দিক):</strong> বিশ্বজুড়ে যোগাযোগ ও সহযোগিতার ফলে <strong>প্যারিস চুক্তি (২০১৫)</strong>-এর মতো আন্তর্জাতিক পরিবেশ আইন তৈরি হয়েছে।
+      </div>
+
+      <p><strong>PDF Page 18:</strong> Closing "Thank you" slide concluding the lecture.</p>
+
+      <!-- Exam Zone Module 10 -->
+      <div class="exam-zone">
+        <div class="exam-heading"><span class="exam-pill">Exam Prep</span> Module 10 Questions &amp; Answers</div>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">Short (2–3 Marks)</span> Define Globalization and give an example of a global supply chain from the slides.</span></summary>
+          <div class="answer-body">
+            <strong>Globalization</strong> is the growing interdependence and integration of the world's economies, cultures, and populations through cross-border trade, investment, technology, and the movement of people and information.<br />
+            <strong>Slide Example:</strong> An <strong>iPhone</strong> is designed in the USA, uses chips from Taiwan, camera sensors from Japan, OLED displays from South Korea, and is assembled in China and India.
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="q-tag tag-slide">Slide-Based</span><span class="q-tag tag-marks">6 Marks (Very High Priority!)</span> Explain the four effects of globalization on the environment with relevant real-world examples from the lecture.</span></summary>
+          <div class="answer-body">
+            <p><strong>Introduction:</strong> Globalization connects countries through cross-border trade, investment, technology, and information. While it boosts economic integration, it produces four major effects on the environment—three harmful and one positive.</p>
+            <p><strong>1. Increased Transport of Goods:</strong> Global shipping increases greenhouse gas emissions, destroys habitats, and spreads invasive species. <em>Example:</em> A smartphone sold in Bangladesh uses rare earth minerals from the DR Congo, chips from Taiwan, screens from South Korea, is assembled in China, and transported worldwide by ships, trucks, and planes.</p>
+            <p><strong>2. Economic Specialization:</strong> Focusing on specific export goods can rapidly deplete local natural resources. <em>Example:</em> Global demand for palm oil has turned vast tropical forests in Indonesia and Malaysia into palm plantations.</p>
+            <p><strong>3. Decreased Biodiversity:</strong> Habitat loss and climate change cause wildlife populations to decline. <em>Example:</em> Brazil's Amazon rainforest has been cleared to expand soybean farming and cattle ranching for exports to China and Europe.</p>
+            <p><strong>4. Increased Awareness (Positive Effect):</strong> Global communication helps people learn about environmental crises and push for stronger international laws. <em>Example:</em> Global cooperation produced the <strong>Paris Agreement (2015)</strong> to fight climate change.</p>
+            <p><strong>Conclusion:</strong> Globalization is a double-edged sword for nature—it intensifies resource pressure through global supply chains, yet it also builds the global awareness and cooperation needed to protect the planet.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="module-nav">
+        <a href="#mod-9">← Previous: Module 9</a>
+        <a href="#mod-revision">Next: ★ Final Revision Hub →</a>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- FINAL REVISION HUB -->
+    <!-- ===================================================== -->
+    <section class="module" id="mod-revision">
+      <div class="module-header">
+        <div>
+          <span class="module-num">Complete Exam Toolkit</span>
+          <h2>★ Final Revision Hub (All 18 Pages)</h2>
+        </div>
+        <span class="pdf-badge">Exam Night Ready</span>
+      </div>
+
+      <!-- 1. Master Glossary -->
+      <h3>A. Master Glossary of Important Definitions &amp; Keywords</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Term / Keyword</th>
+              <th>Clear Exam-Ready Meaning</th>
+              <th>PDF Page</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Economic Growth</strong></td><td>More income, production, trade, investment, and infrastructure ("How much more?").</td><td>Page 2</td></tr>
+            <tr><td><strong>Human Development</strong></td><td>Better health, education, dignity, security, and capabilities ("Better lives for whom?").</td><td>Page 2</td></tr>
+            <tr><td><strong>Sustainable Development</strong></td><td>Meeting present needs without reducing future generations' options ("At what environmental cost?").</td><td>Page 2</td></tr>
+            <tr><td><strong>GDP</strong></td><td>Gross Domestic Product; useful for measuring the economy, weak for wellbeing and nature.</td><td>Page 3</td></tr>
+            <tr><td><strong>HDI</strong></td><td>Human Development Index; measures long &amp; healthy life, access to knowledge, and decent standard of living.</td><td>Page 3</td></tr>
+            <tr><td><strong>EPI</strong></td><td>Environmental Performance Index; numerically marks the environmental performance of a state's policies.</td><td>Page 3</td></tr>
+            <tr><td><strong>Ecological Footprint</strong></td><td>Measures human resource demand/pressure on nature; can be hard to calculate locally.</td><td>Page 3</td></tr>
+            <tr><td><strong>Coupled System &amp; Feedback Loop</strong></td><td>Two-way link where development alters nature, and environmental damage strikes back to reshape development.</td><td>Page 4</td></tr>
+            <tr><td><strong>Modernization Theory</strong></td><td>Claims growth, industrialization, and technology move societies from "traditional" to "modern."</td><td>Page 6</td></tr>
+            <tr><td><strong>Decoupling</strong></td><td>Achieving economic growth independently of environmental degradation via technology and smart resource management.</td><td>Page 10</td></tr>
+            <tr><td><strong>Degrowth</strong></td><td>Companion idea advocating deliberate reduction of excess production/consumption to prioritize wellbeing within ecological limits.</td><td>Page 11 ctx</td></tr>
+            <tr><td><strong>Ecological Modernization</strong></td><td>Making development greener via cleaner tech, circular economy, efficiency, renewables, and better regulation (Risk: over-trusting tech).</td><td>Page 12</td></tr>
+            <tr><td><strong>Environmental Justice</strong></td><td>Asking who causes harm, who benefits, who is exposed, who participates, and who gets compensated (Risk: diagnosing without implementation pathways).</td><td>Page 12</td></tr>
+            <tr><td><strong>EKC (Environmental Kuznets Curve)</strong></td><td>Inverted U-shaped curve showing degradation rises in early growth, peaks at a turning point, then falls in post-industrial economies.</td><td>Page 15</td></tr>
+            <tr><td><strong>Globalization</strong></td><td>Growing interdependence and integration of world economies, cultures, and populations via cross-border trade, investment, tech, people, and info.</td><td>Page 16</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 2. Rapid Short Q&A -->
+      <h3>B. Rapid-Fire Short Q&amp;A (2–3 Marks Each)</h3>
+      <details>
+        <summary>1. What are the 5 development activities and 5 environmental impacts shown in the Two-Way System diagram (Page 4)?</summary>
+        <div class="answer-body">
+          <strong>Development activities:</strong> Industry, transport, urban expansion, agriculture, energy use.<br />
+          <strong>Environmental impacts:</strong> Emissions, pollution, resource depletion, biodiversity loss, health risks.
+        </div>
+      </details>
+      <details>
+        <summary>2. What are the two theoretical lenses shown in the Theory Map (Page 5)?</summary>
+        <div class="answer-body">
+          (1) <strong>Modernization</strong> (growth and technology) and (2) <strong>EKC — Environmental Kuznets Curve</strong> (pollution may rise then fall).
+        </div>
+      </details>
+      <details>
+        <summary>3. Name two development gains and two environmental costs of Bangladesh's leather/tannery industry (Page 9).</summary>
+        <div class="answer-body">
+          <strong>Gains:</strong> Employment, export earnings (also urban livelihoods, industrial skills &amp; value chains).<br />
+          <strong>Costs:</strong> Untreated effluent, river contamination (also worker/community health risks, ecosystem degradation).
+        </div>
+      </details>
+      <details>
+        <summary>4. What is the main risk of Ecological Modernization vs. Environmental Justice (Page 12)?</summary>
+        <div class="answer-body">
+          <strong>Ecological Modernization risk:</strong> May over-trust technology.<br />
+          <strong>Environmental Justice risk:</strong> May diagnose injustice without offering implementation pathways.
+        </div>
+      </details>
+      <details>
+        <summary>5. Give one positive environmental effect of globalization and its slide example (Page 17).</summary>
+        <div class="answer-body">
+          <strong>Positive Effect:</strong> Increased Awareness — people learn about environmental damage and create laws/regulations to mitigate it.<br />
+          <strong>Slide Example:</strong> International cooperation created the <strong>Paris Agreement (2015)</strong>.
+        </div>
+      </details>
+
+      <!-- 3. True / False Quiz -->
+      <h3>C. True / False Practice Questions (Click to Check Answer &amp; Explanation)</h3>
+      <details>
+        <summary>Q1. GDP is a strong indicator for measuring both human wellbeing and environmental health.</summary>
+        <div class="answer-body"><span class="tf-status-false">FALSE.</span> Slide 5 (Page 3) explicitly states that GDP is useful for the economy, but <em>weak for wellbeing and nature</em>.</div>
+      </details>
+      <details>
+        <summary>Q2. The relationship between development and environment is one-way: development affects nature, but nature does not affect development.</summary>
+        <div class="answer-body"><span class="tf-status-false">FALSE.</span> Page 4 explains it is a <em>coupled two-way system</em> with a feedback loop: environmental change also reshapes development.</div>
+      </details>
+      <details>
+        <summary>Q3. Coal-powered industrialization can create jobs, but it also locks in emissions and air pollution.</summary>
+        <div class="answer-body"><span class="tf-status-true">TRUE.</span> This is the exact example given under Modernization Theory on Page 6 (Slide 9).</div>
+      </details>
+      <details>
+        <summary>Q4. Decoupling proposes that economic growth can be achieved independently of environmental degradation through technology and smarter resource management.</summary>
+        <div class="answer-body"><span class="tf-status-true">TRUE.</span> This matches the exact definition of Decoupling on Page 10.</div>
+      </details>
+      <details>
+        <summary>Q5. On the Environmental Kuznets Curve (EKC), environmental degradation decreases during the pre-industrial stage and rises during the post-industrial stage.</summary>
+        <div class="answer-body"><span class="tf-status-false">FALSE.</span> It is the opposite! Degradation <em>rises</em> in pre-industrial/early industrial stages, peaks at the turning point, and <em>decreases</em> in the post-industrial (service sector) stage (Page 15).</div>
+      </details>
+      <details>
+        <summary>Q6. Enforcing rivers as "living entities" and deploying real-time digital sensors are part of Regulatory Enforcement in Bangladesh.</summary>
+        <div class="answer-body"><span class="tf-status-true">TRUE.</span> Both are listed under Pillar 1 (Regulatory Enforcement) on Page 14.</div>
+      </details>
+      <details>
+        <summary>Q7. Global demand for palm oil has driven tropical forest conversion in Brazil's Amazon region.</summary>
+        <div class="answer-body"><span class="tf-status-false">FALSE.</span> Be careful with the slide examples (Page 17)! <strong>Palm oil</strong> drove forest conversion in <strong>Indonesia and Malaysia</strong>, whereas <strong>soybeans and cattle ranching</strong> expanded in <strong>Brazil's Amazon</strong>.</div>
+      </details>
+      <details>
+        <summary>Q8. Ecological Footprint is easy to calculate accurately at the local level.</summary>
+        <div class="answer-body"><span class="tf-status-false">FALSE.</span> Page 3 (Slide 5) specifically notes that Ecological Footprint shows pressure, but <em>can be hard to calculate locally</em>.</div>
+      </details>
+
+      <!-- 4. Master 5/6-Mark Checklist -->
+      <h3>D. Master List of Must-Prepare 5-Mark &amp; 6-Mark Exam Questions</h3>
+      <ol>
+        <li>Explain the three meanings of development (Economic Growth, Human Development, Sustainable Development) and how each leads to different environmental choices. <em>(Module 1 / Page 2)</em></li>
+        <li>Compare GDP, HDI, EPI, and Ecological Footprint as tools for measuring development and environment. <em>(Module 2 / Page 3)</em></li>
+        <li>Explain the two-way coupled relationship between development and environment with a diagram. Is environmental damage unavoidable or a design failure? <em>(Module 3 / Page 4)</em></li>
+        <li>Discuss Modernization Theory and growth-first thinking, including what it helps us see and its limitations. <em>(Module 4 / Page 6)</em></li>
+        <li>Analyze the Bangladesh river pollution case study: development gains vs. environmental costs. <em>(Module 5 / Page 9)</em></li>
+        <li>Compare Decoupling and Degrowth, and explain how Bangladesh can decouple river pollution from development gains using the three pillars. <em>(Modules 6 &amp; 8 / Pages 10, 14)</em></li>
+        <li>Compare Ecological Modernization and Environmental Justice, including their core ideas and risks. <em>(Module 7 / Page 12)</em></li>
+        <li>Explain the Environmental Kuznets Curve (EKC) with a labeled graph, detailing its three stages and turning point. <em>(Module 9 / Page 15)</em></li>
+        <li>Define Globalization and explain its four environmental effects with real-world examples from the lecture. <em>(Module 10 / Pages 16–17)</em></li>
+      </ol>
+
+      <!-- 5. 18-Page Quick Revision Cheat Sheet -->
+      <h3>E. One-Glance Quick Revision Notes (All 18 Pages)</h3>
+      <div class="box box-bangla" style="background:#f8fafc; border-color:#0f766e;">
+        <ul style="margin-bottom:0;">
+          <li><strong>Page 1:</strong> Course GEN203 — Development and Environment (EWU, Md. Ekhtekharul Islam).</li>
+          <li><strong>Page 2:</strong> 3 Meanings of Development — Economic Growth ("How much more?"), Human Development ("Better lives for whom?"), Sustainable Development ("At what environmental cost?").</li>
+          <li><strong>Page 3:</strong> 4 Indicators — GDP (economy only), HDI (health + knowledge + living standard), EPI (state environmental policy score), Footprint (resource pressure; hard locally).</li>
+          <li><strong>Page 4:</strong> Two-Way Coupled System — Industry, transport, urban expansion, agriculture, energy use ↔ Emissions, pollution, depletion, biodiversity loss, health risks (+ Feedback loop).</li>
+          <li><strong>Page 5:</strong> Theory Map — Two Lenses: Modernization (growth &amp; tech) and EKC (pollution rises then falls).</li>
+          <li><strong>Page 6:</strong> Modernization Theory — Traditional → modern via growth/tech; coal creates jobs but locks in emissions.</li>
+          <li><strong>Pages 7–8:</strong> Photo Evidence (Al Jazeera &amp; BBC) — Burning waste dumps, purple toxic river discharge, toxic white river foam beside modern city skyscrapers.</li>
+          <li><strong>Page 9:</strong> Bangladesh River Pollution Case (Tannery/Leather) — Gains (jobs, exports, urban livelihoods, skills) vs. Costs (untreated effluent, river contamination, health risks, ecosystem loss).</li>
+          <li><strong>Page 10:</strong> Decoupling — Economic growth independent of environmental degradation via tech (EVs) &amp; smart resource management.</li>
+          <li><strong>Page 11:</strong> Transition slide (companion concept: Degrowth — scaling down excess consumption for wellbeing within ecological limits).</li>
+          <li><strong>Page 12:</strong> Ecological Modernization (green tech/circular economy; risk: over-trust tech) vs. Environmental Justice (5 fairness questions; risk: lacks implementation pathways).</li>
+          <li><strong>Pages 13–14:</strong> Decoupling BD River Pollution — 3 Pillars: (1) Regulatory Enforcement (ETPs, fines, sensors, DoE, living rivers), (2) Infrastructure Expansion (CETPs, sewage, solid waste, World Bank funding), (3) Sustainable Policy &amp; Incentives (audits, task forces, green factories, GDP eco-metrics, Delta Plan).</li>
+          <li><strong>Page 15:</strong> Environmental Kuznets Curve (EKC) — Inverted U-shape; Y = degradation, X = GDP per capita; Pre-industrial (rises) → Industrial (Turning Point peak) → Post-industrial/service (falls).</li>
+          <li><strong>Page 16:</strong> Globalization definition + iPhone supply chain (USA, Taiwan, Japan, South Korea, China, India).</li>
+          <li><strong>Page 17:</strong> 4 Environmental Effects of Globalization — (1) Increased transport (smartphone in BD), (2) Economic specialization (palm oil in Indonesia/Malaysia), (3) Decreased biodiversity (Amazon soy/cattle for China/Europe), (4) Increased awareness (Paris Agreement 2015).</li>
+          <li><strong>Page 18:</strong> Closing "Thank you" slide.</li>
+        </ul>
+      </div>
+
+      <div class="module-nav">
+        <a href="#mod-10">← Previous: Module 10</a>
+        <a href="#mod-1">↑ Back to Module 1</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<button id="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Back to Top">↑</button>
+
+<script>
+  // Reading Progress Bar & Back-to-Top Button
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const pct = height > 0 ? (scrollTop / height) * 100 : 0;
+    document.getElementById('progress-bar').style.width = pct + '%';
+
+    const topBtn = document.getElementById('top-btn');
+    topBtn.style.display = scrollTop > 400 ? 'block' : 'none';
+
+    updateActiveNav();
+  });
+
+  // Active Sidebar Link Highlighting
+  function updateActiveNav() {
+    const sections = document.querySelectorAll('section.module');
+    const navLinks = document.querySelectorAll('.nav-list a');
+    let currentId = '';
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= 140) currentId = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+  }
+
+  // Mobile Sidebar Toggle
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+  function closeSidebarMobile() {
+    if (window.innerWidth <= 960) {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+  }
+
+  // Expand / Collapse All Details
+  function toggleAllDetails(openState) {
+    document.querySelectorAll('details').forEach(d => d.open = openState);
+  }
+
+  // Offline Instant Search across Modules
+  function handleSearch() {
+    const input = document.getElementById('searchInput');
+    const query = input.value.trim().toLowerCase();
+    const clearBtn = document.getElementById('searchClear');
+    const status = document.getElementById('search-status');
+    const modules = document.querySelectorAll('section.module');
+
+    clearBtn.style.display = query ? 'block' : 'none';
+
+    if (!query) {
+      modules.forEach(m => m.style.display = 'block');
+      status.style.display = 'none';
+      return;
+    }
+
+    let matchCount = 0;
+    modules.forEach(mod => {
+      const text = mod.innerText.toLowerCase();
+      if (text.includes(query)) {
+        mod.style.display = 'block';
+        matchCount++;
+      } else {
+        mod.style.display = 'none';
+      }
+    });
+
+    status.style.display = 'block';
+    status.textContent = matchCount > 0
+      ? `Found in ${matchCount} section${matchCount > 1 ? 's' : ''}`
+      : 'No matching section found';
+  }
+
+  function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    handleSearch();
+  }
+
+  // Initial active link check
+  updateActiveNav();
+</script>
+</body>
+</html>

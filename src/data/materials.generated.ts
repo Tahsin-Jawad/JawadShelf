@@ -422,15 +422,6 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 64047412
       },
       {
-        "id": "Guest Lecture.pdf",
-        "title": "Guest Lecture",
-        "filename": "Guest Lecture.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/GEN%20203/Chapters/Guest%20Lecture.pdf",
-        "sizeInBytes": 13924690
-      },
-      {
         "id": "Week 2 Lecture 1_Environmental Sustainability Intro (updated) (1).pdf",
         "title": "Week 2 Lecture 1 Environmental Sustainability Intro (updated) (1)",
         "filename": "Week 2 Lecture 1_Environmental Sustainability Intro (updated) (1).pdf",
@@ -460,31 +451,13 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 300448
       },
       {
-        "id": "Guest Lecture.html",
-        "title": "Guest Lecture",
-        "filename": "Guest Lecture.html",
+        "id": "development_and_environment_study_notes.html",
+        "title": "Development And Environment Study Notes",
+        "filename": "development_and_environment_study_notes.html",
         "type": "HTML",
         "extension": "html",
-        "url": "/materials/GEN%20203/Others/Guest%20Lecture.html",
-        "sizeInBytes": 48919
-      },
-      {
-        "id": "QUIZ1 PREP.html",
-        "title": "QUIZ1 PREP",
-        "filename": "QUIZ1 PREP.html",
-        "type": "HTML",
-        "extension": "html",
-        "url": "/materials/GEN%20203/Others/QUIZ1%20PREP.html",
-        "sizeInBytes": 68477
-      },
-      {
-        "id": "Week 2.html",
-        "title": "Week 2",
-        "filename": "Week 2.html",
-        "type": "HTML",
-        "extension": "html",
-        "url": "/materials/GEN%20203/Others/Week%202.html",
-        "sizeInBytes": 82668
+        "url": "/materials/GEN%20203/Others/development_and_environment_study_notes.html",
+        "sizeInBytes": 137563
       },
       {
         "id": "week 6.html",
