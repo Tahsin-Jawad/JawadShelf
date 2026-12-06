@@ -35,24 +35,6 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 1416396
       },
       {
-        "id": "10_indexing.pdf",
-        "title": "10 Indexing",
-        "filename": "10_indexing.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20302/Chapters/10_indexing.pdf",
-        "sizeInBytes": 1773147
-      },
-      {
-        "id": "11_Transaction.pdf",
-        "title": "11 Transaction",
-        "filename": "11_Transaction.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20302/Chapters/11_Transaction.pdf",
-        "sizeInBytes": 1352581
-      },
-      {
         "id": "2.DBMS_Archi_Schema.pdf",
         "title": "2.DBMS Archi Schema",
         "filename": "2.DBMS_Archi_Schema.pdf",
@@ -116,6 +98,24 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 721613
       },
       {
+        "id": "10_indexing.pdf",
+        "title": "10 Indexing",
+        "filename": "10_indexing.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/CSE%20302/Chapters/10_indexing.pdf",
+        "sizeInBytes": 1773147
+      },
+      {
+        "id": "11_Transaction.pdf",
+        "title": "11 Transaction",
+        "filename": "11_Transaction.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/CSE%20302/Chapters/11_Transaction.pdf",
+        "sizeInBytes": 1352581
+      },
+      {
         "id": "Lecture 5_practice.pdf",
         "title": "Lecture 5 Practice",
         "filename": "Lecture 5_practice.pdf",
@@ -126,24 +126,6 @@ export const generatedCourses: CourseData[] = [
       }
     ],
     "others": [
-      {
-        "id": "ch 10.html",
-        "title": "Ch 10",
-        "filename": "ch 10.html",
-        "type": "HTML",
-        "extension": "html",
-        "url": "/materials/CSE%20302/Others/ch%2010.html",
-        "sizeInBytes": 96329
-      },
-      {
-        "id": "ch 11.html",
-        "title": "Ch 11",
-        "filename": "ch 11.html",
-        "type": "HTML",
-        "extension": "html",
-        "url": "/materials/CSE%20302/Others/ch%2011.html",
-        "sizeInBytes": 126168
-      },
       {
         "id": "ch 3.html",
         "title": "Ch 3",
@@ -179,6 +161,24 @@ export const generatedCourses: CourseData[] = [
         "extension": "html",
         "url": "/materials/CSE%20302/Others/ch%207.html",
         "sizeInBytes": 80249
+      },
+      {
+        "id": "ch 10.html",
+        "title": "Ch 10",
+        "filename": "ch 10.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/CSE%20302/Others/ch%2010.html",
+        "sizeInBytes": 36255
+      },
+      {
+        "id": "ch 11.html",
+        "title": "Ch 11",
+        "filename": "ch 11.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/CSE%20302/Others/ch%2011.html",
+        "sizeInBytes": 126168
       },
       {
         "id": "LAB 1-2-3.html",
@@ -231,15 +231,6 @@ export const generatedCourses: CourseData[] = [
         "extension": "pdf",
         "url": "/materials/CSE%20345/Chapters/ch-1-2.pdf",
         "sizeInBytes": 6884301
-      },
-      {
-        "id": "ch-10.pdf",
-        "title": "Ch 10",
-        "filename": "ch-10.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20345/Chapters/ch-10.pdf",
-        "sizeInBytes": 3605043
       },
       {
         "id": "ch-3-4.pdf",
@@ -303,6 +294,24 @@ export const generatedCourses: CourseData[] = [
         "extension": "pdf",
         "url": "/materials/CSE%20345/Chapters/Ch-9.pdf",
         "sizeInBytes": 3671976
+      },
+      {
+        "id": "ch-10.pdf",
+        "title": "Ch 10",
+        "filename": "ch-10.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/CSE%20345/Chapters/ch-10.pdf",
+        "sizeInBytes": 3605043
+      },
+      {
+        "id": "ch-11.pdf",
+        "title": "Ch 11",
+        "filename": "ch-11.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/CSE%20345/Chapters/ch-11.pdf",
+        "sizeInBytes": 6715001
       }
     ],
     "others": [
@@ -314,15 +323,6 @@ export const generatedCourses: CourseData[] = [
         "extension": "html",
         "url": "/materials/CSE%20345/Others/ch_1_2.html",
         "sizeInBytes": 89765
-      },
-      {
-        "id": "CH-10.html",
-        "title": "CH 10",
-        "filename": "CH-10.html",
-        "type": "HTML",
-        "extension": "html",
-        "url": "/materials/CSE%20345/Others/CH-10.html",
-        "sizeInBytes": 142155
       },
       {
         "id": "ch_3_4.html",
@@ -386,6 +386,15 @@ export const generatedCourses: CourseData[] = [
         "extension": "html",
         "url": "/materials/CSE%20345/Others/CH-9.html",
         "sizeInBytes": 160144
+      },
+      {
+        "id": "CH-10.html",
+        "title": "CH 10",
+        "filename": "CH-10.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/CSE%20345/Others/CH-10.html",
+        "sizeInBytes": 142155
       }
     ]
   },
