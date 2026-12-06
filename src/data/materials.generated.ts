@@ -404,6 +404,15 @@ export const generatedCourses: CourseData[] = [
     "title": "GEN 203",
     "chapters": [
       {
+        "id": "Climate_Change_Basic_Lecture_GEN 203.pdf",
+        "title": "Climate Change Basic Lecture GEN 203",
+        "filename": "Climate_Change_Basic_Lecture_GEN 203.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/GEN%20203/Chapters/Climate_Change_Basic_Lecture_GEN%20203.pdf",
+        "sizeInBytes": 64047412
+      },
+      {
         "id": "Guest Lecture.pdf",
         "title": "Guest Lecture",
         "filename": "Guest Lecture.pdf",
@@ -432,6 +441,15 @@ export const generatedCourses: CourseData[] = [
       }
     ],
     "others": [
+      {
+        "id": "climate_change_complete_study_notes_exam_bank.html",
+        "title": "Climate Change Complete Study Notes Exam Bank",
+        "filename": "climate_change_complete_study_notes_exam_bank.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/GEN%20203/Others/climate_change_complete_study_notes_exam_bank.html",
+        "sizeInBytes": 269952
+      },
       {
         "id": "Guest Lecture.html",
         "title": "Guest Lecture",
