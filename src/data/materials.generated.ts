@@ -457,7 +457,7 @@ export const generatedCourses: CourseData[] = [
         "type": "HTML",
         "extension": "html",
         "url": "/materials/GEN%20203/Others/climate_change_complete_study_notes_exam_bank.html",
-        "sizeInBytes": 269952
+        "sizeInBytes": 300448
       },
       {
         "id": "Guest Lecture.html",

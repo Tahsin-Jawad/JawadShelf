@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GEN203: Climate Change — Complete Study Notes & Exam Question Bank</title>
+  <title>GEN203: Climate Change — Complete Study Notes, Sir's Topics & Exam Bank</title>
   <style>
     :root {
       --primary: #0f4c5c;
@@ -18,13 +18,15 @@
       --success-bg: #dcfce7;
       --bangla: #4338ca;
       --bangla-bg: #eef2ff;
+      --sir-purple: #6d28d9;
+      --sir-bg: #f5f3ff;
       --bg-body: #f8fafc;
       --bg-card: #ffffff;
       --text-main: #1e293b;
       --text-muted: #475569;
       --border: #cbd5e1;
       --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-      --sidebar-width: 290px;
+      --sidebar-width: 295px;
     }
 
     * {
@@ -45,7 +47,6 @@
       font-size: 16px;
     }
 
-    /* Layout */
     .app-container {
       display: flex;
       min-height: 100vh;
@@ -63,11 +64,11 @@
       overflow-y: auto;
       z-index: 1000;
       transition: transform 0.3s ease;
-      padding-bottom: 2rem;
+      padding-bottom: 2.5rem;
     }
 
     .sidebar-header {
-      padding: 1.4rem 1.2rem;
+      padding: 1.3rem 1.2rem;
       background: #071e26;
       border-bottom: 1px solid rgba(255,255,255,0.1);
     }
@@ -85,7 +86,7 @@
     }
 
     .sidebar-header h1 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       line-height: 1.3;
     }
@@ -93,11 +94,11 @@
     .sidebar-header p {
       font-size: 0.8rem;
       color: #94a3b8;
-      margin-top: 0.3rem;
+      margin-top: 0.25rem;
     }
 
     .search-box {
-      padding: 0.9rem 1.1rem;
+      padding: 0.85rem 1.1rem;
       background: #0d3644;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
@@ -109,7 +110,7 @@
       border: 1px solid #334155;
       background: #071e26;
       color: #fff;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
     }
 
@@ -122,14 +123,14 @@
     }
 
     .nav-group {
-      padding: 0.6rem 0;
+      padding: 0.55rem 0;
       border-bottom: 1px solid rgba(255,255,255,0.07);
     }
 
     .nav-part-title {
       display: block;
-      padding: 0.45rem 1.2rem;
-      font-size: 0.78rem;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.77rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.7px;
@@ -143,10 +144,10 @@
 
     .nav-links li a {
       display: block;
-      padding: 0.35rem 1.2rem 0.35rem 1.7rem;
+      padding: 0.32rem 1.2rem 0.32rem 1.65rem;
       color: #cbd5e1;
       text-decoration: none;
-      font-size: 0.87rem;
+      font-size: 0.85rem;
       transition: all 0.2s;
       border-left: 3px solid transparent;
     }
@@ -189,7 +190,7 @@
       margin-left: var(--sidebar-width);
       flex: 1;
       padding: 2rem 2.5rem 4rem;
-      max-width: 1120px;
+      max-width: 1140px;
     }
 
     /* Hero Banner */
@@ -226,7 +227,7 @@
     .hero p {
       font-size: 1.02rem;
       color: #e2e8f0;
-      max-width: 820px;
+      max-width: 840px;
     }
 
     .quick-controls {
@@ -237,7 +238,7 @@
     }
 
     .btn {
-      padding: 0.5rem 1rem;
+      padding: 0.52rem 1.05rem;
       border-radius: 6px;
       border: none;
       font-size: 0.88rem;
@@ -253,6 +254,11 @@
     .btn-light {
       background: #ffffff;
       color: var(--primary);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
     }
 
     .btn-outline {
@@ -289,6 +295,35 @@
       color: #cbd5e1;
     }
 
+    /* Sir's Banner */
+    .sir-banner {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 60%, #7c3aed 100%);
+      color: #fff;
+      padding: 1.7rem 1.9rem;
+      border-radius: 12px;
+      margin: 3.2rem 0 1.6rem;
+      border-left: 7px solid #fbbf24;
+      box-shadow: var(--shadow);
+    }
+
+    .sir-banner .part-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fde68a;
+      font-weight: 800;
+    }
+
+    .sir-banner h2 {
+      font-size: 1.7rem;
+      margin: 0.25rem 0 0.4rem;
+    }
+
+    .sir-banner p {
+      font-size: 0.96rem;
+      color: #ede9fe;
+    }
+
     /* Topic Card */
     .topic-card {
       background: var(--bg-card);
@@ -299,26 +334,48 @@
       box-shadow: var(--shadow);
     }
 
+    .sir-card {
+      background: var(--bg-card);
+      border: 1.5px solid #c4b5fd;
+      border-top: 5px solid var(--sir-purple);
+      border-radius: 12px;
+      padding: 1.7rem 1.9rem;
+      margin-bottom: 1.7rem;
+      box-shadow: var(--shadow);
+    }
+
     .topic-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 1rem;
+      flex-wrap: wrap;
+      gap: 0.8rem;
       border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 0.7rem;
-      margin-bottom: 1.1rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
     }
 
     .topic-header h3 {
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       color: var(--primary);
+    }
+
+    .sir-card .topic-header h3 {
+      color: #4c1d95;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
     }
 
     .slide-ref {
       font-size: 0.78rem;
       background: #e2e8f0;
       color: #334155;
-      padding: 0.2rem 0.6rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 5px;
       font-weight: 600;
       white-space: nowrap;
@@ -335,14 +392,36 @@
       white-space: nowrap;
     }
 
+    .sir-tag-actual {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #22c55e;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .sir-tag-gen {
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #8b5cf6;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
     /* Structured Learning Blocks */
     .concept-grid {
       display: grid;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
     .info-block {
-      padding: 0.85rem 1.1rem;
+      padding: 0.9rem 1.15rem;
       border-radius: 8px;
       background: #f8fafc;
       border-left: 4px solid var(--primary-light);
@@ -350,7 +429,7 @@
 
     .info-block strong.label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: var(--primary);
@@ -360,7 +439,7 @@
     .bangla-box {
       background: var(--bangla-bg);
       border-left: 4px solid var(--bangla);
-      padding: 0.85rem 1.1rem;
+      padding: 0.9rem 1.15rem;
       border-radius: 8px;
       color: #1e1b4b;
     }
@@ -368,21 +447,21 @@
     .bangla-box strong.label {
       color: var(--bangla);
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       margin-bottom: 0.25rem;
     }
 
     .example-box {
       background: #f0fdf4;
       border-left: 4px solid var(--success);
-      padding: 0.85rem 1.1rem;
+      padding: 0.9rem 1.15rem;
       border-radius: 8px;
     }
 
     .example-box strong.label {
       color: var(--success);
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
       margin-bottom: 0.25rem;
     }
@@ -391,29 +470,46 @@
       background: var(--accent-bg);
       border: 1px solid #fbbf24;
       border-left: 5px solid var(--accent);
-      padding: 0.9rem 1.1rem;
+      padding: 0.95rem 1.15rem;
       border-radius: 8px;
     }
 
     .exam-def-box strong.label {
       color: #92400e;
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
       margin-bottom: 0.25rem;
+    }
+
+    .sir-answer-box {
+      background: #faf5ff;
+      border: 1px solid #d8b4fe;
+      border-left: 5px solid var(--sir-purple);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+    }
+
+    .sir-answer-box strong.label {
+      color: #581c87;
+      display: block;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 0.35rem;
     }
 
     .warning-box {
       background: var(--danger-bg);
       border-left: 4px solid var(--danger);
-      padding: 0.85rem 1.1rem;
+      padding: 0.9rem 1.15rem;
       border-radius: 8px;
     }
 
     .warning-box strong.label {
       color: var(--danger);
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
       margin-bottom: 0.25rem;
     }
@@ -433,7 +529,7 @@
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       padding: 1.2rem;
-      margin: 1.2rem 0;
+      margin: 1rem 0;
     }
 
     .visual-title {
@@ -497,7 +593,7 @@
     /* Tables */
     .table-responsive {
       overflow-x: auto;
-      margin: 1rem 0;
+      margin: 0.9rem 0;
     }
 
     table {
@@ -530,7 +626,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 0.9rem;
-      margin: 1rem 0;
+      margin: 0.9rem 0;
     }
 
     .stat-card {
@@ -564,7 +660,7 @@
       font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: 0.5px;
-      margin: 1rem 0;
+      margin: 0.9rem 0;
     }
 
     .formula-banner span {
@@ -687,8 +783,8 @@
         margin-left: 0;
         padding: 4.8rem 1.1rem 3rem;
       }
-      .topic-card {
-        padding: 1.2rem 1.2rem;
+      .topic-card, .sir-card {
+        padding: 1.2rem;
       }
     }
 
@@ -705,7 +801,7 @@
       .qa-answer {
         display: block !important;
       }
-      .topic-card, .qa-item {
+      .topic-card, .sir-card, .qa-item {
         break-inside: avoid;
         box-shadow: none;
       }
@@ -726,11 +822,11 @@
       <div class="sidebar-header">
         <span class="course-tag">GEN203 • WEEK 13–14</span>
         <h1>Climate Change Study Guide</h1>
-        <p>Complete 56-Slide Coverage + Exam Bank</p>
+        <p>56 Slides + Sir's Notes + Exam Bank</p>
       </div>
 
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search topic (e.g., albedo, Paris, methane)..." onkeyup="filterNotes()" />
+        <input type="text" id="searchInput" placeholder="Search topic (e.g., IPCC, Bhutan, CBDR)..." onkeyup="filterNotes()" />
       </div>
 
       <div class="nav-group">
@@ -802,6 +898,21 @@
       </div>
 
       <div class="nav-group">
+        <a href="#sirs-topics" class="nav-part-title" style="color:#d8b4fe;" onclick="closeSidebarMobile()">★ Sir's Important Topics</a>
+        <ul class="nav-links">
+          <li><a href="#sir-topic-1" onclick="closeSidebarMobile()">1. Why Climate Change & IPCC</a></li>
+          <li><a href="#sir-topic-2" onclick="closeSidebarMobile()">2. GHGs, Waves & CO₂ Bucket (***)</a></li>
+          <li><a href="#sir-topic-3" onclick="closeSidebarMobile()">3. Bhutan & Sources by Sector (***)</a></li>
+          <li><a href="#sir-topic-4" onclick="closeSidebarMobile()">4. Evidence: Climate Is Changing (***)</a></li>
+          <li><a href="#sir-topic-5" onclick="closeSidebarMobile()">5. Developed vs Developing & Grant/Loan</a></li>
+          <li><a href="#sir-topic-6" onclick="closeSidebarMobile()">6. BD Risk, Disasters & Impact Layers</a></li>
+          <li><a href="#sir-topic-7" onclick="closeSidebarMobile()">7. Mitigation, Adaptation & CPP (*****)</a></li>
+          <li><a href="#sir-topic-8" onclick="closeSidebarMobile()">8. Transport, UNFCCC, COP & CBDR-RC</a></li>
+          <li><a href="#sir-quick-rev" onclick="closeSidebarMobile()">9. Sir's Quick Revision & Short Q&A</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
         <a href="#exam-bank" class="nav-part-title" style="color:#fde047;" onclick="closeSidebarMobile()">★ Exam Question Bank</a>
         <ul class="nav-links">
           <li><a href="#tf-section" onclick="closeSidebarMobile()">A. True / False (30 Questions)</a></li>
@@ -825,9 +936,10 @@
         </div>
         <h1>Climate Change: Complete Master Study Notes</h1>
         <p>
-          A complete, beginner-friendly, bilingual (Easy English + সহজ বাংলা) guide covering every single concept, diagram, graph, statistic, and Bangladesh example across all 56 lecture slides—paired with a full university exam question bank.
+          A complete, beginner-friendly, bilingual (Easy English + সহজ বাংলা) guide covering every single concept, diagram, graph, statistic, and Bangladesh example across all 56 lecture slides—plus Sir's handwritten class notes and a full university exam question bank.
         </p>
         <div class="quick-controls">
+          <button class="btn btn-accent" onclick="downloadThisFile()">⬇ Download HTML File</button>
           <button class="btn btn-light" onclick="toggleAllAnswers(true)">Expand All Exam Answers</button>
           <button class="btn btn-outline" onclick="toggleAllAnswers(false)">Collapse All Exam Answers</button>
           <button class="btn btn-outline" onclick="window.print()">Print / Save as PDF</button>
@@ -871,7 +983,7 @@
       <div class="topic-card searchable" id="weather-vs-climate">
         <div class="topic-header">
           <h3>1. Weather vs. Climate (আবহাওয়া বনাম জলবায়ু)</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slide 5</span>
           </div>
@@ -979,11 +1091,7 @@
                   <marker id="arrowYellow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
                     <path d="M0,0 L0,6 L7,3 z" fill="#facc15"/>
                   </marker>
-                  <marker id="arrowDark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill="#0f4c5c"/>
-                  </marker>
                 </defs>
-                <!-- Sky & Surface -->
                 <rect x="20" y="30" width="720" height="220" fill="url(#skyGrad)" rx="8"/>
                 <rect x="20" y="250" width="720" height="45" fill="#d97706" opacity="0.35" rx="4"/>
                 <line x1="20" y1="55" x2="740" y2="55" stroke="#0369a1" stroke-dasharray="6,4" stroke-width="2"/>
@@ -1066,7 +1174,7 @@
       <div class="topic-card searchable" id="greenhouse-effect">
         <div class="topic-header">
           <h3>3. Natural vs. Enhanced Greenhouse Effect (প্রাকৃতিক বনাম বর্ধিত গ্রিনহাউস প্রভাব)</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slides 7–8, 10</span>
           </div>
@@ -1172,21 +1280,16 @@
             </div>
           </div>
 
-          <!-- SVG Comparison Diagram of Slide 7 & 10 -->
           <div class="svg-wrapper" style="margin-top:1rem;">
             <svg width="760" height="260" viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg">
-              <!-- Left Panel: Natural -->
               <rect x="10" y="10" width="360" height="240" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
               <text x="190" y="34" text-anchor="middle" font-weight="bold" fill="#0369a1" font-size="14">Natural Greenhouse Effect</text>
               <circle cx="55" cy="65" r="22" fill="#facc15"/>
               <text x="55" y="69" text-anchor="middle" font-size="11" font-weight="bold" fill="#713f12">Sun</text>
-              <!-- Atmosphere band -->
               <rect x="25" y="105" width="330" height="45" rx="6" fill="#bae6fd" opacity="0.75"/>
               <text x="190" y="132" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c4a6e">Normal Greenhouse Gases (Thin Layer)</text>
-              <!-- Earth -->
               <rect x="25" y="205" width="330" height="32" rx="5" fill="#15803d"/>
               <text x="190" y="225" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Earth's Surface (Comfortable Warmth)</text>
-              <!-- Arrows -->
               <line x1="75" y1="82" x2="120" y2="202" stroke="#eab308" stroke-width="3"/>
               <text x="68" y="168" font-size="10" fill="#854d0e" font-weight="bold">Solar Radiation</text>
               <line x1="185" y1="202" x2="185" y2="55" stroke="#dc2626" stroke-width="3"/>
@@ -1194,19 +1297,15 @@
               <line x1="230" y1="145" x2="255" y2="202" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="4,3"/>
               <text x="292" y="180" text-anchor="middle" font-size="10" fill="#9a3412" font-weight="bold">Balanced re-emitted heat</text>
 
-              <!-- Right Panel: Human Enhanced -->
               <rect x="390" y="10" width="360" height="240" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
               <text x="570" y="34" text-anchor="middle" font-weight="bold" fill="#991b1b" font-size="14">Human-Enhanced Greenhouse Effect</text>
               <circle cx="435" cy="65" r="22" fill="#facc15"/>
               <text x="435" y="69" text-anchor="middle" font-size="11" font-weight="bold" fill="#713f12">Sun</text>
-              <!-- Thick Atmosphere band -->
               <rect x="405" y="98" width="330" height="58" rx="6" fill="#fecaca" stroke="#ef4444" stroke-width="1.5"/>
               <text x="570" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#7f1d1d">MORE Greenhouse Gases (CO₂, CH₄, N₂O)</text>
               <text x="570" y="140" text-anchor="middle" font-size="10.5" fill="#991b1b">(Thick Heat-Trapping Blanket)</text>
-              <!-- Earth -->
               <rect x="405" y="205" width="330" height="32" rx="5" fill="#b91c1c"/>
               <text x="570" y="225" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Earth's Surface (Higher Temperatures)</text>
-              <!-- Arrows -->
               <line x1="455" y1="82" x2="500" y2="202" stroke="#eab308" stroke-width="3"/>
               <line x1="555" y1="202" x2="555" y2="62" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,3"/>
               <text x="645" y="72" text-anchor="middle" font-size="11" fill="#991b1b" font-weight="bold">LESS heat escapes to space</text>
@@ -1216,7 +1315,7 @@
             </svg>
           </div>
           <div class="visual-caption">
-            <strong>Crucial Key Point (Slide 9):</strong> Greenhouse gases <em>do not create new heat from nothing</em>. Instead, they act like a gatekeeper that <strong>slows down how quickly Earth's heat escapes back into space</strong>. Why do they trap heat? Because GHG molecules absorb outgoing heat radiation (infrared) emitted by Earth's surface and re-emit that heat in all directions, including back downward toward the surface.
+            <strong>Crucial Key Point (Slide 9):</strong> Greenhouse gases <em>do not create new heat from nothing</em>. Instead, they act like a gatekeeper that <strong>slows down how quickly Earth's heat escapes back into space</strong>. Why do they trap heat? Because GHG molecules absorb outgoing longwave heat radiation (infrared) emitted by Earth's surface and re-emit that heat in all directions, including back downward toward the surface.
           </div>
         </div>
       </div>
@@ -1275,7 +1374,7 @@
       <div class="topic-card searchable" id="co2-bucket">
         <div class="topic-header">
           <h3>6. CO₂ Accumulation (Bucket Analogy), Carbon Sources & Carbon Sinks</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slide 12</span>
           </div>
@@ -1294,46 +1393,24 @@
             • <strong>Carbon Sink (কার্বন আধার বা শোষণকারী):</strong> যারা বায়ুমণ্ডল থেকে CO₂ শুষে নিয়ে জমা রাখে (অর্থাৎ বালতির নিচ দিয়ে পানি বের করে দেয়)। যেমন—<strong>১. মহাসাগর (সবচেয়ে বড় কার্বন সিঙ্ক), ২. বনভূমি/গাছপালা, এবং ৩. মাটি</strong>।<br/>
             • <strong>সমস্যা কী?</strong> মানুষ যে গতিতে বালতিতে CO₂ ঢালছে, প্রকৃতি সেই গতিতে শুষে নিতে পারছে না। তার ওপর গাছ কাটার (Deforestation) ফলে বনভূমি কার্বন সিঙ্ক না থেকে উল্টো কার্বন উৎসে পরিণত হচ্ছে। তাই বায়ুমণ্ডলে CO₂ জমতেই থাকছে।
           </div>
-        </div>
 
-        <div class="concept-grid">
-          <div class="info-block">
-            <strong class="label">1. Basic Idea — Why Does $\text{CO}_2$ Accumulate? (Bucket Analogy)</strong>
-            Think of the atmosphere as a <strong>bucket</strong> and $\text{CO}_2$ as <strong>water</strong>. <strong>Carbon sources</strong> pour $\text{CO}_2$ <em>into</em> the bucket, while <strong>carbon sinks</strong> drain $\text{CO}_2$ <em>out of</em> the bucket. Because human activities are pouring $\text{CO}_2$ in much faster than oceans, forests, and soils can absorb it, the $\text{CO}_2$ level in the atmosphere keeps rising and accumulating!
-          </div>
-
-          <div class="bangla-box">
-            <strong class="label">2. সহজ বাংলা ব্যাখ্যা (বালতির উদাহরণ ও উৎস বনাম আধার)</strong>
-            বায়ুমণ্ডলকে একটি <strong>বালতি</strong> এবং কার্বন ডাই-অক্সাইডকে ($\text{CO}_2$) <strong>পানি</strong> হিসেবে কল্পনা করুন:<br/>
-            • <strong>Carbon Source (কার্বন উৎস):</strong> যারা বায়ুমণ্ডলে $\text{CO}_2$ ছাড়ে (অর্থাৎ বালতিতে পানি ঢালে)। যেমন—কলকারখানা, গাড়ি, বিদ্যুৎকেন্দ্র (মানুষের কর্মকাণ্ড সবচেয়ে বড় কার্বন উৎস)।<br/>
-            • <strong>Carbon Sink (কার্বন আধার বা শোষণকারী):</strong> যারা বায়ুমণ্ডল থেকে $\text{CO}_2$ শুষে নিয়ে জমা রাখে (অর্থাৎ বালতির নিচ দিয়ে পানি বের করে দেয়)। যেমন—<strong>১. মহাসাগর (সবচেয়ে বড় কার্বন সিঙ্ক), ২. বনভূমি/গাছপালা, এবং ৩. মাটি</strong>।<br/>
-            • <strong>সমস্যা কী?</strong> মানুষ যে গতিতে বালতিতে $\text{CO}_2$ ঢালছে, প্রকৃতি সেই গতিতে শুষে নিতে পারছে না। তার ওপর গাছ কাটার (Deforestation) ফলে বনভূমি কার্বন সিঙ্ক না থেকে উল্টো কার্বন উৎসে পরিণত হচ্ছে। তাই বায়ুমণ্ডলে $\text{CO}_2$ জমতেই থাকছে।
-          </div>
-
-          <!-- SVG Diagram of Slide 12 -->
           <div class="visual-box">
             <div class="visual-title">Diagram: Carbon Sources vs. Carbon Sinks (Recreated from Slide 12)</div>
             <div class="svg-wrapper">
               <svg width="760" height="250" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg">
-                <!-- Sky -->
                 <rect x="15" y="10" width="730" height="145" fill="#f0f9ff" rx="8"/>
-                <!-- Ground / Soil -->
                 <rect x="15" y="155" width="730" height="80" fill="#78350f" rx="4"/>
                 <rect x="15" y="155" width="730" height="14" fill="#22c55e"/>
-                <!-- Ocean Basin -->
                 <path d="M270,155 Q375,245 480,155 Z" fill="#0284c7"/>
 
-                <!-- Source: Buildings/Human Activity -->
                 <rect x="65" y="85" width="35" height="70" fill="#64748b"/>
                 <rect x="105" y="68" width="42" height="87" fill="#475569"/>
                 <rect x="152" y="95" width="30" height="60" fill="#94a3b8"/>
-                <!-- Upward Red Arrow -->
                 <polygon points="125,18 110,38 119,38 119,58 131,58 131,38 140,38" fill="#dc2626"/>
                 <text x="165" y="42" font-size="13" font-weight="bold" fill="#dc2626">CO₂ ↑</text>
                 <text x="125" y="182" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fef08a">Human activity is the</text>
                 <text x="125" y="197" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fef08a">biggest carbon source</text>
 
-                <!-- Sink 1: Ocean -->
                 <polygon points="375,142 360,122 369,122 369,102 381,102 381,122 390,122" fill="#16a34a"/>
                 <text x="412" y="126" font-size="13" font-weight="bold" fill="#15803d">CO₂ ↓</text>
                 <circle cx="375" cy="52" r="14" fill="#334155"/>
@@ -1341,7 +1418,6 @@
                 <text x="375" y="80" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">The ocean is the</text>
                 <text x="375" y="94" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">biggest carbon sink</text>
 
-                <!-- Sink 2: Forests -->
                 <rect x="595" y="120" width="10" height="35" fill="#713f12"/>
                 <circle cx="600" cy="105" r="24" fill="#15803d"/>
                 <rect x="635" y="120" width="10" height="35" fill="#713f12"/>
@@ -1353,7 +1429,6 @@
                 <text x="615" y="22" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">Forests are carbon sinks, but deforestation</text>
                 <text x="615" y="35" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626">can turn them into carbon sources</text>
 
-                <!-- Sink 3: Soils -->
                 <circle cx="215" cy="182" r="13" fill="#334155"/>
                 <text x="215" y="187" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11">3</text>
                 <text x="215" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Soils store massive</text>
@@ -1423,7 +1498,7 @@
       <div class="topic-card searchable" id="feedback-loops">
         <div class="topic-header">
           <h3>8. Climate Feedback Loops: Ice-Albedo & Water Vapour Feedback</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slides 14–15</span>
           </div>
@@ -1444,7 +1519,6 @@
             <div class="visual-title">Two Key Amplifying Feedback Loops (Slide 14)</div>
             <div class="svg-wrapper">
               <svg width="760" height="230" viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg">
-                <!-- Left Loop: Ice-Albedo -->
                 <rect x="10" y="10" width="360" height="210" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
                 <text x="190" y="34" text-anchor="middle" font-weight="bold" fill="#1e40af" font-size="14">1. Ice-Albedo Feedback Loop</text>
                 
@@ -1461,13 +1535,11 @@
                 <rect x="110" y="175" width="160" height="32" rx="6" fill="#991b1b"/>
                 <text x="190" y="195" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">EVEN MORE WARMING</text>
 
-                <!-- Arrows Left -->
                 <path d="M135,80 L100,105" stroke="#1e40af" stroke-width="2.5"/>
                 <path d="M162,126 L183,126" stroke="#1e40af" stroke-width="2.5"/>
                 <path d="M250,154 L220,173" stroke="#dc2626" stroke-width="2.5"/>
                 <path d="M110,191 Q35,191 112,68" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
 
-                <!-- Right Loop: Water Vapour -->
                 <rect x="390" y="10" width="360" height="210" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
                 <text x="570" y="34" text-anchor="middle" font-weight="bold" fill="#166534" font-size="14">2. Water Vapour Feedback Loop</text>
 
@@ -1484,7 +1556,6 @@
                 <rect x="480" y="175" width="180" height="32" rx="6" fill="#991b1b"/>
                 <text x="570" y="195" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">Stronger Greenhouse Effect</text>
 
-                <!-- Arrows Right -->
                 <path d="M515,80 L480,105" stroke="#166534" stroke-width="2.5"/>
                 <path d="M552,126 L568,126" stroke="#166534" stroke-width="2.5"/>
                 <path d="M630,154 L600,173" stroke="#dc2626" stroke-width="2.5"/>
@@ -1521,7 +1592,7 @@
       <div class="topic-card searchable" id="main-ghgs">
         <div class="topic-header">
           <h3>1. The Four Main Greenhouse Gases & Global Warming Potential (GWP)</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slides 17, 25</span>
           </div>
@@ -1637,32 +1708,26 @@
             <div class="svg-wrapper">
               <svg width="760" height="220" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
                 <rect x="10" y="10" width="740" height="200" rx="8" fill="#0f172a"/>
-                <!-- Grid & Axes -->
                 <line x1="75" y1="30" x2="75" y2="175" stroke="#64748b" stroke-width="1.5"/>
                 <line x1="75" y1="175" x2="700" y2="175" stroke="#64748b" stroke-width="1.5"/>
-                <!-- 300 ppm dashed line -->
                 <line x1="75" y1="95" x2="700" y2="95" stroke="#ffffff" stroke-dasharray="6,4" stroke-width="1.5"/>
                 <text x="82" y="88" fill="#f8fafc" font-size="11" font-weight="bold">300 ppm line: For 800,000 years, CO₂ NEVER went above this line</text>
 
-                <!-- Y labels -->
                 <text x="68" y="38" text-anchor="end" fill="#cbd5e1" font-size="10">440 ppm</text>
                 <text x="68" y="98" text-anchor="end" fill="#cbd5e1" font-size="10">300 ppm</text>
                 <text x="68" y="165" text-anchor="end" fill="#cbd5e1" font-size="10">180 ppm</text>
 
-                <!-- X labels -->
                 <text x="90" y="193" text-anchor="middle" fill="#fbbf24" font-size="10">800,000 yrs ago</text>
                 <text x="240" y="193" text-anchor="middle" fill="#fbbf24" font-size="10">600,000</text>
                 <text x="390" y="193" text-anchor="middle" fill="#fbbf24" font-size="10">400,000</text>
                 <text x="540" y="193" text-anchor="middle" fill="#fbbf24" font-size="10">200,000</text>
                 <text x="675" y="193" text-anchor="middle" fill="#fbbf24" font-size="10">Today (0)</text>
 
-                <!-- Ice core fluctuating line (yellow) -->
                 <polyline points="85,155 110,120 140,150 175,165 205,125 245,158 290,130 330,162 375,112 415,158 455,100 495,160 535,122 575,162 615,115 655,158 672,112"
                           fill="none" stroke="#fbbf24" stroke-width="2.2"/>
-                <!-- Modern spike (red) -->
                 <line x1="672" y1="112" x2="675" y2="34" stroke="#ef4444" stroke-width="4"/>
                 <circle cx="675" cy="34" r="4.5" fill="#ef4444"/>
-                <text x="683" y="38" fill="#fca5a5" font-size="11" font-weight="bold">Today (>420 ppm)</text>
+                <text x="683" y="38" fill="#fca5a5" font-size="11" font-weight="bold">Today (&gt;420 ppm)</text>
                 <text x="683" y="70" fill="#cbd5e1" font-size="10">← 1958</text>
                 <text x="683" y="98" fill="#cbd5e1" font-size="10">← 1911 (Crossed 300 ppm)</text>
               </svg>
@@ -1683,7 +1748,7 @@
       <div class="topic-card searchable" id="methane-paddy">
         <div class="topic-header">
           <h3>4. Methane (CH₄): Smaller Amount, Strong Warming & Paddy Field Process</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slides 21–22</span>
           </div>
@@ -1717,29 +1782,22 @@
             </ol>
           </div>
 
-          <!-- SVG Diagram of Slide 22 Paddy Field Methane -->
           <div class="visual-box">
             <div class="visual-title">Diagram: How Methane (CH₄) Forms in a Flooded Paddy Field (Recreated from Slide 22)</div>
             <div class="svg-wrapper">
               <svg width="760" height="235" viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg">
-                <!-- Sky -->
                 <rect x="15" y="10" width="730" height="90" fill="#f0f9ff" rx="8"/>
-                <!-- Flood Water -->
                 <rect x="15" y="100" width="730" height="45" fill="#7dd3fc"/>
                 <text x="595" y="127" font-size="12" font-weight="bold" fill="#0369a1">1. Flooded Water (Blocks O₂ from air)</text>
-                <!-- Oxygen blocked symbol -->
                 <text x="480" y="65" font-size="12" font-weight="bold" fill="#dc2626">O₂ from air blocked ✕</text>
                 <line x1="520" y1="72" x2="520" y2="98" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
 
-                <!-- Waterlogged Soil -->
                 <rect x="15" y="145" width="730" height="80" fill="#57534e" rx="4"/>
                 <text x="380" y="213" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fef08a">WATERLOGGED, OXYGEN-POOR SOIL (Dead roots + Anaerobic Microbes → CH₄)</text>
 
-                <!-- Rice Plant 1 & 2 -->
                 <path d="M180,175 L180,45 M180,95 Q150,70 135,85 M180,85 Q210,60 225,75 M180,65 Q155,40 145,50" stroke="#15803d" stroke-width="4" fill="none"/>
                 <path d="M340,175 L340,45 M340,95 Q310,70 295,85 M340,85 Q370,60 385,75 M340,65 Q315,40 305,50" stroke="#15803d" stroke-width="4" fill="none"/>
 
-                <!-- CH4 bubbles & upward path through plant -->
                 <circle cx="170" cy="175" r="5" fill="#fde047"/>
                 <circle cx="192" cy="168" r="5" fill="#fde047"/>
                 <circle cx="330" cy="175" r="5" fill="#fde047"/>
@@ -1777,7 +1835,7 @@
       <div class="topic-card searchable" id="sector-emissions">
         <div class="topic-header">
           <h3>6. Greenhouse Gas Emissions by Economic Sector: Global vs. Bangladesh</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slides 24–25</span>
           </div>
@@ -1817,14 +1875,6 @@
                   <td><strong>90.6 million t</strong></td>
                   <td>Flooded paddy rice fields (CH₄), livestock, and fertiliser use (N₂O).</td>
                 </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>1</strong></td>
-                  <td><strong>Agriculture</strong></td>
-                  <td><strong>90.6 million t</strong></td>
-                  <td>Flooded paddy rice fields ($\text{CH}_4$), livestock, and fertiliser use ($\text{N}_2\text{O}$).</td>
-                </tr>
                 <tr>
                   <td><strong>2</strong></td>
                   <td><strong>Electricity and heat</strong></td>
@@ -1853,7 +1903,7 @@
                   <td><strong>6</strong></td>
                   <td><strong>Land-use change and forestry</strong></td>
                   <td><strong>17.6 million t</strong></td>
-                  <td>Forest clearing and land conversion.</td>
+                  <td>Forest clearing and land conversion (Note: can be negative in forest-rich countries).</td>
                 </tr>
                 <tr>
                   <td><strong>7</strong></td>
@@ -1908,7 +1958,7 @@
       <div class="topic-card searchable" id="global-warming-evidence">
         <div class="topic-header">
           <h3>1. Observed vs. Human-Induced Warming & The 1.5°C Threshold</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slides 28–29</span>
           </div>
@@ -1949,7 +1999,7 @@
       <div class="topic-card searchable" id="sea-level-ocean">
         <div class="topic-header">
           <h3>2. Sea-Level Rise, Melting Ice & Marine Heatwaves</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slides 30–31</span>
           </div>
@@ -2023,7 +2073,7 @@
       <div class="topic-card searchable" id="developed-vs-developing">
         <div class="topic-header">
           <h3>4. Climate Inequality: Developed vs. Developing Countries</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slides 35–36</span>
           </div>
@@ -2127,7 +2177,7 @@
       <div class="topic-card searchable" id="bangladesh-risk">
         <div class="topic-header">
           <h3>6. Bangladesh: Climate Risks & The Risk Formula (Hazard × Exposure × Vulnerability)</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slide 39</span>
           </div>
@@ -2177,7 +2227,7 @@
             </table>
           </div>
 
-            <div class="example-box">
+          <div class="example-box">
             <strong class="label">Practical Example Comparing Two Families in a Cyclone</strong>
             Suppose a powerful cyclone (<strong>Hazard</strong>) hits a coastal district (<strong>Exposure</strong>).
             <br/>• <strong>Family A</strong> lives in a weak mud/tin house with no savings and no cyclone shelter nearby → <strong>High Vulnerability = Very High Risk</strong>.
@@ -2199,7 +2249,7 @@
       <div class="topic-card searchable" id="two-pathways">
         <div class="topic-header">
           <h3>1. Two Major Response Pathways: Mitigation vs. Adaptation</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slide 41</span>
           </div>
@@ -2409,7 +2459,7 @@
       <div class="topic-card searchable" id="bangladesh-adaptation">
         <div class="topic-header">
           <h3>5. Bangladesh's Adaptation Strategies & Real Visual Examples</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slides 47–48</span>
           </div>
@@ -2473,7 +2523,7 @@
       <div class="topic-card searchable" id="unfccc-cop">
         <div class="topic-header">
           <h3>2. UNFCCC and COP: Meaning, History & Purpose</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slide 51</span>
           </div>
@@ -2510,7 +2560,7 @@
       <div class="topic-card searchable" id="four-principles">
         <div class="topic-header">
           <h3>3. Four Key UNFCCC Principles: Equity, CBDR-RC, Precaution & Sustainable Development</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slide 52</span>
           </div>
@@ -2561,7 +2611,7 @@
       <div class="topic-card searchable" id="paris-ndc">
         <div class="topic-header">
           <h3>4. The Paris Agreement (2015) & Nationally Determined Contributions (NDCs)</h3>
-          <div>
+          <div class="badge-row">
             <span class="exam-star">★ High Exam Priority</span>
             <span class="slide-ref">Slide 53</span>
           </div>
@@ -2684,10 +2734,565 @@
       </div>
 
       <!-- ========================================================= -->
+      <!-- NEW SECTION: SIR'S IMPORTANT TOPICS & EXAM PREPARATION -->
+      <!-- ========================================================= -->
+      <section class="sir-banner" id="sirs-topics">
+        <span class="part-label">Handwritten Class Notes (6 Pages) • Mapped to 56-Slide PDF</span>
+        <h2>Sir's Important Topics & Exam Preparation</h2>
+        <p>
+          Every single topic, star-marked highlight (*** / *****), flowchart, and question from Sir's handwritten lecture notes—explained from the basics in easy English + সহজ বাংলা, linked to the exact lecture slides, and paired with complete university exam answers.
+        </p>
+      </section>
+
+      <!-- SIR TOPIC 1 (Notebook Page 1 - Date 4/11/26) -->
+      <div class="sir-card searchable" id="sir-topic-1">
+        <div class="topic-header">
+          <h3>Topic 1: Why It Is Called Climate Change, Why It Happens & Role of IPCC</h3>
+          <div class="badge-row">
+            <span class="sir-tag-actual">★ Actual Questions from Sir's Notes (4/11/26)</span>
+            <span class="slide-ref">Slides 5, 8–11, 28</span>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="info-block">
+            <strong class="label">Sir's Exact Handwritten Notes (Page 1 — 4/11/26)</strong>
+            <ul class="clean-list">
+              <li><em>Question 1:</em> <strong>"Why it is called climate change?"</strong></li>
+              <li><em>Question 2:</em> <strong>"Why climate change happen?"</strong></li>
+              <li><em>Organization:</em> <strong>IPCC</strong> → <strong>Intergovernmental Panel on Climate Change</strong></li>
+              <li><em>Key Statement:</em> <strong>"Human influence has warmed the climate at a rate that is unprecedented in at least the last 2,000 years."</strong> (IPCC headline finding)</li>
+            </ul>
+          </div>
+
+          <div class="bangla-box">
+            <strong class="label">1. Easy Explanation (সহজ বাংলা ও ইংরেজি ব্যাখ্যা)</strong>
+            • <strong>কেন একে "Climate Change" (জলবায়ু পরিবর্তন) বলা হয়?</strong> আজকে গরম লাগা বা কাল বৃষ্টি হওয়া হলো <em>Weather (আবহাওয়া)</em>। কিন্তু যখন পৃথিবীর গড় তাপমাত্রা, বৃষ্টিপাত এবং ঝড়-বন্যার ধরন <strong>দীর্ঘমেয়াদে (৩০ বছর বা তার বেশি সময় ধরে)</strong> স্থায়ীভাবে বদলে যেতে থাকে, তখন তাকে শুধু আবহাওয়া বদল না বলে <strong>Climate Change</strong> বলা হয়।<br/>
+            • <strong>কেন জলবায়ু পরিবর্তন ঘটে (Why does it happen)?</strong> মানুষ কয়লা, তেল ও প্রাকৃতিক গ্যাস পুড়িয়ে এবং বন কেটে বায়ুমণ্ডলে অতিরিক্ত CO₂ ও CH₄ ছাড়ছে। এই গ্যাসগুলো পৃথিবী থেকে মহাকাশে ফিরে যাওয়া তাপ আটকে রাখে (Enhanced Greenhouse Effect)। ফলে পৃথিবীর শক্তির ভারসাম্য নষ্ট হয়ে পৃথিবী গরম হচ্ছে।<br/>
+            • <strong>IPCC কী?</strong> <strong>Intergovernmental Panel on Climate Change (IPCC)</strong> হলো জাতিসংঘের একটি আন্তর্জাতিক বৈজ্ঞানিক সংস্থা, যারা বিশ্বজুড়ে হাজার হাজার বিজ্ঞানীর গবেষণা বিশ্লেষণ করে জলবায়ু পরিবর্তনের প্রমাণ, প্রভাব ও সমাধান নিয়ে প্রতিবেদন প্রকাশ করে (যেমন—Slides 11, 17, 21, 55-এ IPCC AR6-এর কথা বলা হয়েছে)। IPCC-এর মতে, মানুষের প্রভাবে গত <strong>অন্তত ২,০০০ বছরের ইতিহাসে</strong> সবচেয়ে দ্রুতগতিতে জলবায়ু উষ্ণ হচ্ছে।
+          </div>
+
+          <div class="sir-answer-box">
+            <strong class="label">2. Exam-Ready Answer (5 Marks — Answering Sir's Two Actual Questions + IPCC)</strong>
+            <p><strong>Q1. Why is it called "Climate Change"?</strong><br/>
+            Short-term daily changes in temperature, rain, or storms are called <em>weather</em>. However, when long-term average weather patterns (measured over <strong>30 years or more</strong>)—such as global average temperature, rainfall distribution, sea level, and extreme storm frequency—shift persistently over decades, the phenomenon is called <strong>climate change</strong>.</p>
+            <p style="margin-top:0.5rem;"><strong>Q2. Why does climate change happen?</strong><br/>
+            Climate change happens primarily because human activities disrupt Earth's natural energy balance:</p>
+            <ol class="clean-list">
+              <li><strong>Burning Fossil Fuels:</strong> Burning coal, oil, and natural gas for electricity, transport, and industry releases huge amounts of carbon dioxide (CO₂).</li>
+              <li><strong>Agriculture, Waste & Deforestation:</strong> Livestock, flooded rice fields, and landfills release methane (CH₄), fertilisers release nitrous oxide (N₂O), and cutting forests reduces Earth's ability to absorb CO₂.</li>
+              <li><strong>Enhanced Greenhouse Effect:</strong> These extra greenhouse gases trap outgoing heat radiated by Earth, slowing heat escape to space and warming the planet.</li>
+            </ol>
+            <p style="margin-top:0.5rem;"><strong>Role of IPCC:</strong> The <strong>Intergovernmental Panel on Climate Change (IPCC)</strong> is the leading United Nations scientific body that assesses climate change science. According to IPCC findings, <em>human influence has warmed the climate at a rate that is unprecedented in at least the last 2,000 years</em>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIR TOPIC 2 (Notebook Page 1 - Date 9/11/26) -->
+      <div class="sir-card searchable" id="sir-topic-2">
+        <div class="topic-header">
+          <h3>Topic 2: Greenhouse Gases (CO₂, CH₄), Short-Wave vs. Long-Wave & CO₂ Bucket Analogy (***)</h3>
+          <div class="badge-row">
+            <span class="sir-tag-gen">Generated Exam Question from Sir's *** Topic (9/11/26)</span>
+            <span class="slide-ref">Slides 6–10, 12</span>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="info-block">
+            <strong class="label">Sir's Exact Handwritten Notes & Diagram (Page 1 — 9/11/26)</strong>
+            <ul class="clean-list">
+              <li><strong>Greenhouse Gases:</strong> CO₂, CH₄ → <em>"heat absorbed"</em></li>
+              <li><strong>Wave Diagram in Sir's Note:</strong>
+                <br/>• <strong>Short Wave</strong> (drawn with tight, rapid zig-zag waves) → Incoming sunlight passes through the atmosphere to Earth.
+                <br/>• <strong>Long Wave</strong> (drawn with wide, slow waves) → <em>"absorbed"</em> by CO₂ and CH₄!</li>
+              <li><strong>Star-Marked (`***`) Topic:</strong> <strong>"CO₂ is like water in a bucket (Slide)"</strong>
+                <br/>• <strong>Carbon sink</strong> → CO₂ stored
+                <br/>• <strong>`**` Ocean is the largest CO₂ stored. Forest is second.</strong></li>
+            </ul>
+          </div>
+
+          <div class="bangla-box">
+            <strong class="label">1. Easy Explanation (Short Wave বনাম Long Wave এবং বালতির উদাহরণ)</strong>
+            • <strong>কেন সূর্যের আলো ঢুকতে পারে কিন্তু পৃথিবীর তাপ বের হতে পারে না? (Sir's Wave Diagram):</strong> সূর্য খুব উত্তপ্ত বলে সেখান থেকে আসা আলো <strong>Short-wave (ক্ষুদ্র তরঙ্গ)</strong> আকারে আসে, যা বায়ুমণ্ডলের CO₂ ও CH₄ ভেদ করে সহজেই পৃথিবীতে চলে আসে। কিন্তু পৃথিবী সেই আলো শুষে গরম হওয়ার পর যখন তাপ ফেরত পাঠায়, তখন তা <strong>Long-wave (দীর্ঘ তরঙ্গ / ইনফ্রারেড তাপ)</strong> আকারে বের হয়। CO₂ এবং CH₄ গ্যাসগুলো এই <strong>Long-wave তাপ শুষে নেয় (absorbed)</strong> এবং মহাকাশে যেতে বাধা দেয়।<br/>
+            • <strong>CO₂ is like water in a bucket (***):</strong> বায়ুমণ্ডল হলো একটি বালতি। কলকারখানা ও গাড়ি বালতিতে CO₂ পানি ঢালছে (Carbon Source), আর প্রকৃতির <strong>Carbon Sink</strong> সেই পানি শুষে জমা রাখছে। প্রকৃতির সবচেয়ে বড় কার্বন সিঙ্ক হলো <strong>১. মহাসাগর (Ocean)</strong> এবং <strong>২. বনভূমি (Forest)</strong> (তৃতীয় হলো মাটি)। মানুষ যেহেতু ঢালছে বেশি এবং প্রকৃতি শুষছে কম, তাই বালতিতে CO₂ জমে উপচে পড়ছে।
+          </div>
+
+          <!-- SVG Recreation of Sir's Handwritten Short-Wave vs Long-Wave Diagram -->
+          <div class="visual-box">
+            <div class="visual-title">Recreation of Sir's Handwritten Diagram: Short-Wave Sunlight vs. Long-Wave Heat</div>
+            <div class="svg-wrapper">
+              <svg width="740" height="170" viewBox="0 0 740 170" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="720" height="150" rx="8" fill="#faf5ff" stroke="#8b5cf6" stroke-width="1.5"/>
+                <!-- Short wave box -->
+                <rect x="35" y="28" width="210" height="42" rx="5" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+                <polyline points="45,49 55,34 65,64 75,34 85,64 95,34 105,64 115,34 125,64 135,34 145,64 155,34 165,64 175,34 185,64 195,34 205,64 215,34 225,64 235,49"
+                          fill="none" stroke="#d97706" stroke-width="2.2"/>
+                <text x="260" y="53" font-size="13" font-weight="bold" fill="#92400e">→ Short Wave (Incoming Sunlight passes through)</text>
+
+                <!-- Long wave box -->
+                <rect x="35" y="95" width="210" height="42" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+                <path d="M45,116 Q75,92 105,116 T165,116 T225,116" fill="none" stroke="#dc2626" stroke-width="3"/>
+                <text x="260" y="120" font-size="13" font-weight="bold" fill="#991b1b">→ Long Wave — Absorbed by CO₂ &amp; CH₄ (Heat trapped!)</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="sir-answer-box">
+            <strong class="label">2. Exam-Ready Answer (5 Marks — Likely Question: "Explain how greenhouse gases trap long-wave radiation and describe the CO₂ bucket analogy with major carbon sinks.")</strong>
+            <p><strong>1. How Greenhouse Gases Trap Heat (Short-Wave vs. Long-Wave Radiation):</strong></p>
+            <ul class="clean-list">
+              <li>Incoming solar energy reaches Earth mainly as <strong>short-wave radiation</strong>, which passes easily through the atmosphere to warm Earth's surface.</li>
+              <li>Warm Earth radiates heat back toward space as <strong>long-wave (infrared) radiation</strong>.</li>
+              <li>Greenhouse gases such as <strong>CO₂</strong> and <strong>CH₄</strong> absorb this outgoing long-wave heat and re-radiate it back toward Earth, slowing heat escape to space and warming the planet.</li>
+            </ul>
+            <p style="margin-top:0.5rem;"><strong>2. "CO₂ Is Like Water in a Bucket" Analogy & Carbon Sinks (Slide 12):</strong></p>
+            <ul class="clean-list">
+              <li>The atmosphere acts like a <strong>bucket</strong> and CO₂ acts like <strong>water</strong>. Human activities (fossil fuels, cement, deforestation) act as <em>carbon sources</em> pouring CO₂ into the bucket, while natural <em>carbon sinks</em> absorb and store CO₂.</li>
+              <li><strong>Major Carbon Sinks:</strong> (1) <strong>Oceans</strong> are the largest carbon sink, (2) <strong>Forests</strong> are the second-largest sink (though deforestation can turn forests into carbon sources), and (3) <strong>Soils</strong> store massive amounts of carbon.</li>
+              <li>Because human emissions pour CO₂ in faster than oceans and forests can absorb it, CO₂ accumulates in the atmosphere.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIR TOPIC 3 (Notebook Page 2 - Rotated) -->
+      <div class="sir-card searchable" id="sir-topic-3">
+        <div class="topic-header">
+          <h3>Topic 3: Carbon-Negative Country (Bhutan) & Sources by Sector (***)</h3>
+          <div class="badge-row">
+            <span class="sir-tag-actual">★ Actual Question in Sir's Notes</span>
+            <span class="slide-ref">Slides 24–25</span>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="info-block">
+            <strong class="label">Sir's Exact Handwritten Notes (Page 2)</strong>
+            <ul class="clean-list">
+              <li><em>Top Note:</em> <strong>"Bhutan is only carbon negative country → More absorb, zero produced"</strong> (Connects directly to Slide 25's note: <em>"Note: Land-use change emissions can be negative"</em> when forests absorb more CO₂ than a country emits).</li>
+              <li><em>Star-Marked (`***`) Heading:</em> <strong>Sources by Sector</strong></li>
+              <li><em>Actual Question:</em> <strong>"Which sector contribute most?"</strong></li>
+            </ul>
+          </div>
+
+          <div class="bangla-box">
+            <strong class="label">1. Easy Explanation (ভুটান কেন কার্বন-নেগেটিভ এবং কোন খাত সবচেয়ে বেশি দূষণ করে?)</strong>
+            • <strong>Bhutan (কার্বন-নেগেটিভ দেশ):</strong> ভুটানের বিশাল অংশ ঘন বনাঞ্চলে ঢাকা। তাদের বনভূমি প্রতি বছর যতটুকু CO₂ শুষে নেয় (Absorb), দেশটি তার চেয়ে অনেক কম CO₂ তৈরি করে (Produce)। ফলে নিট নিঃসরণ ঋণাত্মক বা নেগেটিভ হয়—এজন্য ভুটানকে বিশ্বের একমাত্র <strong>Carbon-Negative Country</strong> বলা হয়।<br/>
+            • <strong>কোন খাত সবচেয়ে বেশি অবদান রাখে (Which sector contributes most)?</strong> এই প্রশ্নের উত্তর দুটি স্তরে দিতে হবে:<br/>
+              ১. <strong>বিশ্বব্যাপী (Globally — Slide 24):</strong> সবচেয়ে বেশি অবদান রাখে <strong>Energy (শক্তি খাত — ৭৩.২%)</strong>। এরপর Agriculture, Forestry & Land Use (১৮.৪%), Industry (৫.২%), এবং Waste (৩.২%)।<br/>
+              ২. <strong>বাংলাদেশে (In Bangladesh — Slide 25):</strong> সবচেয়ে বেশি অবদান রাখে <strong>Agriculture (কৃষি খাত — ৯০.৬ মিলিয়ন টন CO₂eq)</strong>, কারণ বাংলাদেশে ধান চাষ, গবাদিপশু ও সারের ব্যবহার বেশি। দ্বিতীয় অবস্থানে আছে <strong>Electricity & heat (৫৯.২ মিলিয়ন টন)</strong>।
+          </div>
+
+          <div class="sir-answer-box">
+            <strong class="label">2. Exam-Ready Answer (5 Marks — "Which economic sector contributes most to greenhouse gas emissions globally and in Bangladesh? Explain with data.")</strong>
+            <p><strong>Introduction:</strong> The sector contributing the largest share of greenhouse gas emissions differs between the global level and an agricultural developing economy like Bangladesh.</p>
+            <p><strong>1. Global Level — Energy Sector Contributes Most (Slide 24):</strong></p>
+            <ul class="clean-list">
+              <li>Out of 49.4 billion tonnes CO₂eq of global emissions, the <strong>Energy sector is the #1 contributor at 73.2%</strong> (comprising energy use in industry 24.2%, buildings 17.5%, transport 16.2%, unallocated fuel combustion 7.8%, fugitive emissions 5.8%, and energy in agriculture/fishing 1.7%).</li>
+              <li>It is followed by <strong>Agriculture, Forestry & Land Use (18.4%)</strong>, <strong>Direct Industrial Processes (5.2%)</strong>, and <strong>Waste (3.2%)</strong>.</li>
+            </ul>
+            <p><strong>2. Bangladesh Level — Agriculture Sector Contributes Most (Slide 25, 2023 Data):</strong></p>
+            <ul class="clean-list">
+              <li>In Bangladesh, <strong>Agriculture is the #1 contributing sector at 90.6 million tonnes CO₂eq</strong>, driven by methane from flooded paddy rice cultivation, livestock, and nitrous oxide from fertilisers.</li>
+              <li>It is followed by <strong>Electricity and heat (59.2 million t)</strong>, <strong>Waste (23.7 million t)</strong>, <strong>Buildings (18.4 million t)</strong>, <strong>Manufacturing & construction (17.7 million t)</strong>, <strong>Land-use change & forestry (17.6 million t)</strong>, and <strong>Transport (15.4 million t)</strong>.</li>
+            </ul>
+            <p><strong>Note on Carbon-Negative Land Use:</strong> Unlike countries with high deforestation, heavily forested countries like <strong>Bhutan</strong> absorb more CO₂ through their forests than they emit, making them carbon-negative.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIR TOPIC 4 (Notebook Page 2 - Rotated) -->
+      <div class="sir-card searchable" id="sir-topic-4">
+        <div class="topic-header">
+          <h3>Topic 4: Evidence That Climate Is Changing (*** Actual Question)</h3>
+          <div class="badge-row">
+            <span class="sir-tag-actual">★ Actual Question from Sir's Notes (***)</span>
+            <span class="slide-ref">Slides 28–31</span>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="info-block">
+            <strong class="label">Sir's Exact Handwritten Notes (Page 2 — ***)</strong>
+            <ul class="clean-list">
+              <li><em>Actual Question (`***`):</em> <strong>"Why we are making this argument that climate is changing? (Evidence)"</strong> → <em>Slide: Warming</em></li>
+              <li><strong>Point 1: Avg temp increasing</strong>
+                <br/>• <strong>Human → 1.37°C</strong> (Human-induced warming in 2025; observed warming 1.39°C)
+                <br/>• <strong>Nature / Rate → 0.27°C</strong> (+0.27°C/decade rate of human-attributed warming; or near-zero natural contribution compared to human warming)</li>
+              <li><strong>Point 2: Record:</strong> <em>"We make record every day of temp change"</em> (2024 warmest year on record, exceeding +1.5°C; 2023–2025 average above 1.5°C)</li>
+              <li><strong>Point 3: Sea level rise</strong> (22.96 cm since 1901; accelerating to 3.84 mm/yr)</li>
+              <li><strong>Point 4: Marine Heatwaves</strong> (58 days/yr decade mean; 65 days in 2025)</li>
+            </ul>
+          </div>
+
+          <div class="bangla-box">
+            <strong class="label">1. Easy Explanation (আমরা কেন বলছি জলবায়ু পরিবর্তন হচ্ছে—৪টি প্রধান প্রমাণ)</strong>
+            বিজ্ঞানীরা অনুমানের ওপর নয়, বরং ৪টি শক্তিশালী বৈজ্ঞানিক প্রমাণের ভিত্তিতে বলছেন যে জলবায়ু পরিবর্তন হচ্ছে:
+            <ol class="clean-list">
+              <li><strong>গড় তাপমাত্রা বৃদ্ধি (Average Temperature Increasing):</strong> ২০২৫ সালে মানুষের কারণে পৃথিবীর তাপমাত্রা <strong>১.৩৭°C</strong> বেড়েছে (মোট পর্যবেক্ষিত বৃদ্ধি ১.৩৯°C) এবং প্রতি দশকে +০.২৭°C হারে বাড়ছে। প্রাকৃতিক কারণ এখানে খুবই সামান্য।</li>
+              <li><strong>প্রতিদিন নতুন তাপমাত্রার রেকর্ড (Temperature Records):</strong> ২০২৪ সাল ছিল ইতিহাসের উষ্ণতম বছর এবং প্রথমবারের মতো ১.৫°C সীমা অতিক্রম করেছে। ২০২৩–২০২৫ সালের তিন বছরের গড়ও ১.৫°C ছাড়িয়ে গেছে।</li>
+              <li><strong>সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি (Sea-Level Rise):</strong> ১৯০১ থেকে ২০২৫ সাল পর্যন্ত সমুদ্রপৃষ্ঠ <strong>২২.৯৬ সেমি</strong> বেড়েছে এবং বরফ গলা ও পানির তাপীয় প্রসারণের কারণে বৃদ্ধির হার দ্বিগুণেরও বেশি হয়েছে।</li>
+              <li><strong>সামুদ্রিক তাপপ্রবাহ (Marine Heatwaves):</strong> সমুদ্রে অস্বাভাবিক গরমের দিন বছরে গড়ে <strong>৫৮ দিনে</strong> (২০২৫ সালে ৬৫ দিনে) পৌঁছেছে, যা ১৯৯১ সালের তুলনায় তিন গুণেরও বেশি।</li>
+            </ol>
+          </div>
+
+          <div class="sir-answer-box">
+            <strong class="label">2. Exam-Ready Answer (6 Marks — Sir's Actual Question: "Why are we making the argument that the climate is changing? Present the scientific evidence.")</strong>
+            <p><strong>Introduction:</strong> Scientists argue that Earth's climate is changing rapidly based on clear, measurable physical evidence across the atmosphere and oceans rather than opinion:</p>
+            <ol class="clean-list">
+              <li><strong>Increasing Global Average Temperature (Attribution to Humans):</strong> According to Copernicus 2026 data (Slide 28), observed global surface warming reached <strong>1.39°C</strong> in 2025 above pre-industrial levels (1850–1900), of which <strong>1.37°C is directly human-induced</strong>, warming at a rate of <strong>+0.27°C per decade</strong> (2016–2025). This proves virtually all recent warming is caused by humans rather than nature.</li>
+              <li><strong>Broken Temperature Records:</strong> New temperature records are being set repeatedly (Slide 29). <strong>2024</strong> was the warmest year on record and the first calendar year to exceed <strong>1.5°C</strong> above pre-industrial levels, while the <strong>2023–2025</strong> three-year average also exceeded 1.5°C for the first time.</li>
+              <li><strong>Accelerating Sea-Level Rise:</strong> Global mean sea level rose by <strong>22.96 cm</strong> between 1901 and 2025 (Slide 30). The rate has accelerated from 1.85 mm/yr to <strong>3.84 mm/yr</strong> (2018–2025), driven by thermal expansion of warming ocean water and melting glaciers and ice sheets.</li>
+              <li><strong>Surge in Marine Heatwaves (Ocean Warming):</strong> Global marine heatwave days reached a decade mean of <strong>58 days/year</strong> (2016–2025) and <strong>65 days in 2025</strong>—more than triple the rate since 1991 (Slide 31), damaging coral reefs and fisheries.</li>
+              <li><strong>More Severe Extreme Weather:</strong> Out of nearly 1,000 extreme weather attribution studies, 743 events were made more severe or likely by climate change (Slide 32).</li>
+            </ol>
+            <p><strong>Conclusion:</strong> Rising air temperatures, broken heat records, rising sea levels, marine heatwaves, and extreme weather provide undeniable proof that human-induced climate change is actively occurring.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIR TOPIC 5 (Notebook Page 3 - Rotated) -->
+      <div class="sir-card searchable" id="sir-topic-5">
+        <div class="topic-header">
+          <h3>Topic 5: Developed vs. Developing Countries, Polluter vs. Victim & Grant vs. Loan</h3>
+          <div class="badge-row">
+            <span class="sir-tag-actual">★ Actual Question & *** Notes from Sir</span>
+            <span class="slide-ref">Slides 25, 35–38, 53</span>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="info-block">
+            <strong class="label">Sir's Exact Handwritten Notes (Page 3)</strong>
+            <ul class="clean-list">
+              <li><em>Star-Marked (`***`) Heading:</em> <strong>Climate Change: Developed vs Developing Countries</strong></li>
+              <li><em>Country Categories Listed:</em>
+                <br/>• <strong>LDC / LIC (39)</strong> — Least Developed Countries / Low-Income Countries
+                <br/>• <strong>LMIC</strong> — Lower-Middle Income Countries
+                <br/>• <strong>UMIC</strong> — Upper-Middle Income Countries
+                <br/>• <strong>HIC</strong> — High-Income Countries</li>
+              <li><em>Actual Question:</em> <strong>"Who are polluter and who are victim?"</strong></li>
+              <li><em>Star-Marked (`***`) Point:</em> <strong>Current emission vs. Historic emission</strong></li>
+              <li><em>Finance Point:</em> <strong>Grant / Loan</strong> (How climate finance should be delivered to victims)</li>
+            </ul>
+          </div>
+
+          <div class="bangla-box">
+            <strong class="label">1. Easy Explanation (দূষণকারী কে, ভুক্তভোগী কে এবং Grant বনাম Loan কী?)</strong>
+            • <strong>দেশগুলোর শ্রেণিবিভাগ (World Bank / UN):</strong> <strong>LIC / LDC</strong> (সবচেয়ে দরিদ্র দেশ, যেখান থেকে বাংলাদেশ উত্তরণ করছে), <strong>LMIC</strong> (নিম্ন-মধ্যম আয়ের দেশ—বর্তমানে বাংলাদেশ এই গ্রুপে), <strong>UMIC</strong> (উচ্চ-মধ্যম আয়ের দেশ), এবং <strong>HIC</strong> (উচ্চ আয়ের ধনী দেশ)।<br/>
+            • <strong>কে দূষণকারী (Polluter) আর কে ভুক্তভোগী (Victim)?</strong>
+              <br/>— <strong>Polluter (দূষণকারী):</strong> উচ্চ আয়ের ধনী দেশগুলো (HIC), যাদের জনসংখ্যা বিশ্বের মাত্র ১৫.৬%, কিন্তু তারা বৈশ্বিক আয়ের ৬২.৫% ভোগ করে এবং মাথাপিছু <strong>১২.৪ টন CO₂e</strong> গ্যাস ছড়ায় (যা দরিদ্র দেশের ৪ গুণেরও বেশি)। ঐতিহাসিক নিঃসরণেও (১৮৫০–২০২৪) যুক্তরাষ্ট্র (২০.৩%) ও ইউরোপ শীর্ষে।
+              <br/>— <strong>Victim (ভুক্তভোগী):</strong> দরিদ্র ও উন্নয়নশীল দেশগুলো (LIC/LDC এবং বাংলাদেশের মতো উপকূলীয় দেশ), যারা মাথাপিছু মাত্র <strong>২.৯ টন CO₂e</strong> গ্যাস ছড়ায়, কিন্তু জলবায়ু পরিবর্তনের অর্থনৈতিক ক্ষতির পরিমাণ ধনী দেশগুলোর তুলনায় <strong>৫ গুণ বেশি</strong> ভোগ করে!<br/>
+            • <strong>Current vs. Historic Emission (***):</strong> বর্তমানে (২০২৪) বার্ষিক নিঃসরণে চীন (৩১.৮%), যুক্তরাষ্ট্র (১২.৭%) ও ভারত (৮.৩%) শীর্ষে। কিন্তু যেহেতু CO₂ শত শত বছর বায়ুমণ্ডলে থাকে, তাই আজকের উষ্ণতার জন্য <strong>Historic Emission (১৮৫০–২০২৪)</strong> দায়ী, যেখানে যুক্তরাষ্ট্র ও ইউরোপের দায় সবচেয়ে বেশি।<br/>
+            • <strong>Grant vs. Loan (অনুদান বনাম ঋণ):</strong> ধনী দেশগুলোর দূষণের কারণে যেহেতু দরিদ্র দেশগুলো ক্ষতিগ্রস্ত হচ্ছে, তাই জলবায়ু অর্থায়ন (Climate Finance) <strong>ঋণ (Loan)</strong> হিসেবে দিলে দরিদ্র দেশগুলো আরও ঋণের জালে আটকে যাবে। ন্যায়বিচারের দাবি হলো—ক্ষতিপূরণ ও অভিযোজনের অর্থ সুদমুক্ত <strong>অনুদান (Grant)</strong> হিসেবে দিতে হবে।
+          </div>
+
+          <div class="sir-answer-box">
+            <strong class="label">2. Exam-Ready Answer (6 Marks — Sir's Actual Question: "Who are the polluters and who are the victims of climate change? Discuss using income groups, historic vs. current emissions, and the Grant vs. Loan debate.")</strong>
+            <p><strong>1. Polluters vs. Victims Across Income Groups (Slides 35–36):</strong></p>
+            <ul class="clean-list">
+              <li><strong>The Polluters (High-Income Countries — HICs):</strong> HICs represent only <strong>15.6%</strong> of the world's population, yet hold <strong>62.5%</strong> of global income and emit <strong>12.4 t CO₂e per capita</strong>—more than <strong>four times</strong> the per capita emissions of Low-Income Countries (2.9 t CO₂e).</li>
+              <li><strong>The Victims (LICs / LDCs & LMICs):</strong> Low-Income Countries (7.8% of population, 0.4% of income) and vulnerable Lower-Middle Income Countries like Bangladesh suffer the worst climate disasters. Average welfare losses in LICs are about <strong>five times larger</strong> than in developed HICs.</li>
+            </ul>
+            <p><strong>2. Historic Emissions vs. Current Emissions (Slides 37–38):</strong></p>
+            <ul class="clean-list">
+              <li><strong>Historic Cumulative Emissions (1850–2024):</strong> Because CO₂ stays in the atmosphere for centuries, early industrializers caused today's warming—led by the <strong>United States (20.3%)</strong>, <strong>China (11.4%)</strong>, and <strong>Russia (6.8%)</strong>.</li>
+              <li><strong>Current Annual Fossil CO₂ Emissions (2024):</strong> Driven by recent industrial growth, top annual emitters are <strong>China (31.8%)</strong>, the <strong>United States (12.7%)</strong>, and <strong>India (8.3%)</strong>, while Bangladesh's emissions remain negligible.</li>
+            </ul>
+            <p><strong>3. Climate Finance: Grant vs. Loan:</strong></p>
+            <ul class="clean-list">
+              <li>Under climate justice and the Paris Agreement finance goal (Slide 53), financial support to vulnerable victim nations should primarily be delivered as <strong>grants</strong> rather than high-interest <strong>loans</strong>, so poor countries are not forced into debt to pay for climate damages they did not cause.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIR TOPIC 6 (Notebook Page 4 & Top of Page 5 - Date 16/11/26) -->
+      <div class="sir-card searchable" id="sir-topic-6">
+        <div class="topic-header">
+          <h3>Topic 6: Bangladesh Climate Risk, Disaster Pattern Change & 1st/2nd Layer Impacts</h3>
+          <div class="badge-row">
+            <span class="sir-tag-gen">Generated Question from Sir's 16/11/26 Flowchart</span>
+            <span class="slide-ref">Slides 3, 32–33, 39</span>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="info-block">
+            <strong class="label">Sir's Exact Handwritten Notes & Flowchart (Page 4 & Top of Page 5 — 16/11/26)</strong>
+            <ul class="clean-list">
+              <li><em>Heading:</em> <strong>Bangladesh: Climate risk is close to home</strong> (Slide 39)</li>
+              <li><em>Key Statement:</em> <strong>"Bangladesh claims victim because emission level is very low compared to others."</strong></li>
+              <li><em>Disaster Change Pattern:</em>
+                <br/>• <strong>Number of frequency ↑</strong> (Disasters happen more often)
+                <br/>• <strong>Stronger day by day (Intensity / Magnitude ↑)</strong>
+                <br/>• <strong>Flooding pattern change</strong> (Unseasonal flash floods, prolonged riverine and coastal flooding)</li>
+              <li><em>Sir's 2-Layer Impact Flowchart:</em>
+                <br/>• <strong>Causes (CH₄ + CO₂ ↑)</strong> → <strong>Climate Change (Avg Global Temp ↑)</strong> → <strong>1st Layer Impact: Frequency ↑ &amp; Intensity/Magnitude ↑</strong>
+                <br/>• <strong>2nd Layer Impact (Consequences on Human Life &amp; Economy):</strong>
+                  <br/>1. <strong>Loss of GDP</strong>
+                  <br/>2. <strong>Loss of Livelihood</strong>
+                  <br/>3. <strong>Loss of Infrastructure</strong>
+                  <br/>4. <strong>Injury &amp; Death</strong>
+                  <br/>5. <strong>Disease</strong></li>
+            </ul>
+          </div>
+
+          <div class="bangla-box">
+            <strong class="label">1. Easy Explanation (স্যারের ফ্লোচার্ট: ১ম স্তর ও ২য় স্তরের প্রভাব)</strong>
+            স্যার ক্লাসে দেখিয়েছেন কীভাবে গ্রিনহাউস গ্যাস থেকে ধাপে ধাপে বাংলাদেশের মানুষের জীবন ও অর্থনীতিতে ক্ষতি নেমে আসে:<br/>
+            • <strong>Causes → Climate Change:</strong> CH₄ এবং CO₂ বৃদ্ধির ফলে পৃথিবীর গড় তাপমাত্রা বাড়ছে।<br/>
+            • <strong>1st Layer Impact (প্রথম স্তরের প্রাকৃতিক প্রভাব):</strong> এর ফলে প্রাকৃতিক দুর্যোগের <strong>সংখ্যা বা হার (Frequency)</strong> এবং <strong>তীব্রতা বা শক্তি (Intensity/Magnitude)</strong> দিন দিন বাড়ছে, এবং বন্যার ধরন বদলে যাচ্ছে।<br/>
+            • <strong>2nd Layer Impact (দ্বিতীয় স্তরের আর্থ-সামাজিক প্রভাব):</strong> এই তীব্র দুর্যোগগুলো সরাসরি মানুষের ওপর ৫টি বড় আঘাত হানে: (১) দেশের <strong>GDP-র ক্ষতি</strong>, (২) কৃষক-জেলেদের <strong>জীবিকা (Livelihood) হারানো</strong>, (৩) রাস্তাঘাট-বাড়িঘর অর্থাৎ <strong>অবকাঠামোর (Infrastructure) ধ্বংস</strong>, (৪) মানুষের <strong>আহত হওয়া ও মৃত্যু (Injury &amp; Death)</strong>, এবং (৫) পানিবাহিত ও তাপজনিত <strong>রোগব্যাধি (Disease)</strong> বৃদ্ধি।
+          </div>
+
+          <!-- SVG Recreation of Sir's 1st & 2nd Layer Impact Flowchart -->
+          <div class="visual-box">
+            <div class="visual-title">Recreation of Sir's Handwritten Flowchart (16/11/26): Causes → 1st Layer → 2nd Layer Impacts</div>
+            <div class="svg-wrapper">
+              <svg width="760" height="230" viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="740" height="210" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <!-- Step 1: Causes -->
+                <rect x="25" y="75" width="135" height="65" rx="6" fill="#0f4c5c"/>
+                <text x="92" y="102" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">CAUSES</text>
+                <text x="92" y="122" text-anchor="middle" fill="#fde047" font-size="11.5">(CH₄ + CO₂ ↑)</text>
+
+                <!-- Arrow 1 -->
+                <line x1="160" y1="107" x2="195" y2="107" stroke="#334155" stroke-width="2.5"/>
+                <polygon points="195,102 205,107 195,112" fill="#334155"/>
+
+                <!-- Step 2: Climate Change -->
+                <rect x="205" y="70" width="155" height="75" rx="6" fill="#b45309"/>
+                <text x="282" y="98" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">CLIMATE CHANGE</text>
+                <text x="282" y="118" text-anchor="middle" fill="#fef3c7" font-size="11">Avg Global Temp ↑</text>
+
+                <!-- Arrow 2 -->
+                <line x1="360" y1="107" x2="395" y2="107" stroke="#334155" stroke-width="2.5"/>
+                <polygon points="395,102 405,107 395,112" fill="#334155"/>
+
+                <!-- Step 3: 1st Layer Impact -->
+                <rect x="405" y="65" width="160" height="85" rx="6" fill="#dc2626"/>
+                <text x="485" y="88" text-anchor="middle" fill="#fef08a" font-weight="bold" font-size="11">1st LAYER IMPACT</text>
+                <text x="485" y="108" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">• Frequency ↑</text>
+                <text x="485" y="126" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">• Intensity ↑</text>
+                <text x="485" y="142" text-anchor="middle" fill="#fee2e2" font-size="10.5">(Flooding pattern change)</text>
+
+                <!-- Arrow 3 -->
+                <line x1="565" y1="107" x2="595" y2="107" stroke="#334155" stroke-width="2.5"/>
+                <polygon points="595,102 605,107 595,112" fill="#334155"/>
+
+                <!-- Step 4: 2nd Layer Impact -->
+                <rect x="605" y="25" width="135" height="175" rx="6" fill="#1e293b"/>
+                <text x="672" y="47" text-anchor="middle" fill="#38bdf8" font-weight="bold" font-size="11">2nd LAYER IMPACT</text>
+                <text x="617" y="72" fill="#fff" font-size="11.5">→ Loss of GDP</text>
+                <text x="617" y="96" fill="#fff" font-size="11.5">→ Loss of Livelihood</text>
+                <text x="617" y="120" fill="#fff" font-size="11.5">→ Loss of Infrastructure</text>
+                <text x="617" y="144" fill="#fff" font-size="11.5">→ Injury &amp; Death</text>
+                <text x="617" y="168" fill="#fff" font-size="11.5">→ Disease</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="sir-answer-box">
+            <strong class="label">2. Exam-Ready Answer (5 Marks — Likely Question: "Why does Bangladesh claim to be a climate victim, and how do climate change impacts unfold across 1st-layer and 2nd-layer impacts?")</strong>
+            <p><strong>Why Bangladesh Claims Victim Status:</strong> Bangladesh's greenhouse gas emissions are negligible compared to major industrial nations, yet its low-lying delta geography, high population density, and socioeconomic vulnerability expose millions of citizens to severe climate hazards (Slide 39).</p>
+            <p style="margin-top:0.4rem;"><strong>Cascade of Climate Impacts (1st Layer &amp; 2nd Layer):</strong></p>
+            <ol class="clean-list">
+              <li><strong>Root Causes &amp; Warming:</strong> Rising emissions of CO₂ and CH₄ increase global average temperatures.</li>
+              <li><strong>1st-Layer Impacts (Physical Disaster Changes):</strong> Higher temperatures alter weather and disaster patterns—increasing the <strong>frequency</strong> (number of events) and <strong>intensity/magnitude</strong> of cyclones, heatwaves, and changing riverine/flash flooding patterns.</li>
+              <li><strong>2nd-Layer Impacts (Socio-Economic &amp; Human Consequences):</strong> These intensified disasters directly cause five major damages in Bangladesh: (i) <strong>Loss of GDP</strong> (economic setbacks), (ii) <strong>Loss of livelihood</strong> (destroyed crops, fisheries, and jobs), (iii) <strong>Loss of infrastructure</strong> (damaged roads, embankments, schools, and homes), (iv) <strong>Injury and death</strong>, and (v) <strong>Outbreaks of disease</strong> (waterborne illnesses after floods and heat stress).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIR TOPIC 7 (Notebook Page 4 & 5 - Date 16/11/26) -->
+      <div class="sir-card searchable" id="sir-topic-7">
+        <div class="topic-header">
+          <h3>Topic 7: Solutions — Mitigation vs. Adaptation &amp; Bangladesh's CPP (*****)</h3>
+          <div class="badge-row">
+            <span class="sir-tag-gen">Generated Question from Sir's ***** Priority Topic</span>
+            <span class="slide-ref">Slides 41–48</span>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="info-block">
+            <strong class="label">Sir's Exact Handwritten Notes (Pages 4 &amp; 5 — 5-Star Priority `*****`)</strong>
+            <ul class="clean-list">
+              <li><em>5-Star Heading (`*****`):</em> <strong>Adaptation &amp; Mitigation</strong></li>
+              <li><em>Important Fact Noted by Sir:</em> <strong>"CO₂ lifetime ~500 years"</strong> (Note: In atmospheric science, a significant fraction of emitted CO₂ persists for centuries—often cited as ~300–1,000 years or ~500 years—which is why emission reduction alone cannot immediately stop today's warming!).</li>
+              <li><em>Solution Branch 1 — <strong>Mitigation / Emission Reduction</strong>:</em>
+                <br/>1. Use renewable energy
+                <br/>2. Forestation (afforestation / reforestation)
+                <br/>3. Waste management
+                <br/>4. Energy efficiency increase</li>
+              <li><em>Solution Branch 2 — <strong>Adaptation / Adjustment / Cope-up</strong>:</em>
+                <br/>• Reduces <strong>Impact ↓</strong>
+                <br/>• Key Quote: <strong>"Bangladesh is perfect for adaptation"</strong> (Because Bangladesh's emissions are already tiny, while its disaster exposure is huge, investing in adaptation immediately saves lives).
+                <br/>• Highlighted Example: <strong>CPP → Cyclone Preparedness Programme</strong> (Slide 48 photo of CPP volunteer).</li>
+            </ul>
+          </div>
+
+          <div class="bangla-box">
+            <strong class="label">1. Easy Explanation (কেন CO₂-এর আয়ুষ্কাল ~৫০০ বছর হওয়ায় Adaptation জরুরি?)</strong>
+            • স্যার একটি চমৎকার বৈজ্ঞানিক যুক্তি দিয়েছেন: বায়ুমণ্ডলে একবার <strong>CO₂</strong> ছাড়া হলে তা প্রায় <strong>৫০০ বছর</strong> পর্যন্ত থেকে যায়। তাই আমরা আজকে সব নিঃসরণ বন্ধ করলেও আগের জমে থাকা CO₂ পৃথিবীকে গরম করতেই থাকবে।<br/>
+            • এজন্য আমাদের দুই দিকেই কাজ করতে হবে:
+              <br/>১. <strong>Mitigation (নিঃসরণ কমানো):</strong> নবায়নযোগ্য জ্বালানি ব্যবহার, বনায়ন (Forestation), বর্জ্য ব্যবস্থাপনা (Waste management) এবং জ্বালানি দক্ষতা (Energy efficiency) বাড়ানো।
+              <br/>২. <strong>Adaptation (মানিয়ে নেওয়া / Cope-up):</strong> দুর্যোগের ক্ষয়ক্ষতি (Impact) কমানোর জন্য প্রস্তুতি নেওয়া। যেহেতু বাংলাদেশ বৈশ্বিক দূষণ কম করে কিন্তু দুর্যোগের শিকার বেশি হয়, তাই <strong>"Bangladesh is perfect for adaptation"</strong>। বাংলাদেশের সবচেয়ে সফল উদাহরণ হলো <strong>CPP (Cyclone Preparedness Programme)</strong>, যেখানে স্বেচ্ছাসেবকরা আগাম সতর্কবার্তা দিয়ে লাখো মানুষের প্রাণ বাঁচায়।
+          </div>
+
+          <div class="sir-answer-box">
+            <strong class="label">2. Exam-Ready Answer (6 Marks — Likely Question: "Explain Mitigation and Adaptation as solutions to climate change. Why is adaptation especially vital for Bangladesh, and what is the role of CPP?")</strong>
+            <p><strong>Introduction:</strong> Because emitted carbon dioxide (CO₂) has a very long atmospheric lifetime (persisting for centuries, around ~500 years), stopping emissions alone will not immediately reverse existing warming. Therefore, climate action requires both <strong>mitigation</strong> and <strong>adaptation</strong>.</p>
+            <p><strong>1. Mitigation (Emission Reduction — Addressing Causes):</strong><br/>
+            Mitigation aims to reduce greenhouse gas emissions or remove CO₂ from the atmosphere through four main measures:</p>
+            <ul class="clean-list">
+              <li><strong>Use of Renewable Energy:</strong> Shifting from fossil fuels to solar and wind power (e.g., 200 MW Teesta Solar Plant in Gaibandha).</li>
+              <li><strong>Forestation:</strong> Planting and protecting forests to absorb CO₂ as carbon sinks.</li>
+              <li><strong>Waste Management:</strong> Waste segregation, composting, and waste-to-power plants (e.g., Aminbazar 42.5 MW project) to cut methane.</li>
+              <li><strong>Increasing Energy Efficiency:</strong> Using efficient fans, air conditioners, buildings, and industrial machinery.</li>
+            </ul>
+            <p><strong>2. Adaptation (Adjustment / Cope-up — Reducing Impacts):</strong><br/>
+            Adaptation adjusts human lives, housing, and agriculture to cope with climate hazards and reduce impacts. Because Bangladesh contributes minimally to global emissions yet suffers extreme climate risks, <strong>Bangladesh is an ideal priority country for adaptation</strong> (Slide 47):</p>
+            <ul class="clean-list">
+              <li><strong>Cyclone Preparedness Programme (CPP):</strong> A flagship community-based early warning and evacuation network where trained volunteers (equipped with megaphones and sirens) alert coastal villagers before cyclones hit, working alongside multi-purpose cyclone shelters (Slide 48).</li>
+              <li><strong>Other Local Adaptations:</strong> Salinity-tolerant rice, floating gardens in waterlogged areas, rainwater harvesting, and raised house plinths.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIR TOPIC 8 (Notebook Page 6 - Date 18/11/26) -->
+      <div class="sir-card searchable" id="sir-topic-8">
+        <div class="topic-header">
+          <h3>Topic 8: Transport Mitigation, UNFCCC Basics, Soft Law, COPs & CBDR-RC Principle (***)</h3>
+          <div class="badge-row">
+            <span class="sir-tag-gen">Generated Question from Sir's 18/11/26 *** Notes</span>
+            <span class="slide-ref">Slides 44, 51–53</span>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="info-block">
+            <strong class="label">Sir's Exact Handwritten Notes (Page 6 — 18/11/26 — GEN 203)</strong>
+            <ul class="clean-list">
+              <li><em>Star-Marked (`***`) Sector:</em> <strong>Mitigation examples by sector → Transport</strong> (Public transport, walking, cycling, electric vehicles — Slide 44)</li>
+              <li><em>Star-Marked (`***`) Framework:</em> <strong>UNFCCC basics</strong>
+                <br/>• Full Form: <strong>United Nations Framework Convention on Climate Change</strong> (Adopted 1992, Rio Earth Summit)
+                <br/>• <strong>Policy</strong> (Sets global climate policy framework)
+                <br/>• <strong>Soft Law</strong> (Framework treaty relying on national pledges, cooperation, and consensus rather than strict global policing)
+                <br/>• <strong>Goal (`***`):</strong> Prevent dangerous human interference with the climate system (Slide 51)
+                <br/>• <strong>COPs:</strong> Conference of the Parties (annual negotiation meetings)</li>
+              <li><em>Star-Marked (`***`) Principle:</em> <strong>CBDR-RC Principle</strong> → <strong>Common But Differentiated Responsibilities and Respective Capabilities</strong> (Slide 52)</li>
+            </ul>
+          </div>
+
+          <div class="bangla-box">
+            <strong class="label">1. Easy Explanation (Transport Mitigation, UNFCCC, Soft Law ও CBDR-RC)</strong>
+            • <strong>Transport Mitigation (***):</strong> পরিবহন খাতে নিঃসরণ কমানোর উপায় হলো ব্যক্তিগত গাড়ির বদলে <strong>গণপরিবহন (বাস, মেট্রোরেল), হাঁটা, সাইকেল চালানো এবং ইলেকট্রিক ভেহিকল (EV)</strong> ব্যবহার করা।<br/>
+            • <strong>UNFCCC Basics &amp; Soft Law (***):</strong> ১৯৯২ সালে রিও আর্থ সামিটে গৃহীত <strong>UNFCCC</strong> হলো আন্তর্জাতিক জলবায়ু নীতির মূল কাঠামো। একে <strong>Soft Law</strong> বলা হয় কারণ এটি কোনো দেশের ওপর জোর করে শাস্তি চাপিয়ে দেয় না, বরং দেশগুলোর পারস্পরিক সমঝোতা, নীতিগত অঙ্গীকার (যেমন Paris Agreement-এর NDC) এবং সহযোগিতার মাধ্যমে কাজ করে। এর মূল <strong>Goal (***)</strong> হলো জলবায়ু ব্যবস্থায় মানুষের বিপজ্জনক হস্তক্ষেপ রোধ করা এবং এর বাৎসরিক সম্মেলনকে <strong>COP</strong> বলে।<br/>
+            • <strong>CBDR-RC Principle (***):</strong> এর পূর্ণরূপ <strong>Common But Differentiated Responsibilities and Respective Capabilities</strong>। অর্থাৎ জলবায়ু রক্ষার দায়িত্ব সব দেশেরই (Common), কিন্তু যেহেতু উন্নত দেশগুলো অতীতে বেশি দূষণ করেছে এবং তাদের অর্থ ও প্রযুক্তি বেশি (Respective Capabilities), তাই তাদের দায়িত্বও বেশি হবে (Differentiated)।
+          </div>
+
+          <div class="sir-answer-box">
+            <strong class="label">2. Exam-Ready Answer (6 Marks — Likely Question: "Explain transport-sector mitigation, the basic structure and goal of the UNFCCC (including COPs), and the CBDR-RC principle.")</strong>
+            <p><strong>1. Mitigation in the Transport Sector (Slide 44):</strong><br/>
+            Transport accounts for 16.2% of global GHG emissions. Key mitigation actions include shifting from private fossil-fuel cars to <strong>public transport</strong> (buses, metro rail), encouraging <strong>walking and cycling</strong>, and adopting <strong>electric vehicles (EVs)</strong>.</p>
+            <p><strong>2. UNFCCC Basics, Policy Role, Goal &amp; COPs (Slide 51):</strong></p>
+            <ul class="clean-list">
+              <li><strong>Definition &amp; History:</strong> The <strong>United Nations Framework Convention on Climate Change (UNFCCC)</strong> was adopted in <strong>1992</strong> at the Rio Earth Summit as the main international policy framework for climate negotiations.</li>
+              <li><strong>Soft-Law Framework Nature:</strong> As a framework convention, it guides international climate policy through consensus, reporting, and voluntary national pledges (such as NDCs under the 2015 Paris Agreement) rather than coercive enforcement.</li>
+              <li><strong>Core Goal:</strong> To stabilize greenhouse gas concentrations and <strong>prevent dangerous human interference with the climate system</strong>.</li>
+              <li><strong>COPs (Conference of the Parties):</strong> The regular annual meetings where all UNFCCC member countries negotiate rules, review progress, and mobilize climate finance.</li>
+            </ul>
+            <p><strong>3. The CBDR-RC Principle (Slide 52):</strong><br/>
+            <strong>CBDR-RC</strong> stands for <strong>Common But Differentiated Responsibilities and Respective Capabilities</strong>. It recognizes that while all nations share a <em>common</em> responsibility to protect the climate, developed countries have <em>differentiated</em> (greater) responsibilities because they contributed most to historical emissions and possess stronger financial and technological capabilities to lead emission cuts and support developing nations.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIR TOPIC 9: QUICK REVISION, DEFINITIONS, KEYWORDS & SHORT Q&A -->
+      <div class="sir-card searchable" id="sir-quick-rev">
+        <div class="topic-header">
+          <h3>Topic 9: Sir's Notes — Quick Revision List, Keywords &amp; Short Q&amp;A</h3>
+          <span class="sir-tag-actual">Rapid Exam Checklist</span>
+        </div>
+
+        <div class="concept-grid">
+          <div class="info-block">
+            <strong class="label">A. Sir's Must-Know Keywords &amp; Definitions</strong>
+            <ul class="clean-list">
+              <li><strong>IPCC:</strong> Intergovernmental Panel on Climate Change — UN scientific body assessing climate change science; confirmed human warming is unprecedented in at least 2,000 years.</li>
+              <li><strong>Short-Wave vs. Long-Wave Radiation:</strong> Sunlight enters as short-wave radiation; Earth emits heat back as long-wave radiation, which CO₂ and CH₄ absorb.</li>
+              <li><strong>Carbon Sink (Bucket Analogy):</strong> Natural reservoirs storing CO₂; <strong>Oceans (#1)</strong> and <strong>Forests (#2)</strong> are the two largest sinks.</li>
+              <li><strong>Carbon-Negative Country:</strong> A country whose forests absorb more CO₂ than the country produces (e.g., <strong>Bhutan</strong>).</li>
+              <li><strong>1st Layer vs. 2nd Layer Impacts:</strong> 1st layer = physical changes in disaster <em>frequency</em> and <em>intensity</em>; 2nd layer = <em>Loss of GDP, Livelihood, Infrastructure, Injury &amp; Death, and Disease</em>.</li>
+              <li><strong>CO₂ Lifetime:</strong> Persists in the atmosphere for centuries (~500 years), making both mitigation and adaptation essential.</li>
+              <li><strong>CPP:</strong> Cyclone Preparedness Programme — Bangladesh's community volunteer early warning system.</li>
+              <li><strong>UNFCCC &amp; COP:</strong> United Nations Framework Convention on Climate Change (1992) and its annual Conference of the Parties.</li>
+              <li><strong>CBDR-RC:</strong> Common But Differentiated Responsibilities and Respective Capabilities.</li>
+            </ul>
+          </div>
+
+          <div class="qa-item searchable">
+            <div class="qa-question" onclick="toggleQA(this)">
+              <span>Short Q1 (Sir's Note): Why is Bhutan called a carbon-negative country?</span>
+              <span class="qa-toggle-icon">+</span>
+            </div>
+            <div class="qa-answer">
+              <p>Bhutan is called a carbon-negative country because its extensive forests absorb more carbon dioxide (CO₂) from the atmosphere than the country produces, resulting in negative net emissions.</p>
+            </div>
+          </div>
+
+          <div class="qa-item searchable">
+            <div class="qa-question" onclick="toggleQA(this)">
+              <span>Short Q2 (Sir's Note): What is the difference between short-wave and long-wave radiation in the greenhouse effect?</span>
+              <span class="qa-toggle-icon">+</span>
+            </div>
+            <div class="qa-answer">
+              <p>Incoming sunlight reaches Earth as <strong>short-wave radiation</strong> and passes easily through the atmosphere. Earth then radiates heat back toward space as <strong>long-wave radiation</strong>, which greenhouse gases (CO₂, CH₄) absorb and trap.</p>
+            </div>
+          </div>
+
+          <div class="qa-item searchable">
+            <div class="qa-question" onclick="toggleQA(this)">
+              <span>Short Q3 (Sir's Note): List the five 2nd-layer impacts of climate change highlighted in Sir's flowchart.</span>
+              <span class="qa-toggle-icon">+</span>
+            </div>
+            <div class="qa-answer">
+              <p>The five 2nd-layer impacts are: (1) <strong>Loss of GDP</strong>, (2) <strong>Loss of livelihood</strong>, (3) <strong>Loss of infrastructure</strong>, (4) <strong>Injury and death</strong>, and (5) <strong>Disease</strong>.</p>
+            </div>
+          </div>
+
+          <div class="qa-item searchable">
+            <div class="qa-question" onclick="toggleQA(this)">
+              <span>Short Q4 (Sir's Note): What does CPP stand for and why is it important in Bangladesh?</span>
+              <span class="qa-toggle-icon">+</span>
+            </div>
+            <div class="qa-answer">
+              <p><strong>CPP</strong> stands for the <strong>Cyclone Preparedness Programme</strong>. It is a vital adaptation network in coastal Bangladesh where trained community volunteers disseminate early cyclone warnings and help evacuate residents to cyclone shelters.</p>
+            </div>
+          </div>
+
+          <div class="qa-item searchable">
+            <div class="qa-question" onclick="toggleQA(this)">
+              <span>Short Q5 (Sir's Note): Why should climate finance for developing countries be given as Grants rather than Loans?</span>
+              <span class="qa-toggle-icon">+</span>
+            </div>
+            <div class="qa-answer">
+              <p>Developing countries are victims of climate impacts caused mainly by historical emissions from wealthy nations. Providing climate finance as <strong>grants</strong> rather than <strong>loans</strong> prevents vulnerable countries from falling into heavy debt while paying for adaptation and climate damages.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
       <!-- EXAM PREPARATION & QUESTION BANK -->
       <!-- ========================================================= -->
       <section class="exam-section-header" id="exam-bank">
-        <h2>EXAM PREPARATION & QUESTION BANK</h2>
+        <h2>EXAM PREPARATION &amp; QUESTION BANK</h2>
         <p>Complete exam-ready questions covering all 56 slides: True/False with corrections, Short Questions, 5-Mark Answers, 6-Mark Answers, and Last-Night Revision Sheets. Click any question to reveal its model answer.</p>
       </section>
 
@@ -2859,7 +3464,7 @@
           </div>
           <div class="qa-answer">
             <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> Globally, Energy accounts for 73.2% of emissions (Slide 24). In Bangladesh (2023 data, Slide 25), Agriculture is #1 at 90.6 million tonnes CO₂eq, followed by Electricity & heat at 59.2 million tonnes.</p>
+            <p><strong>Explanation:</strong> Globally, Energy accounts for 73.2% of emissions (Slide 24). In Bangladesh (2023 data, Slide 25), Agriculture is #1 at 90.6 million tonnes CO₂eq, followed by Electricity &amp; heat at 59.2 million tonnes.</p>
           </div>
         </div>
 
@@ -2928,337 +3533,6 @@
             <p><strong>Correction / Explanation:</strong> The formula is multiplicative: Risk = Hazard × Exposure × Vulnerability.</p>
           </div>
         </div>
-      </div>
-
-      <!-- Topic E5: Relationship Between UNFCCC, COP, Paris Agreement & NDCs + Wrap-Up -->
-      <div class="topic-card searchable" id="framework-comparison">
-        <div class="topic-header">
-          <h3>5. How UNFCCC, COP, Paris Agreement & NDCs Fit Together + Chapter Wrap-Up</h3>
-          <span class="slide-ref">Slides 51–55</span>
-        </div>
-
-        <div class="visual-box">
-          <div class="visual-title">Easy Hierarchy Diagram: Connecting the Global Climate Frameworks</div>
-          <div class="step-flow">
-            <div class="step-item">
-              <div class="step-num">1</div>
-              <strong>UNFCCC (1992)</strong>
-              <p style="font-size:0.84rem; margin-top:4px;"><strong>The Umbrella / Parent Treaty:</strong> Sets the global rules, principles (CBDR-RC), and goal to prevent dangerous climate interference.</p>
-            </div>
-            <div class="step-item">
-              <div class="step-num">2</div>
-              <strong>COP (Annual)</strong>
-              <p style="font-size:0.84rem; margin-top:4px;"><strong>The Annual Meeting:</strong> The conference where all UNFCCC countries meet every year to negotiate and make decisions.</p>
-            </div>
-            <div class="step-item">
-              <div class="step-num">3</div>
-              <strong>Paris Agreement (2015)</strong>
-              <p style="font-size:0.84rem; margin-top:4px;"><strong>The Action Treaty (agreed at COP21):</strong> Sets the $1.5^\circ\text{C}/2^\circ\text{C}$ target, adaptation, and finance rules.</p>
-            </div>
-            <div class="step-item">
-              <div class="step-num">4</div>
-              <strong>NDCs (Updated every 5 yrs)</strong>
-              <p style="font-size:0.84rem; margin-top:4px;"><strong>Each Country's Homework Plan:</strong> Individual national pledges submitted under the Paris Agreement to cut emissions and adapt.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Framework / Term</th>
-                <th>Full Form</th>
-                <th>Year / Frequency</th>
-                <th>Main Purpose</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>UNFCCC</strong></td>
-                <td>United Nations Framework Convention on Climate Change</td>
-                <td>Adopted in <strong>1992</strong> (Rio Earth Summit)</td>
-                <td>Parent international treaty creating the global negotiation framework to prevent dangerous climate interference.</td>
-              </tr>
-              <tr>
-                <td><strong>COP</strong></td>
-                <td>Conference of the Parties</td>
-                <td>Meets <strong>annually</strong> (every year)</td>
-                <td>Supreme decision-making body where UNFCCC member countries meet to negotiate and review climate progress.</td>
-              </tr>
-              <tr>
-                <td><strong>Paris Agreement</strong></td>
-                <td>Paris Climate Agreement (under UNFCCC)</td>
-                <td>Adopted <strong>2015</strong>; entered into force <strong>2016</strong></td>
-                <td>Global treaty setting the well below $2^\circ\text{C}$ / $1.5^\circ\text{C}$ warming limit, adaptation resilience, and finance goals.</td>
-              </tr>
-              <tr>
-                <td><strong>NDCs</strong></td>
-                <td>Nationally Determined Contributions</td>
-                <td>Submitted & updated regularly by each country</td>
-                <td>Each country's own national climate action plan detailing emission cuts and adaptation actions under the Paris Agreement.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="info-block" style="margin-top:1rem;">
-          <strong class="label">Five Final Chapter Takeaways (Slide 54 Wrap-Up)</strong>
-          <ol class="clean-list">
-            <li><strong>Climate</strong> is the long-term pattern of weather (usually 30 years or more).</li>
-            <li>Human greenhouse gases <strong>enhance</strong> the natural greenhouse effect.</li>
-            <li>Scientific evidence is clearly visible in rising <strong>temperature, $\text{CO}_2$, ocean heat, melting ice, and sea level</strong>.</li>
-            <li><strong>Mitigation</strong> reduces the causes; <strong>adaptation</strong> reduces the harm.</li>
-            <li><strong>UNFCCC</strong> is the global process for cooperation, climate justice, finance, and national plans (NDCs).</li>
-          </ol>
-        </div>
-      </div>
-
-      <!-- ========================================================= -->
-      <!-- EXAM PREPARATION & QUESTION BANK -->
-      <!-- ========================================================= -->
-      <section class="exam-section-header" id="exam-bank">
-        <h2>EXAM PREPARATION & QUESTION BANK</h2>
-        <p>Complete exam-ready questions covering all 56 slides: True/False with corrections, Short Questions, 5-Mark Answers, 6-Mark Answers, and Last-Night Revision Sheets. Click any question to reveal its model answer.</p>
-      </section>
-
-      <!-- SECTION A: TRUE / FALSE -->
-      <div class="topic-card" id="tf-section">
-        <div class="topic-header">
-          <h3>Section A: True / False Questions (30 Exam Questions with Explanations)</h3>
-          <span class="slide-ref">Covers All 5 Parts</span>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>1. Question: Weather refers to the average atmospheric pattern of a region over 30 years or more.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-false">Answer: FALSE</span>
-            <p><strong>Correction / Explanation:</strong> <strong>Climate</strong> refers to the average pattern of weather over 30 years or more. <strong>Weather</strong> refers to short-term atmospheric conditions happening today or this week.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>2. Question: The natural greenhouse effect is harmful to life on Earth.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-false">Answer: FALSE</span>
-            <p><strong>Correction / Explanation:</strong> The natural greenhouse effect is beneficial and necessary because it keeps Earth warm enough to support life. It is the <em>enhanced greenhouse effect</em> (caused by extra human greenhouse gases) that causes harmful global warming.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>3. Question: When incoming solar energy is greater than outgoing heat energy, Earth experiences a warming climate.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> A warming climate occurs when $\text{Incoming solar energy} > \text{Outgoing heat energy}$, meaning extra heat stays trapped inside Earth's climate system.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>4. Question: Greenhouse gases create brand-new heat energy out of nothing inside the atmosphere.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-false">Answer: FALSE</span>
-            <p><strong>Correction / Explanation:</strong> Greenhouse gases do not create heat from nothing; they absorb outgoing heat radiated by Earth's surface and slow down how quickly that heat escapes into space.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>5. Question: Volcanic particles and some atmospheric aerosols can act as cooling climate forcings by reflecting sunlight.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> Volcanic particles, certain aerosols, and bright surfaces reflect incoming solar radiation back into space, creating a temporary cooling push.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>6. Question: Forests are always permanent carbon sinks and can never become carbon sources.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-false">Answer: FALSE</span>
-            <p><strong>Correction / Explanation:</strong> Healthy forests are carbon sinks because they absorb $\text{CO}_2$, but deforestation (cutting and burning forests) releases stored carbon and can turn them into carbon sources.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>7. Question: The ocean is Earth's largest natural carbon sink.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> According to Slide 12, the ocean is the biggest carbon sink, followed by forests and soils.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>8. Question: In the ice-albedo feedback loop, melting white ice exposes darker ocean or land, which absorbs more sunlight and accelerates warming.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> Dark surfaces have lower albedo than ice, so they absorb more solar energy instead of reflecting it, amplifying the initial warming.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>9. Question: Water vapour feedback weakens the greenhouse effect when air temperatures rise.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-false">Answer: FALSE</span>
-            <p><strong>Correction / Explanation:</strong> Warmer air causes more evaporation, increasing water vapour in the atmosphere. Since water vapour is a greenhouse gas, it creates a <em>stronger</em> greenhouse effect and amplifies warming.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>10. Question: Carbon dioxide ($\text{CO}_2$) is the only greenhouse gas responsible for human-induced climate change.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-false">Answer: FALSE</span>
-            <p><strong>Correction / Explanation:</strong> $\text{CO}_2$ makes the largest human contribution, but methane ($\text{CH}_4$), nitrous oxide ($\text{N}_2\text{O}$), and fluorinated gases (F-gases) also significantly contribute to warming.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>11. Question: Methane ($\text{CH}_4$) stays in the atmosphere for a shorter time than $\text{CO}_2$, so reducing methane can slow warming quickly in the near term.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> Methane is powerful but shorter-lived than $\text{CO}_2$, making methane reduction an effective strategy for rapid near-term climate benefits.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>12. Question: For 800,000 years prior to the modern industrial era, atmospheric $\text{CO}_2$ never rose above 300 ppm.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> NASA ice core records (Slide 20) show atmospheric $\text{CO}_2$ stayed below 300 ppm for 800,000 years until crossing 300 ppm in 1911 and rising past 420 ppm today.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>13. Question: In flooded rice paddy fields, methane is produced by soil microbes working in oxygen-rich water.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-false">Answer: FALSE</span>
-            <p><strong>Correction / Explanation:</strong> Standing floodwater blocks oxygen from entering the soil. Soil microbes decompose organic matter <em>without oxygen</em> (anaerobic conditions) to produce methane ($\text{CH}_4$).</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>14. Question: Nitrous oxide ($\text{N}_2\text{O}$) emissions are mainly linked to agricultural fertiliser use and livestock manure.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> $\text{N}_2\text{O}$ is a powerful, long-lived greenhouse gas primarily associated with fertiliser application, manure, and certain industrial activities.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>15. Question: Globally, the energy sector accounts for the largest share of greenhouse gas emissions (over 70%), whereas in Bangladesh, agriculture is the single largest emitting sector.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> Globally, Energy accounts for 73.2% of emissions (Slide 24). In Bangladesh (2023 data, Slide 25), Agriculture is #1 at 90.6 million tonnes $\text{CO}_2\text{eq}$, followed by Electricity & heat at 59.2 million tonnes.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>16. Question: Global Warming Potential (GWP) assigns methane a baseline value of 1 and compares all other gases against methane.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-false">Answer: FALSE</span>
-            <p><strong>Correction / Explanation:</strong> <strong>Carbon dioxide ($\text{CO}_2$)</strong> is given the baseline GWP value of <strong>1</strong>, and all other greenhouse gases are compared against $\text{CO}_2$ to calculate $\text{CO}_2\text{eq}$.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>17. Question: 2024 was the warmest year on record and the first calendar year to exceed $1.5^\circ\text{C}$ above pre-industrial levels.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> According to Copernicus / ERA5 data (Slide 29), 2024 was the warmest year on record and the first calendar year to pass $+1.5^\circ\text{C}$ above the 1850–1900 baseline.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>18. Question: Global sea-level rise is caused solely by melting glaciers and ice sheets, with no contribution from ocean warming.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-false">Answer: FALSE</span>
-            <p><strong>Correction / Explanation:</strong> Sea-level rise is driven by <strong>two</strong> major factors: (1) <em>thermal expansion</em> of warming ocean water and (2) freshwater added from <em>melting glaciers and ice sheets</em>.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>19. Question: High-income countries represent only 15.6% of the world's population but emit more than four times as much GHG per person as low-income countries.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> 2022 data (Slide 35) shows high-income countries emit $12.4\text{ t CO}_2\text{e/person}$ compared to $2.9\text{ t CO}_2\text{e/person}$ in low-income countries—more than four times higher.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>20. Question: Average economic welfare losses from climate change in Low-Income Countries (LICs) are about five times larger than in developed High-Income Countries.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> Slide 36 shows poorer countries suffer disproportionately, with average welfare losses in LICs roughly five times larger than in developed countries.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>21. Question: In the climate risk formula, $\text{Risk} = \text{Hazard} + \text{Exposure} + \text{Vulnerability}$.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <span class="tf-badge-false">Answer: FALSE</span>
-            <p><strong>Correction / Explanation:</strong> The formula is multiplicative: $\text{Risk} = \text{Hazard} \times \text{Exposure} \times \text{Vulnerability}$.</p>
-          </div>
-        </div>
 
         <div class="qa-item searchable">
           <div class="qa-question" onclick="toggleQA(this)">
@@ -3278,7 +3552,7 @@
           </div>
           <div class="qa-answer">
             <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> Mitigation cuts GHG emissions or removes $\text{CO}_2$ (addressing causes), while adaptation reduces vulnerability and harm (addressing impacts).</p>
+            <p><strong>Explanation:</strong> Mitigation cuts GHG emissions or removes CO₂ (addressing causes), while adaptation reduces vulnerability and harm (addressing impacts).</p>
           </div>
         </div>
 
@@ -3289,7 +3563,7 @@
           </div>
           <div class="qa-answer">
             <span class="tf-badge-true">Answer: TRUE</span>
-            <p><strong>Explanation:</strong> Slide 42 outlines the mitigation ladder: Avoid unnecessary energy/material use, Shift to low-carbon systems, Improve efficiency, and Remove $\text{CO}_2$.</p>
+            <p><strong>Explanation:</strong> Slide 42 outlines the mitigation ladder: Avoid unnecessary energy/material use, Shift to low-carbon systems, Improve efficiency, and Remove CO₂.</p>
           </div>
         </div>
 
@@ -3363,7 +3637,7 @@
       <!-- SECTION B: SHORT QUESTIONS -->
       <div class="topic-card" id="short-qa-section">
         <div class="topic-header">
-          <h3>Section B: Short Questions & Model Exam Answers (22 Questions)</h3>
+          <h3>Section B: Short Questions &amp; Model Exam Answers (22 Questions)</h3>
           <span class="slide-ref">2–3 Marks Each</span>
         </div>
 
@@ -3523,132 +3797,6 @@
           </div>
           <div class="qa-answer">
             <p><strong>Mitigation</strong> means taking action to reduce greenhouse gas emissions or enhance carbon sinks that remove CO₂ from the atmosphere, thereby tackling the root causes of climate change. Two Bangladesh examples are the <strong>200 MW Teesta Solar Limited power plant</strong> in Gaibandha and the <strong>42.5 MW Aminbazar Waste-to-Power project</strong> in Dhaka.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>4. What is the greenhouse effect, and why is the natural greenhouse effect necessary for life?</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p>The <strong>greenhouse effect</strong> is the process by which greenhouse gases in the atmosphere absorb outgoing heat radiated by Earth's surface and re-emit part of it back toward Earth, slowing heat escape to space. The <strong>natural greenhouse effect</strong> is necessary for life because without it, Earth's average temperature would be far too cold for most living organisms to survive.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>5. What are greenhouse gases (GHGs)? Name the four main human-emitted GHGs.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p><strong>Greenhouse gases (GHGs)</strong> are atmospheric gases that warm the planet by absorbing outgoing heat radiated by Earth and preventing it from escaping rapidly into space. The four main human-influenced GHGs are: (1) <strong>Carbon dioxide ($\text{CO}_2$)</strong>, (2) <strong>Methane ($\text{CH}_4$)</strong>, (3) <strong>Nitrous oxide ($\text{N}_2\text{O}$)</strong>, and (4) <strong>Fluorinated gases (F-gases)</strong> (alongside natural water vapour).</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>6. What is climate forcing? Give one warming and one cooling example.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p><strong>Climate forcing</strong> is any factor or push that alters Earth's incoming and outgoing energy balance, driving the climate toward warming or cooling.
-            <br/>• <strong>Warming forcing example:</strong> Increased $\text{CO}_2$ from burning fossil fuels (or dark surfaces absorbing more sunlight).
-            <br/>• <strong>Cooling forcing example:</strong> Volcanic particles or certain aerosols reflecting sunlight back into space.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>7. What is a carbon sink? Give three major examples.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p>A <strong>carbon sink</strong> is any natural or artificial reservoir that absorbs and stores more carbon ($\text{CO}_2$) from the atmosphere than it releases. The three major natural carbon sinks are: (1) <strong>Oceans</strong> (the biggest carbon sink), (2) <strong>Forests</strong>, and (3) <strong>Soils</strong>.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>8. Explain why $\text{CO}_2$ is accumulating in the atmosphere using the bucket analogy.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p>If we imagine the atmosphere as a bucket and $\text{CO}_2$ as water, carbon sources (burning fossil fuels, deforestation) pour $\text{CO}_2$ into the bucket while carbon sinks (oceans, forests, soils) drain it out. Because humans are adding $\text{CO}_2$ much faster than natural sinks can absorb it, the level of $\text{CO}_2$ in the atmospheric bucket keeps rising and accumulating.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>9. What is albedo, and how does the ice-albedo feedback loop work?</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p><strong>Albedo</strong> is the reflectivity of a surface (bright ice reflects sunlight; dark ocean/land absorbs it). In the <strong>ice-albedo feedback loop</strong>, warmer air melts white ice and snow, exposing darker ocean water or land underneath. These darker surfaces absorb more sunlight, which causes even further warming and more ice melt.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>10. What is a climate feedback loop? Explain the water vapour feedback.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p>A <strong>climate feedback loop</strong> is a process where an initial climate change triggers secondary effects that make the original change stronger or weaker. In the <strong>water vapour feedback</strong>, warmer air increases evaporation from water bodies, adding more water vapour (a greenhouse gas) to the air, which strengthens the greenhouse effect and amplifies warming.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>11. What is Global Warming Potential (GWP) and Carbon Dioxide Equivalent ($\text{CO}_2\text{eq}$)?</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p><strong>Global Warming Potential (GWP)</strong> measures how much heat a specific greenhouse gas traps compared to an equal mass of $\text{CO}_2$ (where $\text{CO}_2$ has a GWP of 1). <strong>Carbon dioxide equivalent ($\text{CO}_2\text{eq}$)</strong> is a combined unit calculated by multiplying the mass of each emitted gas by its 100-year GWP so all greenhouse gases can be added together on one scale.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>12. Why is methane ($\text{CH}_4$) an important target for near-term climate action?</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p>Although methane is present in smaller quantities than $\text{CO}_2$, it is a very powerful heat-trapping gas with a shorter atmospheric lifetime than $\text{CO}_2$. Therefore, cutting methane emissions from livestock, rice fields, waste, and fossil fuel leaks can slow global warming relatively quickly in the near term.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>13. State the two main scientific causes of global sea-level rise.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p>Global sea-level rise (which reached $22.96\text{ cm}$ between 1901 and 2025) is caused by:
-            <br/>1. <strong>Thermal expansion of ocean water:</strong> Warming oceans absorb heat and expand in volume.
-            <br/>2. <strong>Melting glaciers and ice sheets:</strong> Melting land ice adds extra freshwater into the oceans.</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>14. Define Hazard, Exposure, and Vulnerability in the context of climate risk.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p>• <strong>Hazard:</strong> A dangerous physical climate event or threat, such as a cyclone, flood, or heatwave.
-            <br/>• <strong>Exposure:</strong> The presence of people, homes, crops, or infrastructure in areas that could be affected by a hazard.
-            <br/>• <strong>Vulnerability:</strong> The degree to which people or systems are susceptible to harm and lack the capacity to cope or recover (due to poor housing, low income, or weak services).</p>
-          </div>
-        </div>
-
-        <div class="qa-item searchable">
-          <div class="qa-question" onclick="toggleQA(this)">
-            <span>15. What is climate mitigation? Give two examples from Bangladesh.</span>
-            <span class="qa-toggle-icon">+</span>
-          </div>
-          <div class="qa-answer">
-            <p><strong>Mitigation</strong> means taking action to reduce greenhouse gas emissions or enhance carbon sinks that remove $\text{CO}_2$ from the atmosphere, thereby tackling the root causes of climate change. Two Bangladesh examples are the <strong>200 MW Teesta Solar Limited power plant</strong> in Gaibandha and the <strong>42.5 MW Aminbazar Waste-to-Power project</strong> in Dhaka.</p>
           </div>
         </div>
 
@@ -3827,13 +3975,13 @@
             <p><strong>1. Global Emissions by Sector (49.4 Billion Tonnes CO₂eq):</strong></p>
             <ul class="clean-list">
               <li><strong>Energy (73.2%):</strong> The dominant global source, including energy use in industry (24.2%), buildings (17.5%), transport (16.2%), and fuel production.</li>
-              <li><strong>Agriculture, Forestry & Land Use (18.4%):</strong> Livestock, soils, crop burning, deforestation, and rice cultivation.</li>
-              <li><strong>Industry Processes (5.2%) & Waste (3.2%):</strong> Cement, chemicals, landfills, and wastewater.</li>
+              <li><strong>Agriculture, Forestry &amp; Land Use (18.4%):</strong> Livestock, soils, crop burning, deforestation, and rice cultivation.</li>
+              <li><strong>Industry Processes (5.2%) &amp; Waste (3.2%):</strong> Cement, chemicals, landfills, and wastewater.</li>
             </ul>
             <p><strong>2. Bangladesh's Emissions by Sector (2023 Data):</strong></p>
             <ul class="clean-list">
               <li><strong>Agriculture (90.6 million t CO₂eq):</strong> Bangladesh's #1 emitting sector due to flooded rice cultivation, livestock, and fertilisers.</li>
-              <li><strong>Electricity & Heat (59.2 million t) and Waste (23.7 million t):</strong> Second and third largest sectors, followed by Buildings (18.4M t), Manufacturing/Construction (17.7M t), Land-use change/forestry (17.6M t), and Transport (15.4M t).</li>
+              <li><strong>Electricity &amp; Heat (59.2 million t) and Waste (23.7 million t):</strong> Second and third largest sectors, followed by Buildings (18.4M t), Manufacturing/Construction (17.7M t), Land-use change/forestry (17.6M t), and Transport (15.4M t).</li>
             </ul>
             <p><strong>3. Climate Justice Implication:</strong> Bangladesh has contributed only a tiny fraction of historical global emissions, yet faces extreme climate vulnerability. Therefore, Bangladesh requires development-sensitive mitigation planning supported by international finance and technology transfer.</p>
           </div>
@@ -3848,9 +3996,9 @@
             <p><strong>Introduction:</strong> Multiple independent global datasets confirm beyond doubt that Earth's climate is warming rapidly due to human activities:</p>
             <ol class="clean-list">
               <li><strong>Rising Global Surface Temperature:</strong> Observed warming reached 1.39°C in 2025 above pre-industrial levels (1850–1900), of which 1.37°C is directly human-induced. 2024 was the warmest year on record and the first to exceed 1.5°C.</li>
-              <li><strong>Unprecedented Atmospheric GHG Concentrations:</strong> Ice core and modern records show CO₂ never exceeded 300 ppm for 800,000 years, but has surged past 420 ppm today alongside sharp rises in CH₄ and N₂O.</li>
-              <li><strong>Ocean Warming & Marine Heatwaves:</strong> Marine heatwave days reached a decade average of 58 days/year (2016–2025) and 65 days in 2025—more than triple the rate since 1991.</li>
-              <li><strong>Accelerating Sea-Level Rise & Ice Melt:</strong> Global mean sea level rose 22.96 cm between 1901 and 2025, with the rate accelerating to 3.84 mm/yr (2018–2025) due to thermal ocean expansion and melting glaciers/ice sheets.</li>
+              <li><strong>Unprecedented Atmospheric GHG Concentrations:</strong> Ice core and modern records show CO₂ never exceeded 300 ppm for 800,000 years, but has surged past 420 ppm today alongside sharp increases in CH₄ and N₂O.</li>
+              <li><strong>Ocean Warming &amp; Marine Heatwaves:</strong> Marine heatwave days reached a decade average of 58 days/year (2016–2025) and 65 days in 2025—more than triple the rate since 1991.</li>
+              <li><strong>Accelerating Sea-Level Rise &amp; Ice Melt:</strong> Global mean sea level rose 22.96 cm between 1901 and 2025, with the rate accelerating to 3.84 mm/yr (2018–2025) due to thermal ocean expansion and melting glaciers/ice sheets.</li>
               <li><strong>More Frequent Extreme Weather:</strong> Out of nearly 1,000 extreme weather attribution studies, 743 events (such as heatwaves, floods, and droughts) were found to be more severe or likely due to climate change.</li>
             </ol>
             <p><strong>Conclusion:</strong> Together, temperature, gas concentrations, ocean heat, ice loss, and extreme weather form overwhelming scientific evidence of human-driven climate change.</p>
@@ -3863,12 +4011,12 @@
             <span class="qa-toggle-icon">+</span>
           </div>
           <div class="qa-answer">
-            <p><strong>Definition & Formula:</strong> Global warming turns into local disaster risk through the interaction of three factors:<br/>
+            <p><strong>Definition &amp; Formula:</strong> Global warming turns into local disaster risk through the interaction of three factors:<br/>
             <strong>Risk = Hazard × Exposure × Vulnerability</strong></p>
             <ol class="clean-list">
               <li><strong>Hazard (The Climate Threat):</strong> Physical climate events that can cause harm. In Bangladesh, major hazards include riverine flooding, flash floods in haor areas, coastal storm surges, cyclones, and urban heat stress.</li>
               <li><strong>Exposure (Location in Harm's Way):</strong> People, homes, farmland, and infrastructure located in hazard-prone zones. Millions of Bangladeshis live in low-lying river deltas, coastal belts, and dense cities.</li>
-              <li><strong>Vulnerability (Susceptibility & Capacity):</strong> Factors that determine how badly people suffer and how well they recover, including weak housing quality, low income and savings, limited access to health/water services, and governance/preparedness levels.</li>
+              <li><strong>Vulnerability (Susceptibility &amp; Capacity):</strong> Factors that determine how badly people suffer and how well they recover, including weak housing quality, low income and savings, limited access to health/water services, and governance/preparedness levels.</li>
             </ol>
             <p><strong>Conclusion:</strong> Because Risk is multiplicative, even if we cannot immediately stop a cyclone (Hazard), we can greatly reduce local Risk in Bangladesh by lowering Exposure (shelters, zoning) and Vulnerability (stronger housing, early warnings, social protection).</p>
           </div>
@@ -3986,7 +4134,7 @@
             <ul class="clean-list">
               <li>Poorer countries suffer far heavier damages relative to their economies. Average welfare losses in Low-Income Countries are roughly <strong>five times larger</strong> than in developed High-Income Countries.</li>
             </ul>
-            <p><strong>4. The Case of Bangladesh & Climate Justice (Slides 25, 39):</strong></p>
+            <p><strong>4. The Case of Bangladesh &amp; Climate Justice (Slides 25, 39):</strong></p>
             <ul class="clean-list">
               <li>Bangladesh contributed minimally to historical emissions, yet faces extreme hazards (cyclones, riverine and flash floods, sea-level rise, heat stress) combined with high population exposure and socioeconomic vulnerability.</li>
             </ul>
@@ -4014,7 +4162,7 @@
               <li><strong>Transport:</strong> Public transit, walking, cycling, and electric vehicles (EVs).</li>
               <li><strong>Buildings:</strong> Cool reflective roofs and energy-efficient fans/air conditioners.</li>
               <li><strong>Industry:</strong> Cleaner cement production and industrial energy efficiency.</li>
-              <li><strong>Food & Land:</strong> Reducing food loss and practicing agroforestry.</li>
+              <li><strong>Food &amp; Land:</strong> Reducing food loss and practicing agroforestry.</li>
               <li><strong>Waste:</strong> Waste segregation, composting, and landfill methane capture.</li>
             </ul>
             <p><strong>3. Real Bangladesh Examples (Slide 45):</strong> The <strong>200 MW Teesta Solar Limited</strong> power plant in Gaibandha (clean solar power) and the <strong>42.5 MW Aminbazar Waste-to-Power project</strong> in Dhaka (converting 3,000 tonnes of daily waste into electricity).</p>
@@ -4058,7 +4206,7 @@
             <p><strong>1. Why International Cooperation Is Essential (Slide 50):</strong></p>
             <ul class="clean-list">
               <li><strong>Shared Global Atmosphere:</strong> Greenhouse gases mix globally; emissions anywhere warm the entire planet.</li>
-              <li><strong>Unequal Responsibility & Vulnerability:</strong> Wealthy nations emitted more historically, while poorer nations suffer greater harm and lack resources to cope alone.</li>
+              <li><strong>Unequal Responsibility &amp; Vulnerability:</strong> Wealthy nations emitted more historically, while poorer nations suffer greater harm and lack resources to cope alone.</li>
             </ul>
             <p><strong>2. How the Four Global Frameworks Connect (Slides 51–53):</strong></p>
             <ol class="clean-list">
@@ -4078,7 +4226,7 @@
           </div>
           <div class="qa-answer">
             <p><strong>Introduction:</strong> Long-term instrumental records and ice-core data provide clear quantitative proof that Earth's climate is changing rapidly due to human emissions.</p>
-            <p><strong>1. Atmospheric CO₂ Trend (Slides 18 & 20):</strong></p>
+            <p><strong>1. Atmospheric CO₂ Trend (Slides 18 &amp; 20):</strong></p>
             <ul class="clean-list">
               <li>NASA ice core data shows atmospheric CO₂ stayed below 300 ppm for 800,000 years, crossed 300 ppm in 1911, and rose past 420 ppm today alongside sharp increases in CH₄ and N₂O.</li>
               <li><em>Conclusion:</em> Modern GHG concentrations are unprecedented in 800,000 years.</li>
@@ -4128,7 +4276,7 @@
             <p><strong>1. Key Differences Between Mitigation and Adaptation (Slide 41):</strong></p>
             <ul class="clean-list">
               <li><strong>Objective:</strong> Mitigation reduces GHG emissions or enhances carbon sinks; adaptation adjusts human systems and lives to reduce climate harm.</li>
-              <li><strong>Spatial Benefit:</strong> Mitigation provides global benefits (cutting $\text{CO}_2$ anywhere slows warming everywhere); adaptation provides direct local protection.</li>
+              <li><strong>Spatial Benefit:</strong> Mitigation provides global benefits (cutting CO₂ anywhere slows warming everywhere); adaptation provides direct local protection.</li>
               <li><strong>Examples:</strong> Mitigation includes solar power plants (Teesta 200 MW), waste-to-power (Aminbazar 42.5 MW), EVs, and forest restoration. Adaptation includes cyclone shelters, CPP early warning systems, salinity-tolerant crops, and raised house plinths.</li>
               <li><strong>Limitations:</strong> Adaptation alone cannot cope with unlimited warming if emissions keep rising; mitigation alone cannot stop the impacts of greenhouse gases already in the atmosphere.</li>
             </ul>
@@ -4145,20 +4293,20 @@
       <!-- SECTION E: LAST NIGHT REVISION SHEET -->
       <div class="topic-card" id="last-night-revision" style="border: 2px solid var(--accent);">
         <div class="topic-header">
-          <h3>Section E: Day-Before Exam Quick Revision Sheet (All Key Facts, Figures & Definitions)</h3>
+          <h3>Section E: Day-Before Exam Quick Revision Sheet (All Key Facts, Figures &amp; Definitions)</h3>
           <span class="exam-star">★ Last-Night Cram Sheet</span>
         </div>
 
         <div class="concept-grid">
           <div class="info-block">
-            <strong class="label">1. Must-Memorize Numbers & Statistics from the 56 Slides</strong>
+            <strong class="label">1. Must-Memorize Numbers &amp; Statistics from the 56 Slides</strong>
             <ul class="clean-list">
               <li><strong>30 years or more:</strong> Standard time period used to define <strong>Climate</strong> (Slide 5).</li>
               <li><strong>100 units incoming solar energy:</strong> 23.2 scattered by clouds, 6.7 reflected by surface, 22.9 absorbed by atmosphere, 47.2 absorbed by surface (Slide 6).</li>
               <li><strong>800,000 years:</strong> Period during which atmospheric CO₂ never exceeded <strong>300 ppm</strong> until crossing it in <strong>1911</strong> and surpassing <strong>420 ppm</strong> today (Slide 20).</li>
               <li><strong>38.1 billion tonnes CO₂:</strong> Projected global fossil CO₂ emissions in 2025 (Global Carbon Budget 2025, Slide 19).</li>
               <li><strong>49.4 billion tonnes CO₂eq:</strong> Total global GHG emissions by sector (Energy <strong>73.2%</strong>, Agriculture/Forestry/Land Use <strong>18.4%</strong>, Industry <strong>5.2%</strong>, Waste <strong>3.2%</strong>) (Slide 24).</li>
-              <li><strong>Bangladesh Top Sectors (2023):</strong> #1 <strong>Agriculture (90.6 million t)</strong>, #2 <strong>Electricity & heat (59.2 million t)</strong>, #3 <strong>Waste (23.7 million t)</strong>, #4 Buildings (18.4M t), #5 Manufacturing/construction (17.7M t), #6 Land-use change/forestry (17.6M t), #7 Transport (15.4M t) (Slide 25).</li>
+              <li><strong>Bangladesh Top Sectors (2023):</strong> #1 <strong>Agriculture (90.6 million t)</strong>, #2 <strong>Electricity &amp; heat (59.2 million t)</strong>, #3 <strong>Waste (23.7 million t)</strong>, #4 Buildings (18.4M t), #5 Manufacturing/construction (17.7M t), #6 Land-use change/forestry (17.6M t), #7 Transport (15.4M t) (Slide 25).</li>
               <li><strong>1.39°C vs. 1.37°C:</strong> 2025 observed warming (1.39°C) vs. human-induced warming (1.37°C); warming rate +0.27°C/decade; 1.5°C threshold expected around <strong>2030</strong> (Slide 28).</li>
               <li><strong>2024:</strong> Warmest year on record and first calendar year to exceed <strong>+1.5°C</strong>; 2023–2025 3-year average also above 1.5°C (Slide 29).</li>
               <li><strong>22.96 cm:</strong> Cumulative global mean sea-level rise (1901–2025); rate accelerated from 1.85 mm/yr to <strong>3.84 mm/yr</strong> (2018–2025) (Slide 30).</li>
@@ -4166,7 +4314,7 @@
               <li><strong>743 out of ~1,000 studies:</strong> Extreme weather events made more severe or likely by climate change (Slide 32).</li>
               <li><strong>15.6% population / 62.5% income / &gt;4× emissions:</strong> High-income countries emit 12.4 t CO₂e/person vs. 2.9 t CO₂e/person in low-income countries; LIC welfare losses are <strong>5 times larger</strong> than in developed countries (Slides 35–36).</li>
               <li><strong>Top Historic Emitters (1850–2024):</strong> US (20.3%), China (11.4%), Russia (6.8%). <strong>Top 2024 Fossil CO₂ Emitters:</strong> China (31.8%), US (12.7%), India (8.3%) (Slide 38).</li>
-              <li><strong>$2.2 trillion USD & 86%:</strong> Clean energy investment in 2026; 86% of new global power capacity in 2025 was renewable (Slide 43).</li>
+              <li><strong>$2.2 trillion USD &amp; 86%:</strong> Clean energy investment in 2026; 86% of new global power capacity in 2025 was renewable (Slide 43).</li>
               <li><strong>1992 / 2015 / 2016:</strong> UNFCCC adopted (<strong>1992</strong>, Rio Earth Summit); Paris Agreement adopted (<strong>2015</strong>) and entered into force (<strong>2016</strong>) (Slides 51, 53).</li>
             </ul>
           </div>
@@ -4175,13 +4323,13 @@
             <strong class="label">2. Bangladesh Examples Checklist (For Every Exam Question)</strong>
             <ul class="clean-list">
               <li><strong>Bangladesh Mitigation Examples:</strong> 200 MW Teesta Solar Limited (Gaibandha); 42.5 MW Aminbazar Waste-to-Power Project (Dhaka, 3,000 tonnes waste/day).</li>
-              <li><strong>Bangladesh Adaptation Examples:</strong> Cyclone Preparedness Programme (CPP) volunteers & cyclone shelters; salinity-tolerant rice; floating gardens in wetlands; rainwater harvesting & pond protection; raised house plinths & elevated cluster villages; urban tree planting & cool roofs.</li>
+              <li><strong>Bangladesh Adaptation Examples:</strong> Cyclone Preparedness Programme (CPP) volunteers &amp; cyclone shelters; salinity-tolerant rice; floating gardens in wetlands; rainwater harvesting &amp; pond protection; raised house plinths &amp; elevated cluster villages; urban tree planting &amp; cool roofs.</li>
               <li><strong>Bangladesh Risk Components:</strong> Hazards (riverine/flash floods, cyclones, coastal surges, urban heat) × Exposure (dense delta/coastal living) × Vulnerability (housing quality, income/savings, service access).</li>
             </ul>
           </div>
 
           <div class="exam-def-box">
-            <strong class="label">3. Quick Memory Formulas & Acronyms</strong>
+            <strong class="label">3. Quick Memory Formulas &amp; Acronyms</strong>
             <ul class="clean-list">
               <li><strong>Risk Formula:</strong> Risk = Hazard × Exposure × Vulnerability</li>
               <li><strong>Mitigation Ladder:</strong> <strong>A-S-I-R</strong> → Avoid, Shift, Improve, Remove</li>
@@ -4191,29 +4339,6 @@
               <li><strong>CBDR-RC:</strong> Common But Differentiated Responsibilities and Respective Capabilities</li>
               <li><strong>NDCs:</strong> Nationally Determined Contributions</li>
               <li><strong>GWP:</strong> Global Warming Potential (CO₂ = 1)</li>
-            </ul>
-          </div>
-
-          <div class="example-box">
-            <strong class="label">2. Bangladesh Examples Checklist (For Every Exam Question)</strong>
-            <ul class="clean-list">
-              <li><strong>Bangladesh Mitigation Examples:</strong> 200 MW Teesta Solar Limited (Gaibandha); 42.5 MW Aminbazar Waste-to-Power Project (Dhaka, 3,000 tonnes waste/day).</li>
-              <li><strong>Bangladesh Adaptation Examples:</strong> Cyclone Preparedness Programme (CPP) volunteers & cyclone shelters; salinity-tolerant rice; floating gardens in wetlands; rainwater harvesting & pond protection; raised house plinths & elevated cluster villages; urban tree planting & cool roofs.</li>
-              <li><strong>Bangladesh Risk Components:</strong> Hazards (riverine/flash floods, cyclones, coastal surges, urban heat) $\times$ Exposure (dense delta/coastal living) $\times$ Vulnerability (housing quality, income/savings, service access).</li>
-            </ul>
-          </div>
-
-          <div class="exam-def-box">
-            <strong class="label">3. Quick Memory Formulas & Acronyms</strong>
-            <ul class="clean-list">
-              <li><strong>Risk Formula:</strong> $\text{Risk} = \text{Hazard} \times \text{Exposure} \times \text{Vulnerability}$</li>
-              <li><strong>Mitigation Ladder:</strong> <strong>A-S-I-R</strong> $\rightarrow$ Avoid, Shift, Improve, Remove</li>
-              <li><strong>Adaptation Staircase:</strong> Know the risk $\rightarrow$ Reduce exposure $\rightarrow$ Reduce vulnerability $\rightarrow$ Prepare + respond $\rightarrow$ Learn + improve</li>
-              <li><strong>UNFCCC:</strong> United Nations Framework Convention on Climate Change</li>
-              <li><strong>COP:</strong> Conference of the Parties</li>
-              <li><strong>CBDR-RC:</strong> Common But Differentiated Responsibilities and Respective Capabilities</li>
-              <li><strong>NDCs:</strong> Nationally Determined Contributions</li>
-              <li><strong>GWP:</strong> Global Warming Potential ($\text{CO}_2 = 1$)</li>
             </ul>
           </div>
         </div>
@@ -4273,6 +4398,20 @@
       if (window.innerWidth <= 960) {
         document.getElementById('sidebar').classList.remove('active');
       }
+    }
+
+    // Download the full standalone HTML file directly from the browser
+    function downloadThisFile() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'GEN203_Climate_Change_Study_Notes_Exam_Bank.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
     // Back to Top visibility
