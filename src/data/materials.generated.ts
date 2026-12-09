@@ -98,6 +98,24 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 721613
       },
       {
+        "id": "8. Functional Dependency.pdf",
+        "title": "8. Functional Dependency",
+        "filename": "8. Functional Dependency.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/CSE%20302/Chapters/8.%20Functional%20Dependency.pdf",
+        "sizeInBytes": 1289763
+      },
+      {
+        "id": "9. Normalization.pdf",
+        "title": "9. Normalization",
+        "filename": "9. Normalization.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/CSE%20302/Chapters/9.%20Normalization.pdf",
+        "sizeInBytes": 1484391
+      },
+      {
         "id": "10_indexing.pdf",
         "title": "10 Indexing",
         "filename": "10_indexing.pdf",
@@ -114,15 +132,6 @@ export const generatedCourses: CourseData[] = [
         "extension": "pdf",
         "url": "/materials/CSE%20302/Chapters/11_Transaction.pdf",
         "sizeInBytes": 1352581
-      },
-      {
-        "id": "Lecture 5_practice.pdf",
-        "title": "Lecture 5 Practice",
-        "filename": "Lecture 5_practice.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20302/Chapters/Lecture%205_practice.pdf",
-        "sizeInBytes": 200403
       }
     ],
     "others": [
@@ -161,6 +170,15 @@ export const generatedCourses: CourseData[] = [
         "extension": "html",
         "url": "/materials/CSE%20302/Others/ch%207.html",
         "sizeInBytes": 80249
+      },
+      {
+        "id": "ch 8.html",
+        "title": "Ch 8",
+        "filename": "ch 8.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/CSE%20302/Others/ch%208.html",
+        "sizeInBytes": 68166
       },
       {
         "id": "ch 10.html",

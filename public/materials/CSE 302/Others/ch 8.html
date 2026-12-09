@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Functional Dependency – CSE302 (বাংলা Study Note)</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2a41;--bg:#f6f7f9;--card:#fff;--line:#d9dee6;--acc:#0f766e;--d:#e8f0fe;--e:#e6f6ec;--f:#f1ebfb;--w:#fdeaea;--t:#fff4d6;--s:#ffe9d6}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ebf2;--bg:#12171f;--card:#1a212c;--line:#2e3846;--acc:#4fd1c5;--d:#1d2b45;--e:#17352a;--f:#2c2442;--w:#3d2020;--t:#3b3318;--s:#40291a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4","Noto Sans Bengali",Georgia,serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--acc);width:0;z-index:20}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:var(--card);border-right:1px solid var(--line);padding:18px 12px;overflow:auto;z-index:10;font:15px/1.4 system-ui,"Noto Sans Bengali",sans-serif}
+nav b{display:block;margin:0 8px 10px}nav a{display:block;padding:7px 10px;border-radius:6px;color:var(--ink);text-decoration:none}nav a:hover,nav a.on{background:var(--d)}
+main{margin-left:250px;max-width:900px;padding:28px 26px 80px}
+#mb{display:none;position:fixed;top:10px;right:10px;z-index:30;padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px}
+@media(max-width:860px){nav{transform:translateX(-100%);transition:.2s}nav.open{transform:none}main{margin-left:0;padding-top:50px}#mb{display:block}}
+h1{font-size:2rem;margin:.2em 0}h2{font-size:1.55rem;margin:2.2em 0 .5em;padding-bottom:.2em;border-bottom:2px solid var(--acc)}h3{margin:1.5em 0 .4em;font-size:1.2rem}
+.box{border-left:5px solid;border-radius:6px;padding:10px 14px;margin:12px 0}.box>b:first-child{display:block;font-family:system-ui,sans-serif;font-size:.9rem}
+.d{background:var(--d);border-color:#3b6fd4}.e{background:var(--e);border-color:#2f9e5b}.f{background:var(--f);border-color:#7b4fd0;font-size:1.1rem}.w{background:var(--w);border-color:#d33}.t{background:var(--t);border-color:#d9a400}.s{background:var(--s);border-color:#e07a1f}
+.bn{font-family:"Noto Sans Bengali",sans-serif;color:var(--acc)}
+table{border-collapse:collapse;margin:10px 0;font:15px/1.4 system-ui,sans-serif;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}th{background:var(--d)}
+code,.m{font-family:"Cambria Math",Georgia,serif;font-style:italic}.hl{background:#ffd54a;color:#111;padding:0 4px;border-radius:3px;font-style:normal;font-weight:600}
+.ar{font-size:1.15rem;margin:6px 0}.ok{color:#1c8a4a;font-weight:700}.no{color:#d33;font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;font-family:system-ui,sans-serif}
+button{font:600 14px system-ui,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;margin:4px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}.sol{display:none;margin-top:8px;padding:8px 12px;background:var(--e);border-radius:6px}.sol.show{display:block}
+.lv{font:600 12px system-ui;background:var(--t);padding:2px 8px;border-radius:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);margin:4px 0}.opt.g{background:#bfe8cf;color:#111}.opt.b{background:#f6c4c4;color:#111}
+#top{position:fixed;right:16px;bottom:16px;display:none;border-radius:50%;width:42px;height:42px;padding:0}
+label{display:block;font-family:system-ui,sans-serif}
+</style></head><body>
+<div id="bar"></div><button id="mb" onclick="document.querySelector('nav').classList.toggle('open')">Menu</button>
+<nav><b>Functional Dependency</b></nav><button id="top" onclick="scrollTo(0,0)">↑</button>
+<main><h1>Functional Dependency (FD)</h1>
+<p>CSE302 Database Systems · Chapter 8 · Antu Chowdhury (EWU)-এর slide অনুসারে। রঙের মানে: <span class="m">নীল</span> = definition, সবুজ = example, বেগুনি = formula, লাল = সতর্কতা, হলুদ = exam tip, <b style="color:#e07a1f">কমলা = slide-এর সমস্যা</b>। <b>[Teacher]</b> মানে PDF-এর example, <b>[Extra]</b> মানে আমার যোগ করা।</p>
+
+<section id="s1"><h2>1. Functional Dependency</h2>
+<h3>প্রথমে বাস্তব জীবন থেকে বুঝি</h3>
+<div class="box e"><b>Real-life [Extra]</b>তুই যদি বলিস "Roll 5", আমি বলে দিতে পারব ছেলেটার নাম C, কারণ একটা Roll-এ একজনই student। কিন্তু তুই যদি বলিস "নাম A", আমি বলতে পারব না Roll কত, ১ না ৩? কারণ একই নামে একাধিক student থাকতে পারে।<br>অর্থাৎ <b>Roll জানলে Name নিশ্চিত পাওয়া যায়</b>, কিন্তু <b>Name জানলে Roll নিশ্চিত পাওয়া যায় না</b>। এই "নিশ্চিত পাওয়া যায়" সম্পর্কটাকেই Functional Dependency বলে।</div>
+<h3>Notation</h3>
+<div class="box f"><b>Formula</b><span class="m">X → Y</span> পড়বি: "X determines Y"।<br>X = <span class="hl">Determinant</span> (বাম পাশ, যা জানা আছে)। Y = <span class="hl">Dependent</span> (ডান পাশ, যা বের হয়)।<br>শর্ত: যেকোনো দুটো row t1, t2-এর জন্য, যদি <span class="m">t1.X = t2.X</span> হয় তাহলে অবশ্যই <span class="m">t1.Y = t2.Y</span> হতে হবে।</div>
+<div class="box d"><b>Exam Definition</b>A functional dependency X → Y holds in a relation if any two tuples with the same X value always have the same Y value.</div>
+<p><b>কেন দরকার?</b> FD দিয়ে আমরা table-এর ভেতরের লুকানো নিয়ম বের করি। এর মাধ্যমে key খুঁজি, একই data বারবার লেখা (duplicate) বন্ধ করি, ভুল কমাই। পরের chapter-এর Normalization পুরোটাই FD-এর ওপর দাঁড়িয়ে আছে। (Slide-এর benefits: duplicate data আটকায়, data quality বাড়ায়, error কমায়, নিয়ম define করে।)</p>
+<h3>FD আছে কি না কীভাবে check করবি (slide-এর flowchart)</h3>
+<p>1) Determinant X-এর মান কি কোথাও repeat হয়েছে? <b>না হলে</b> আর দেখার কিছু নেই, FD আপনাআপনি valid। 2) <b>হলে</b> সেই row-গুলোর Y দেখ। Y সব জায়গায় এক হলে FD valid, কোথাও আলাদা হলে <span class="no">FD valid না</span>।</p>
+<h3>[Teacher] ছোট example: r(A,B)</h3>
+<table><tr><th>A</th><th>B</th></tr><tr><td>1</td><td>4</td></tr><tr><td>1</td><td>5</td></tr><tr><td>3</td><td>7</td></tr></table>
+<p><span class="m">A → B</span>: A=1 দুই বার এসেছে, একবার B=4 আরেকবার B=5। একই A থেকে দুই রকম B, তাই <span class="no">hold করে না</span>।<br><span class="m">B → A</span>: B-এর মান 4, 5, 7 সব আলাদা, কোনো repeat নেই, তাই <span class="ok">hold করে</span>।</p>
+<h3>[Teacher] Roll / Name / Marks / Dept table</h3>
+<table><tr><th>Row</th><th>Roll</th><th>Name</th><th>Marks</th><th>Dept</th></tr><tr><td>r1</td><td>1</td><td>A</td><td>78</td><td>CS</td></tr><tr><td>r2</td><td>2</td><td>B</td><td>60</td><td>EE</td></tr><tr><td>r3</td><td>3</td><td>A</td><td>78</td><td>CS</td></tr><tr><td>r4</td><td>4</td><td>B</td><td>60</td><td>EE</td></tr><tr><td>r5</td><td>5</td><td>C</td><td>80</td><td>IT</td></tr></table>
+<table><tr><th>FD</th><th>কোন row তুলনা করলাম</th><th>ফলাফল</th></tr>
+<tr><td>Roll → Name</td><td>Roll 1–5 সব আলাদা। কোনো দুটো row-এর Roll এক না, তাই conflict হওয়ার সুযোগই নেই।</td><td class="ok">Holds</td></tr>
+<tr><td>Name → Roll</td><td>r1 আর r3-এর Name দুটোই A, কিন্তু Roll ১ ও ৩। একই Name, আলাদা Roll।</td><td class="no">Fails</td></tr>
+<tr><td>Roll → Marks</td><td>Roll unique, তাই conflict নেই।</td><td class="ok">Holds</td></tr>
+<tr><td>Marks → Dept</td><td>78: r1,r3 → CS, CS। 60: r2,r4 → EE, EE। 80: r5 → IT। যে Marks repeat হয়েছে, Dept-ও সবসময় এক।</td><td class="ok">Holds</td></tr>
+<tr><td>(Roll, Name) → Marks</td><td>(Roll, Name) জোড়াটা প্রতি row-তে আলাদা, repeat নেই।</td><td class="ok">Holds</td></tr>
+<tr><td>Name → Marks</td><td>A: r1,r3 → 78, 78। B: r2,r4 → 60, 60। C: r5 → 80। repeat হওয়া নামে Marks সবসময় এক।</td><td class="ok">Holds (এই data-তে)</td></tr></table>
+<div class="box w"><b>কেন একই X-এ একই Y হতেই হবে?</b>X যদি সত্যিই Y-কে determine করে, তাহলে X দেখে Y বলে দিতে পারতে হবে। একই X-এর জন্য দুটো আলাদা Y থাকলে তুই কোনটা বলবি? তাই FD ভেঙে যায়।<br><b>সাবধান:</b> data দেখে FD শুধু <i>ভুল প্রমাণ</i> করা যায়। Name → Marks এখানে hold করছে কারণ sample ছোট। আসল জীবনে দুই A নামের ছাত্রের Marks আলাদা হতেই পারে।</div>
+<h3>FD-এর ধরন</h3>
+<div class="box d"><b>Trivial FD</b>ডান পাশ বাম পাশের ভেতরেই আছে (Y ⊆ X)। যেমন [Teacher] {StudentID, Name} → Name। এটা সবসময় সত্য, কারণ যা আগে থেকে জানা, তা তো পাওয়াই যাবে।<br><b>Non-Trivial FD</b>ডান পাশের কোনো attribute বাম পাশে নেই। যেমন StudentID → Name। Slide-এ লেখা X ∩ Y = ∅ মানে একদম কোনো মিল নেই।<br><b>Transitive Dependency</b>X → Y আর Y → Z থেকে X → Z। যেমন [Extra] Roll → Marks, Marks → Dept, তাই Roll → Dept (মাঝখানে Marks দিয়ে ঘুরে)।<br><b>Multivalued Dependency</b> (X ↠ Y): একটা X-এর সাথে Y-এর একাধিক মান জুড়ে থাকে, অন্য column-এর ওপর নির্ভর না করে। যেমন [Extra] Student ↠ Phone (একজন ছাত্রের একাধিক ফোন নম্বর)।</div>
+<div class="box s"><b>Slide-এর সমস্যা</b>Slide-এ Multivalued আর Transitive শুধু নাম লেখা, কোনো example নেই। উপরে আমি standard definition দিয়েছি। আর slide 4-এ "Name → R.NO ✗" মানে ওই FD টা fail করে।</div>
+<details><summary>Quick quiz</summary><div class="quiz" data-q="Roll/Name/Marks/Dept table-এ কোন FD fail করে?|Roll → Marks|Name → Roll|Marks → Dept|1|r1 আর r3-এ Name = A কিন্তু Roll আলাদা।"></div><div class="quiz" data-q="{StudentID, Name} → Name কী ধরনের FD?|Trivial|Non-trivial|Invalid|0|ডান পাশ বাম পাশের subset, তাই Trivial।"></div></details>
+<div class="exm" data-v="X → Y holds if every pair of tuples that agree on X also agree on Y. It is trivial when Y is a subset of X.|একই X দেখলে Y সবসময় এক হতে হবে। Y যদি X-এর ভেতরেই থাকে, সেটা Trivial।|FD check করতে প্রথমে দেখ X কোথায় repeat হয়েছে, শুধু ওই row-গুলোর Y মিলিয়ে দেখ।|একটা row মিলে গেলেই FD hold করে ধরে নেওয়া। সব জোড়া row দেখতে হবে। আর X → Y মানেই Y → X না।"></div>
+</section>
+
+<section id="s2"><h2>2. Armstrong's Axioms</h2>
+<p>FD দেওয়া থাকে কম। Armstrong's Axioms হলো কিছু নিয়ম, যেগুলো দিয়ে দেওয়া FD থেকে <b>নতুন FD বের</b> করা যায় (ঠিক যেমন অঙ্কে formula দিয়ে নতুন সমীকরণ বের করা হয়)। মূল ৩টা rule, আর ৩টা derived rule (মূল rule থেকেই প্রমাণিত)। α, β, γ, δ মানে যেকোনো attribute-এর সেট।</p>
+<div class="box f"><b>1. Reflexivity</b>β ⊆ α হলে <span class="hl">α → β</span>।<br><b>বাংলায়:</b> সেটের নিজের ভেতরের অংশ সবসময় পাওয়া যায়। ABC জানলে AB তো জানাই আছে, তাই ABC → AB।<br><b>কখন:</b> Trivial FD লাগলে, বা Y ⊆ X দেখলে। <b>কেন valid:</b> যা হাতে আছে তা বের করতে আর কিছু লাগে না।</div>
+<div class="box f"><b>2. Augmentation</b>α → β হলে <span class="hl">γα → γβ</span>।<br><b>বাংলায়:</b> দুই পাশেই একই attribute যোগ করা যায়। A → B থেকে AC → BC। <b>কখন:</b> বাম পাশ বড় করা দরকার, বা অন্য FD-র সাথে মেলাতে হলে।<br><b>কেন valid:</b> A দিয়ে B পাওয়া যায়, আর C তো আগে থেকেই AC-তে আছে। তাই AC দিয়ে B আর C দুটোই পাওয়া যায়, মানে BC।</div>
+<div class="box f"><b>3. Transitivity</b>α → β আর β → γ হলে <span class="hl">α → γ</span>।<br><span class="ar">A → B → C</span> মানে A থেকে B পাওয়া যায়, আবার B থেকে C পাওয়া যায়, তাহলে A জানলেই C পাওয়া সম্ভব, তাই A → C।<br><b>কখন:</b> এক FD-র ডান পাশ আরেক FD-র বাম পাশ হলে (শিকল)। <b>কেন valid:</b> A দিয়ে B হাতে এলো, সেই B দিয়ে C।</div>
+<div class="box f"><b>4. Union</b>α → β আর α → γ হলে <span class="hl">α → βγ</span>। বাম পাশ এক হলে ডান পাশ জুড়ে দে। A → B, A → C থেকে A → BC।</div>
+<div class="box f"><b>5. Decomposition</b>α → βγ হলে <span class="hl">α → β</span> এবং <span class="hl">α → γ</span>। ডান পাশ ভেঙে আলাদা কর। এটা Minimal Cover-এর Step 1-এ লাগবে।</div>
+<div class="box f"><b>6. Pseudotransitivity</b>α → β আর γβ → δ হলে <span class="hl">αγ → δ</span>।<br><b>প্রমাণ:</b> α → β-তে γ যোগ (Augmentation): αγ → γβ। এখন γβ → δ আছে, Transitivity: αγ → δ। উদাহরণ: A → B, CB → D থেকে AC → D।</div>
+<div class="box d"><b>প্রশ্ন দেখে কোন rule লাগবে বুঝবি কীভাবে?</b>দেখ কী চাওয়া হয়েছে: শিকল (A→B, B→C) = Transitivity। বাম পাশ এক, ডান পাশ আলাদা আলাদা = Union। ডান পাশে অনেক attribute ভাঙতে হবে = Decomposition। বাম পাশে একটা extra attribute লাগছে = Augmentation, তারপর Transitivity (এটাই Pseudotransitivity)। ডান পাশ বাম পাশের অংশ = Reflexivity।</div>
+<h3>[Teacher] Solved example (slide 9)</h3>
+<p>F = {A→B, A→C, CG→H, CG→I, B→H}</p>
+<p><b>(1) A → H:</b> A→B আছে, B→H আছে। Transitivity দিয়ে A → H। (A দিয়ে B, B দিয়ে H)।<br><b>(2) AG → I:</b> A→C আছে। দুই পাশে G যোগ করলাম (Augmentation): AG → CG। এখন CG → I আছে, তাই Transitivity-তে AG → I। কেন G যোগ? কারণ CG → I-এর বাম পাশ CG, আমাদের ঠিক ওই বানাতে হবে।<br><b>(3) CG → HI:</b> CG→H আর CG→I, বাম পাশ এক, তাই Union-এ CG → HI।</p>
+<div class="box e"><b>[Extra] Easy: A→B, B→C হলে A→C এবং A→BC</b>A→C Transitivity-তে। এখন A→B আর A→C, বাম পাশ এক, Union-এ A→BC।</div>
+<div class="box e"><b>[Extra] Medium: QR→S, S→T, P→Q হলে PR → T?</b>P→Q-তে R যোগ (Augmentation): PR → QR। QR→S আছে, তাই PR → S (Transitivity)। S→T আছে, তাই PR → T (Transitivity)। Valid ✓। প্রতি লাইনে কোন rule লাগল তা পাশে লিখবি।</div>
+<div class="box e"><b>[Extra] Difficult: X→YZ আর Z→W থেকে X→YW</b>Decomposition: X→Y এবং X→Z। X→Z, Z→W থেকে X→W (Transitivity)। X→Y আর X→W থেকে X→YW (Union)।</div>
+<table><tr><th>Rule</th><th>Formula</th><th>কখন লাগে</th></tr><tr><td>Reflexivity</td><td>β⊆α ⇒ α→β</td><td>Trivial FD</td></tr><tr><td>Augmentation</td><td>α→β ⇒ γα→γβ</td><td>দুই পাশে একই attribute যোগ</td></tr><tr><td>Transitivity</td><td>α→β, β→γ ⇒ α→γ</td><td>শিকল তৈরি</td></tr><tr><td>Union</td><td>α→β, α→γ ⇒ α→βγ</td><td>বাম পাশ এক, ডান জোড়া</td></tr><tr><td>Decomposition</td><td>α→βγ ⇒ α→β, α→γ</td><td>ডান পাশ ভাঙা</td></tr><tr><td>Pseudotransitivity</td><td>α→β, γβ→δ ⇒ αγ→δ</td><td>শিকলে extra γ লাগলে</td></tr></table>
+<details><summary>Quick quiz</summary><div class="quiz" data-q="A→B আর A→C থেকে A→BC কোন rule?|Union|Decomposition|Reflexivity|0|বাম পাশ এক, ডান পাশ জোড়া লাগানো = Union।"></div><div class="quiz" data-q="AB → C থেকে কি A → C পাওয়া যায়?|হ্যাঁ|না|শুধু Reflexivity দিয়ে|1|Decomposition শুধু ডান পাশ ভাঙে, বাম পাশ না।"></div></details>
+<div class="exm" data-v="Armstrong's axioms are reflexivity, augmentation and transitivity. They are sound and complete for deriving all FDs implied by a given set.|এই ৩টা rule দিয়ে দেওয়া FD থেকে সব সম্ভাব্য নতুন FD বের করা যায়, আর ভুল কোনো FD বের হয় না।|প্রতিটা লাইনের পাশে rule-এর নাম লিখবি। লক্ষ্য FD-র বাম পাশ বানানোর দিকে এগোবি।|Decomposition বাম পাশে লাগানো (AB→C থেকে A→C)। Augmentation-এ শুধু এক পাশে attribute যোগ করা।"></div>
+</section>
+
+<section id="s3"><h2>3. Attribute Closure</h2>
+<h3>প্রথমে real-life</h3>
+<div class="box e"><b>Real-life [Extra]</b>ধর তুই এক বন্ধুকে চিনিস। সে আরেকজনকে চেনে, সে আবার আরেকজনকে। এভাবে শিকল ধরে তুই মোট কতজনের কাছে পৌঁছাতে পারিস? সেই সবার লিস্টই হলো Closure। FD-এর arrow হলো "চেনে" সম্পর্ক।</div>
+<div class="box d"><b>Closure কী?</b>মনে কর, তোর কাছে A attribute আছে। এখন দেওয়া FD-গুলো ব্যবহার করে A দিয়ে আর কোন কোন attribute বের করা যায়, সেগুলো সব একসাথে লিখলে সেটাই A-এর Closure, লেখা হয় <span class="m">A⁺</span>। সহজভাবে, A দিয়ে যতগুলো attribute পাওয়া সম্ভব, সবগুলোর collection-ই A⁺।<br><b>A⁺</b> = attribute-এর সেট। <b>F⁺</b> = FD-এর সেট (দেওয়া FD + তা থেকে বের করা সব FD)। দুটো আলাদা জিনিস।</div>
+<div class="box s"><b>Slide-এর সমস্যা</b>Slide 12-এ লেখা "F⁺ = all the attributes which are determined by F", এটা ভুল বোঝায়। নিচে যা হিসাব করা হয়েছে (A⁺, AD⁺...) সেগুলো attribute closure। পরীক্ষায় তুই এটাই করবি।</div>
+<div class="box d"><b>Exam Definition</b>The attribute closure of α under F, written α⁺, is the set of all attributes that are functionally determined by α using F.</div>
+<p><b>কেন বের করি?</b> Closure বের করতে পারলে ৩টা কাজ সহজ: Key খোঁজা, কোনো FD hold করে কি না test করা, আর F⁺ বের করা।</p>
+<div class="box f"><b>Algorithm (৫ ধাপ)</b>1) যে attribute দিয়ে শুরু, সেগুলো result-এ রাখ। 2) সব FD একে একে দেখ। 3) কোনো FD-এর <b>পুরো বাম পাশ</b> যদি result-এ থাকে, তার ডান পাশ result-এ যোগ কর। 4) নতুন কিছু যোগ হলে আবার প্রথম থেকে সব FD দেখ। 5) আর কিছু যোগ না হলে থামো, result-ই closure।<br><span class="ar">{শুরু} → FD scan → যোগ → আবার scan → … → থামো</span></div>
+<div class="box w"><b>সবচেয়ে বড় ভুল</b>একবার scan করে থেমে যাওয়া। আগে যে FD লাগেনি, পরে নতুন attribute আসার পর সেটা লাগতে পারে। তাই নতুন কিছু যোগ হলেই আবার scan।</div>
+<h3>[Teacher] Solved Example 1 (Easy): A⁺</h3>
+<p>R(A,B,C,D,E), F = {A→B, B→C, C→D, D→E}</p>
+<table><tr><th>Step</th><th>Current</th><th>Applied FD</th><th>New</th><th>কেন</th></tr>
+<tr><td>0</td><td>{A}</td><td>শুরু</td><td>–</td><td>A দিয়ে শুরু</td></tr>
+<tr><td>1</td><td>{A}</td><td>A→B</td><td>B</td><td>বাম পাশ A আমাদের কাছে আছে</td></tr>
+<tr><td>2</td><td>{A,B}</td><td>B→C</td><td>C</td><td>B এইমাত্র পেলাম</td></tr>
+<tr><td>3</td><td>{A,B,C}</td><td>C→D</td><td>D</td><td>C হাতে এসেছে</td></tr>
+<tr><td>4</td><td>{A,B,C,D}</td><td>D→E</td><td>E</td><td>D হাতে এসেছে</td></tr>
+<tr><td>5</td><td>{A,B,C,D,E}</td><td>কোনোটাই নতুন কিছু দেয় না</td><td>–</td><td>থামো</td></tr></table>
+<p><b>A⁺ = {A,B,C,D,E}</b>। <b>ব্যাখ্যা:</b> A থেকে শুরু, A→B দিয়ে B এলো। এবার B আছে, তাই B→C চলবে, C এলো। এভাবে D, তারপর E। পরের scan-এ কোনো FD নতুন attribute দিচ্ছে না (সব ডান পাশ আগেই আছে), তাই থামলাম।</p>
+<h3>[Teacher] Solved Example 2 (Easy–Medium): AD⁺, B⁺, CD⁺, AB⁺ (একই F)</h3>
+<table><tr><th>শুরু</th><th>ধাপে ধাপে</th><th>Closure</th></tr>
+<tr><td>AD</td><td>{A,D} → A→B: {A,B,D} → B→C: {A,B,C,D} → D→E: সব</td><td>{A,B,C,D,E}</td></tr>
+<tr><td>B</td><td>{B} → B→C → C→D → D→E</td><td>{B,C,D,E}</td></tr>
+<tr><td>CD</td><td>{C,D} → C→D (D আগেই আছে) → D→E</td><td>{C,D,E}</td></tr>
+<tr><td>AB</td><td>{A,B} → B→C → C→D → D→E</td><td>{A,B,C,D,E}</td></tr></table>
+<p><b>AD⁺:</b> A থেকে B, B থেকে C, আবার D থেকে E। একসাথে দুই শুরুর attribute থাকায় সবকিছু পাওয়া গেল।<br><b>B⁺:</b> B থেকে শুধু সামনের দিকে যাওয়া যায়। A কোনো FD-র ডান পাশে নেই, তাই B দিয়ে A কখনো পাওয়া যাবে না। এজন্য B⁺-তে A নেই।<br><b>CD⁺:</b> C→D কিছু নতুন দেয় না (D আগে থেকেই ছিল), কিন্তু D→E দেয়। A, B আসে না।<br><b>AB⁺:</b> B আছে বলে বাকিটা শিকলে আসে, আর A তো ছিলই।</p>
+<h3>[Teacher's F] Solved Example 3 (Medium): একাধিক FD একসাথে</h3>
+<p>R(A,B,C,G,H,I), F = {A→B, A→C, CG→H, CG→I, B→H}</p>
+<table><tr><th>শুরু</th><th>Current</th><th>FD</th><th>New</th></tr>
+<tr><td rowspan="3">A</td><td>{A}</td><td>A→B, A→C</td><td>B, C</td></tr><tr><td>{A,B,C}</td><td>B→H</td><td>H</td></tr><tr><td>{A,B,C,H}</td><td>CG→H/I-এর জন্য G লাগে, G নেই</td><td>থামো: A⁺={A,B,C,H}</td></tr>
+<tr><td rowspan="3">AG</td><td>{A,G}</td><td>A→B, A→C</td><td>B, C</td></tr><tr><td>{A,B,C,G}</td><td>CG→H, CG→I, B→H</td><td>H, I</td></tr><tr><td>{A,B,C,G,H,I}</td><td>–</td><td>AG⁺ = সব attribute</td></tr></table>
+<p><b>ব্যাখ্যা:</b> A⁺-তে C আছে কিন্তু G নেই। CG→H চালাতে হলে C <b>এবং</b> G দুটোই লাগে, একটা থাকলে চলবে না। AG নিয়ে শুরু করলে প্রথমে A দিয়ে C এলো, তখন C আর G একসাথে হলো, আর CG→H, CG→I চলল। দেখলি, দুটো FD একসাথে কাজ করল: আগে A→C, তারপর CG→HI।</p>
+<h3>Closure practice (easy থেকে hard)</h3><div id="pC3"></div>
+<div class="exm" data-v="Closure α⁺ is computed by repeatedly adding the right side of any FD whose left side is contained in the current set, until no change.|শুরুর attribute নে। যে FD-র বাম পাশ পুরোটা আছে, তার ডান পাশ নিয়ে আয়। নতুন কিছু না আসা পর্যন্ত চালিয়ে যা।|প্রতি step-এ result সেট লিখে রাখ। শেষে একবার আবার সব FD দেখে নিশ্চিত হ যে কিছু বাদ পড়েনি।|একবার scan করে থামা। আর বাম পাশে দুই attribute থাকলে (যেমন CG) একটা থাকলেই ধরে নেওয়া, দুটোই লাগে।"></div>
+</section>
+
+<section id="s4"><h2>4. Super Key</h2>
+<div class="box e"><b>Real-life [Extra]</b>একজন মানুষকে পুরোপুরি চেনার জন্য NID নম্বরই যথেষ্ট। NID + নাম + ঠিকানা দিলেও চেনা যায়, কিন্তু extra জিনিস লাগছে না। এই দুটোই "identify করার উপায়"।</div>
+<div class="box d"><b>Super Key কী?</b>যে attribute-এর সেটের Closure-এ relation-এর <b>সব</b> attribute থাকে, সেটাই Super Key। মানে ওই সেট জানলে পুরো row-এর সব তথ্য বের করা যায়।</div>
+<div class="box d"><b>Exam Definition</b>A super key is a set of attributes whose closure contains all attributes of the relation.</div>
+<p><b>কেন "সব" attribute থাকতেই হবে?</b> Key-এর কাজ একটা row-কে আলাদা করা। Closure-এ কোনো attribute না থাকলে ওই attribute-এ দুটো আলাদা row-এর মান আলাদা হতে পারে, অথচ key-এর মান এক, তাই key row চেনাতে পারল না।</p>
+<h3>[Teacher] Example</h3>
+<p>R(A,B,C,D,E), F = {A→B, B→C, C→D, D→E}</p>
+<p>A⁺ = {A,B,C,D,E} = সব, তাই <span class="ok">A Super Key</span>। AD⁺ = সব, AB⁺ = সব, দুটোও Super Key। কিন্তু B⁺ = {B,C,D,E}, A নেই, তাই B Super Key না।</p>
+<div class="box e"><b>অপ্রয়োজনীয় attribute থাকলেও Super Key কেন?</b>A একাই যেহেতু সবকিছু বের করে ফেলে, A-র সাথে D বা B জুড়লে closure ছোট হয় না, শুধু বড়ই হতে পারে (attribute যোগ করলে closure কখনো কমে না)। তাই AD, AB-ও Super Key, শুধু ওদের ভেতরে extra attribute আছে। এই extra বাদ দিলেই পাই Candidate Key।</div>
+<div class="exm" data-v="Check: X is a super key if X⁺ equals the set of all attributes R.|X⁺ বের কর। যদি সব attribute এসে যায়, X Super Key।|Key প্রশ্নে সবসময় আগে closure বের কর, তারপর সিদ্ধান্ত নে।|Closure-এর কিছু attribute আসেনি, তবু Super Key বলে দেওয়া। সব না আসলে Super Key না।"></div>
+</section>
+
+<section id="s5"><h2>5. Candidate Key ও Prime Attribute</h2>
+<div class="box e"><b>Real-life [Extra]</b>ঘরের চাবি দিয়ে দরজা খোলে। চাবির সাথে keychain, ছোট খেলনা লাগালেও দরজা খোলে। এগুলো সবই "খোলার উপায়" (Super Key)। কিন্তু খালি চাবি, যার থেকে কিছু বাদ দিলে আর খোলে না, সেটাই Candidate Key। তাই একে <b>Minimal Super Key</b> বলে: Super Key, কিন্তু সবচেয়ে ছোট।</div>
+<div class="box d"><b>Exam Definition</b>A candidate key is a minimal super key, i.e., a super key none of whose proper subsets is a super key.</div>
+<p><b>পার্থক্য:</b> সব Candidate Key-ই Super Key, কিন্তু সব Super Key Candidate Key না। AD, AB Super Key কিন্তু Candidate Key না, কারণ ভেতরে A একাই Super Key।<br><b>Minimality check:</b> key থেকে একটা একটা করে attribute বাদ দে, প্রতিবার বাকিটার closure বের কর। যদি কোনো একটা বাদ দেওয়ার পর বাকিটা Super Key থাকে, মূল সেট minimal না।</p>
+<div class="box t"><b>Candidate Key বের করার ৬ ধাপ</b>1) যে attribute কোনো FD-র <b>ডান পাশে নেই</b>, সেগুলো অবশ্যই key-তে থাকবে (কারণ অন্য কিছু দিয়ে বের করা যায় না)। 2) এদের closure বের কর, সব এলে এটাই key। 3) না এলে বাকি attribute থেকে একটা একটা যোগ করে combination বানা। 4) প্রতিটার closure বের করে Super Key কি না দেখ। 5) minimality check কর (extra attribute বাদ দিয়ে)। 6) সব combination শেষ করে নিশ্চিত হ যে আর কোনো key বাকি নেই।</div>
+<h3>[Teacher] Solved Example 1</h3>
+<p>R(A,B,C,D,E), F = {A→B, D→E}। সব Candidate Key বের কর।</p>
+<p><b>ধাপ 1:</b> ডান পাশে আছে B, E। ডান পাশে নেই A, C, D, তাই A, C, D অবশ্যই key-তে।<br><b>ধাপ 2-4:</b> ACD⁺: {A,C,D} → A→B: B এলো → D→E: E এলো। <b>ACD⁺ = {A,B,C,D,E} = R</b>, তাই ACD Super Key।<br><b>ধাপ 5 (minimality):</b> একটা attribute বাদ দিয়ে দেখি: CD⁺ = {C,D,E} (A, B নেই) ✗। AD⁺ = {A,B,D,E} (C নেই) ✗। AC⁺ = {A,B,C} (D, E নেই) ✗। কোনোটাই Super Key না, তাই ACD minimal।<br><b>ধাপ 6:</b> A, C, D তিনটাই লাগবেই, তাই এর বাইরে ছোট কোনো key নেই, আর ACD-এর সাথে B বা E যোগ করলে সেটা minimal থাকবে না। <span class="hl">একমাত্র Candidate Key: ACD</span>।</p>
+<h3>[Teacher-এর প্রশ্ন, আমার সমাধান] Solved Example 2</h3>
+<p>R(A,B,C,D), F = {A→B, B→C, C→A}</p>
+<p><b>ধাপ 1:</b> D কোনো FD-র ডান পাশে নেই, তাই D সব key-তে থাকবে। D একা: D⁺ = {D} ✗।<br><b>ধাপ 3-4:</b> A, B, C-র মধ্যে চক্র (A→B→C→A), তাই A⁺ = B⁺ = C⁺ = {A,B,C}। D-র সাথে যেকোনো একটা জুড়লেই সব পাওয়া যায়: AD⁺ = BD⁺ = CD⁺ = {A,B,C,D}।<br><b>ধাপ 5:</b> AD থেকে A বাদ দিলে D (✗), D বাদ দিলে A (✗, D নেই)। তাই AD minimal, BD, CD-ও।<br><b>ধাপ 6:</b> দুই attribute-এর AB, AC, BC D ছাড়া, তাই কখনো Super Key না। <span class="hl">Candidate Keys: AD, BD, CD</span>।</p>
+<h3>Prime ও Non-prime Attribute</h3>
+<div class="box d"><b>Exam Definition</b>A prime attribute is an attribute that is part of at least one candidate key. Otherwise it is non-prime.</div>
+<p>যে attribute কোনো না কোনো Candidate Key-র ভেতরে আছে সেটা <b>Prime</b>, বাকিগুলো <b>Non-prime</b>। [Teacher] Key = ACD, তাই Prime: A, C, D। Non-prime: B, E। Example 2-তে Prime: A,B,C,D, Non-prime কেউ নেই।</p>
+<div class="box t"><b>Shortcut</b>ডান পাশে কখনো না থাকা attribute = সব key-তে আছে। শুধু ডান পাশে থাকে, বাম পাশে কখনো না = কোনো key-তেই নেই (Non-prime)। বাকিগুলো closure দিয়ে test কর।</div>
+<div class="box s"><b>Slide-এর সমস্যা</b>Slide 16-এর বন্ধনীর লেখা "if no prime attribute available on R.H.S..." এলোমেলো। সঠিক কথাটা হলো উপরের Shortcut। আর slide 14-এর "A ⊂ B and B ⊄ A" শুধু subset মনে করানোর জন্য। "Candidate keys – A" লাইনটা আগের A→…→E example-এর ফল।</div>
+<div class="exm" data-v="A candidate key is a minimal super key. Prime attributes appear in some candidate key.|Candidate Key হলো সবচেয়ে ছোট Super Key, যার থেকে কিছু বাদ দিলে আর Super Key থাকে না।|আগে ডান পাশে না থাকা attribute বের কর, তারপর সেগুলো দিয়ে closure। বেশিরভাগ অঙ্ক এখানেই শেষ হয়ে যায়।|সব Super Key-কে Candidate Key ভাবা। আর minimality check না করা।"></div>
+</section>
+
+<section id="s6"><h2>6. Attribute Closure-এর ব্যবহার</h2>
+<p>Closure বের করতে শিখলে ৩টা কাজ হয়:</p>
+<p><b>1. Super Key test:</b> α⁺ বের কর। সব attribute এলে Super Key।</p>
+<p><b>2. FD hold করে কি না test:</b> <span class="m">α → β</span> hold করে কি না দেখতে α⁺ বের কর, তারপর দেখ β ⊆ α⁺ কি না। কেন? α⁺ মানে α দিয়ে যা যা বের হয়। β যদি তার ভেতরে থাকে, তাহলে α দিয়ে β বের হয়, মানে FD আছে।</p>
+<div class="box e"><b>Solved</b>F = {A→B, B→C, C→D, D→E}। A → D hold করে? A⁺ = {A,B,C,D,E}, D আছে → <span class="ok">হ্যাঁ</span>। D → A hold করে? D⁺ = {D,E}, A নেই → <span class="no">না</span>।</div>
+<p><b>3. F⁺ বের করা:</b> R-এর প্রতিটি উপসেট γ-র জন্য γ⁺ বের কর, তারপর γ⁺-এর প্রতিটি উপসেট S-এর জন্য γ → S লিখ। এটা অনেক বড় কাজ, তাই সাধারণত নির্দিষ্ট FD test করাই হয়। (Slide 10-এ F⁺ বের করার loop algorithm আছে: reflexivity ও augmentation প্রয়োগ, তারপর transitivity দিয়ে জোড়া মিলিয়ে নতুন FD যোগ, যতক্ষণ F⁺ বদলায়।)</p>
+<div class="exm" data-v="To test α → β, compute α⁺ and check whether β is a subset of α⁺.|α⁺ বের করে দেখ β তার ভেতরে আছে কি না। থাকলে FD hold করে।|FD প্রমাণের প্রশ্নে Armstrong rule-এ বড় proof লেখার চেয়ে closure অনেক দ্রুত, তবে প্রশ্নে rule চাইলে rule-ই লিখতে হবে।|β-র একটা attribute-ও α⁺-এ না থাকলে বা কিছু অংশ থাকলে FD hold করে ধরে নেওয়া। β-র সব attribute থাকতে হবে।"></div>
+</section>
+
+<section id="s7"><h2>7. Minimal Cover</h2>
+<h3>একদম basic থেকে</h3>
+<div class="box e"><b>Real-life [Extra]</b>ধর তুই একটা নির্দেশনা লিখেছিস: "বাড়ি থেকে বের হয়ে রাস্তায় যাও, রাস্তা থেকে মোড় যাও, আর বাড়ি থেকে সরাসরি মোড়েও যাও।" শেষ লাইনটা বাড়তি, কারণ আগের দুটো থেকেই মোড়ে যাওয়া যায়। এই বাড়তি অংশ ছেঁটে ফেলে একই অর্থের ছোট নির্দেশনা বানানোই Minimal Cover।</div>
+<div class="box d"><b>Exam Definition</b>A minimal cover (irreducible set) of F is a simplified set of FDs equivalent to F, with single-attribute right sides, no extraneous attribute on any left side, and no redundant FD.</div>
+<p><b>বাংলায়:</b> FD-এর একটা ছোট, পরিষ্কার সেট, যার অর্থ আগের সেটের সমান (একই F⁺)। এটা <b>একমাত্র</b> হবে এমন না, ছাঁটার ক্রম বদলালে আলাদা answer আসতে পারে। Slide-এ canonical cover নিয়ে "slight difference" লেখা আছে কিন্তু বিস্তারিত নেই। Textbook-এ দুটো প্রায় একই ধরা হয়।</p>
+<p><b>কেন লাগে?</b> ছোট FD সেট নিয়ে কাজ করা সহজ, key খোঁজা ও Normalization-এ কাজে লাগে।</p>
+<div class="box w"><b>Extraneous Attribute আর Redundant FD আলাদা জিনিস!</b><br><b>Extraneous attribute</b> = FD-র বাম পাশের একটা অপ্রয়োজনীয় <i>অক্ষর</i>। শুধু ওই অক্ষর কাটা হয়, FD টিকে থাকে (ছোট হয়)।<br><b>Redundant FD</b> = পুরো একটা FD যেটা বাকিগুলো থেকে এমনিই বের হয়ে যায়। পুরো লাইনটা মুছে ফেলা হয়।</div>
+<h3>Step 1: RHS Split</h3>
+<p>A → BC লিখলে A → B আর A → C দুটোই বোঝায় (Decomposition)। আমরা ভেঙে লিখি যাতে প্রতিটা FD-তে ডান পাশে একটাই attribute থাকে, ফলে পরের ধাপে প্রতিটা আলাদা করে check করা যায়। <b>ভুল:</b> বাম পাশ ভাঙা যায় না (AB→C মানে A→C না)।</p>
+<h3>Step 2: Extraneous Attribute Remove</h3>
+<p>শুধু যে FD-র বাম পাশে একাধিক attribute আছে (যেমন AB → C), তাদের জন্য। দুই সম্ভাবনা আলাদা আলাদা check কর:<br><b>(ক) B কি extraneous?</b> A⁺ বের কর (সব F দিয়ে)। A⁺-তে C থাকলে B লাগছে না, মুছে দে, FD হয় A → C।<br><b>(খ) A কি extraneous?</b> B⁺ বের কর। B⁺-তে C থাকলে A লাগছে না, FD হয় B → C।<br>দুটোই সত্য হতে পারে, তখন একটা বেছে নিবি (এজন্য answer unique না)। এক attribute-এর বাম পাশ ছাঁটা যায় না। যে FD-র ডান পাশ বাম পাশেরই অংশ (যেমন ABC→A), সেটা Trivial, সরাসরি মুছে দিবি।</p>
+<h3>Step 3: Redundant FD Remove</h3>
+<p>একটা একটা করে FD বাদ দিয়ে দেখ: বাকি FD দিয়ে বাদ দেওয়া FD-র বাম পাশের closure-এ ডান পাশ আসে কি না। এলে FD redundant, মুছে দে। <b>মুছে দেওয়ার পরের সেট</b> নিয়েই পরের FD check করবি।</p>
+<h3>তিনটা উদাহরণে পার্থক্য (সবচেয়ে গুরুত্বপূর্ণ)</h3>
+<div class="box e"><b>উদাহরণ 1: Extraneous আছে</b>F = {A→B, AB→C}। AB→C-তে B বাদ দেওয়া যায় কি? A⁺: A→B দিয়ে B, তারপর AB→C দিয়ে C। A⁺ = {A,B,C} ∋ C, তাই <b>B extraneous</b>। FD-টা হয় A → C (FD মুছিনি, ছোট করেছি)। ফল {A→B, A→C}।</div>
+<div class="box e"><b>উদাহরণ 2: Redundant আছে</b>F = {A→B, B→C, A→C}। A→C বাদ দিয়ে বাকি দিয়ে A⁺ = {A,B,C}, C আছে। তাই <b>A→C redundant</b>, পুরো FD মুছে গেল। ফল {A→B, B→C}।</div>
+<div class="box e"><b>উদাহরণ 3: কিছুই বাদ যায় না</b>F = {AB→C}। A⁺ = {A}, C নেই, তাই B লাগবেই। B⁺ = {B}, তাই A-ও লাগবে। এছাড়া অন্য FD নেই, তাই redundant-ও না। Answer একই {AB→C}।</div>
+<h3>[Teacher] Full Example 1</h3>
+<p>F = {A→B, B→C, D→ABC, AC→D}</p>
+<p><b>Step 1 (Split):</b> A→B, B→C, D→A, D→B, D→C, AC→D।</p>
+<p><b>Step 2 (Extraneous):</b> শুধু AC → D-র বাম পাশে দুটো attribute।<br>• C বাদ দেওয়া যায়? A⁺ বের করি: {A} → A→B: {A,B} → B→C: {A,B,C} → এখন AC আমাদের কাছে আছে, তাই AC→D চলবে: {A,B,C,D}। D আছে, তাই <b>C extraneous</b>, FD হয় <span class="hl">A → D</span>।<br>• A বাদ দেওয়া যায়? C⁺ = {C}, D নেই, তাই A লাগবে।</p>
+<div class="box s"><b>Slide-এর সমস্যা (slide 22)</b>Slide-এ লেখা A⁺ = {A,B,C}, তাই C extraneous না। এটা ভুল, কারণ A⁺ বের করার সময় AC → D নিজেও চলে (A, B, C আছে বলে)। সঠিক A⁺-তে D আছে। ফলে AC → D ছোট হয়ে A → D হয়।</div>
+<p><b>Step 3 (Redundant):</b> এখনকার সেট {A→B, B→C, D→A, D→B, D→C, A→D}।<br>• D→B: বাকি দিয়ে D→A, A→B, তাই D⁺ ∋ B। <b>Redundant</b>, মুছলাম।<br>• D→C: D→A→B→C শিকলে D⁺ ∋ C। <b>Redundant</b>, মুছলাম।<br>• A→B বাদ দিলে A⁺ = {A,D} (A→D, D→A)। B আসে না, তাই রাখতে হবে। B→C একইভাবে রাখতে হবে (C আর কোনোভাবে আসে না)। D→A রাখতে হবে (D থেকে A আর কোনো পথে আসে না)। A→D-ও রাখতে হবে।</p>
+<p><b>Final:</b> <span class="hl">{A→B, B→C, D→A, A→D}</span>। Slide-এর answer {A→B, B→C, D→A, AC→D} এর সমতুল্য (equivalent) এবং teacher-এর expected answer। কিন্তু AC→D-তে C extraneous, তাই সেটা পুরোপুরি minimal না। পরীক্ষায় teacher-এর form লেখা নিরাপদ, তবে বুঝে রাখ।</p>
+<h3>[Teacher] Full Example 2</h3>
+<p>F = {AB→C, C→AB, B→C, ABC→AC, A→C, AC→B}</p>
+<p><b>Step 1:</b> AB→C, C→A, C→B, B→C, ABC→A, ABC→C, A→C, AC→B। (ABC→A আর ABC→C Trivial, কারণ ডান পাশ বাম পাশের অংশ, মুছে দিলাম। Slide এই কথা না বলেই বাদ দিয়েছে।)</p>
+<p><b>Step 2:</b><br>• AB→C: A⁺ = {A, C (A→C), B (C→B)} ∋ C, তাই B extraneous, ফল A→C। আবার B⁺ = {B, C, A} ∋ C, তাই A extraneous, ফল B→C। দুটোই ঠিক, teacher B→C নিয়েছে (দুটো একসাথে করা যাবে না, বেছে নিতে হবে)।<br>• AC→B: A⁺ ∋ B, তাই C extraneous, ফল A→B।<br>সেট: {B→C, C→A, C→B, A→C, A→B} (B→C দুবার এসেছিল, একটা রাখলাম)।</p>
+<p><b>Step 3:</b> C→B: বাকি দিয়ে C→A, A→B, তাই redundant, মুছলাম। A→C: বাকি দিয়ে A→B, B→C, তাই redundant, মুছলাম। B→C, C→A, A→B প্রতিটা না থাকলে চক্র ভেঙে যায়, তাই রাখতে হবে (যেমন A→B বাদ দিলে A⁺ = {A} হয়ে যায়)।</p>
+<p><b>Final:</b> <span class="hl">{C→A, B→C, A→B}</span>। (Slide-এর Step 1 লাইনে শেষের } বাদ পড়েছে, কিন্তু final answer ঠিক।)</p>
+<h3>Practice</h3><div id="pF3"></div>
+<div class="exm" data-v="Minimal cover steps: (1) split right sides, (2) remove extraneous left-side attributes, (3) remove redundant FDs.|তিন ধাপ: ডান পাশ ভাঙ, বাম পাশের বাড়তি অক্ষর ছাঁট, বাড়তি পুরো FD মুছে দে।|প্রতিবার কিছু ছাঁটার আগে closure দিয়ে check কর, আন্দাজে না। প্রতি মুছার পর নতুন সেট নিয়ে এগো।|বাম পাশে একাধিক attribute আছে এমন FD-তে extraneous check ভুলে যাওয়া। এক ধাপে একসাথে অনেক FD মুছে ফেলা। আর ছাঁটার পর closure দিয়ে আগের সেটের সমান কি না দেখতে ভুলে যাওয়া।"></div>
+</section>
+
+<section id="s8"><h2>8. Practice (আগে নিজে চেষ্টা কর, তারপর Solution দেখ)</h2>
+<h3>A. FD চেনা</h3><div id="pA"></div><h3>B. Armstrong's Axioms</h3><div id="pB"></div>
+<h3>C. Attribute Closure</h3><p>পাঁচটা problem Section 3-এর শেষে আছে।</p>
+<h3>D. Super Key ও Candidate Key</h3><div id="pD"></div><h3>E. Prime / Non-prime</h3><div id="pE"></div><h3>F. Minimal Cover</h3><div id="pF"></div>
+<h3>MCQ</h3>
+<div class="quiz" data-q="R(A,B,C,D), F={A→B, C→D}-এ Candidate Key কোনটা?|A|AC|ABCD|1|A আর C ডান পাশে নেই, তাই key-তে থাকবে। AC⁺ = সব, আর ছোট কিছু নেই।"></div>
+<div class="quiz" data-q="X → Y hold করে কি না দেখতে কী করবি?|Y⁺ বের করে X খুঁজবি|X⁺ বের করে Y ⊆ X⁺ দেখবি|সব FD মুছবি|1|X⁺ হলো X দিয়ে যা যা বের হয়।"></div>
+<div class="quiz" data-q="AB→C থেকে B ফেলে A→C করা কী?|Redundant FD remove|Extraneous attribute remove|Union|1|FD টিকে আছে, শুধু বাম পাশ ছোট হয়েছে।"></div>
+</section>
+
+<section id="s9"><h2>9. Common Mistakes ও Exam Tips</h2>
+<div class="box w"><ul><li><b>FD check:</b> একটা row মিলল বলে FD ধরে নেওয়া ভুল। X repeat হওয়া সব জোড়া দেখতে হবে। Data শুধু FD ভুল প্রমাণ করে।</li><li><b>A⁺ বনাম F⁺:</b> A⁺ হলো attribute-এর সেট, F⁺ হলো FD-এর সেট।</li><li><b>Closure repeat না করা:</b> নতুন attribute আসলে আবার সব FD scan।</li><li><b>Super Key = Candidate Key ভাবা:</b> ভুল। Candidate Key হলো minimal Super Key।</li><li><b>Minimality না দেখা:</b> সব proper subset-এর closure check কর।</li><li><b>Extraneous বনাম Redundant:</b> একটা হলো বাম পাশের অক্ষর, আরেকটা পুরো FD।</li><li><b>RHS split ভুল:</b> শুধু ডান পাশ ভাঙা যায়। AB→C ভেঙে A→C, B→C করা যায় না।</li><li><b>দরকারি FD মুছে ফেলা:</b> মুছার আগে check কর বাকি দিয়ে বাম পাশের closure-এ ডান পাশ আসে কি না। না এলে FD ফিরিয়ে আন।</li></ul></div>
+<div class="box t"><b>Shortcut ও Tips</b>Key প্রশ্নে আগে ডান পাশে না থাকা attribute বের কর। Closure সবসময় chain করে লিখ। Minimal Cover unique না, তাই কোন পছন্দ নিয়েছিস তা লিখে দে। Armstrong proof-এ প্রতিটা লাইনে rule-এর নাম লিখ।</div>
+</section>
+
+<section id="s10"><h2>10. Quick Revision Sheet</h2>
+<div class="box d"><b>Definitions</b>FD X→Y: একই X হলে Y সবসময় এক। Trivial: Y⊆X। X⁺: X দিয়ে যা যা বের হয়। Super Key: X⁺ = সব attribute। Candidate Key: minimal Super Key। Prime: কোনো Candidate Key-র অংশ, বাকি Non-prime। Minimal Cover: ছাঁটা, সমতুল্য FD সেট।</div>
+<div class="box f"><b>ছয়টা rule</b>Reflexivity β⊆α ⇒ α→β · Augmentation α→β ⇒ γα→γβ · Transitivity α→β, β→γ ⇒ α→γ · Union α→β, α→γ ⇒ α→βγ · Decomposition α→βγ ⇒ α→β, α→γ · Pseudotransitivity α→β, γβ→δ ⇒ αγ→δ</div>
+<div class="box e"><b>পদ্ধতি</b>Closure: শুরুর সেট → যে FD-র বাম পাশ পুরো আছে তার ডান পাশ যোগ → আবার scan → থামো। Super Key: X⁺ = R। Candidate Key: ডান পাশে না থাকা attribute দিয়ে শুরু, closure, minimality check। FD test: Y ⊆ X⁺। Minimal Cover: 1) RHS split 2) extraneous attribute ও trivial FD বাদ 3) redundant FD বাদ।</div>
+<h3>Chapter checklist</h3><div id="chk"></div>
+</section>
+</main>
+<script>
+const P=[
+['A','Easy','r(P,Q) এর rows: (1,x),(2,x),(3,y)। P→Q আর Q→P hold করে কি না দেখ।','<b>P→Q:</b> P-এর মান 1,2,3 সব আলাদা, কোনো repeat নেই, তাই conflict হওয়ার সুযোগ নেই। <b>Holds ✓</b>।<br><b>Q→P:</b> Q=x দুটো row-তে আছে (P=1 আর P=2)। একই Q, আলাদা P। <b>Fails ✗</b>।<br><i>কেন:</i> FD-তে বাম পাশ repeat হওয়া row-গুলোর ডান পাশ মিলাতে হয়।'],
+['A','Medium','Emp(EID,Dept,Mgr): (1,CS,M1),(2,CS,M1),(3,EE,M2),(4,EE,M2)। Dept→Mgr, Mgr→Dept, Dept→EID test কর।','<b>Dept→Mgr:</b> CS দুবার, দুবারই M1। EE দুবার, দুবারই M2। ✓<br><b>Mgr→Dept:</b> M1 → CS,CS। M2 → EE,EE। ✓<br><b>Dept→EID:</b> CS-এর row-এ EID 1 আর 2, আলাদা। ✗<br><i>শিক্ষা:</i> দুই দিকেই FD hold করতে পারে, কিন্তু ভিন্ন attribute-এ (EID) fail করে।'],
+['A','Hard','Publisher (slide p.27): ID, Name, Rating, Books = (1,Samin,4.5,30), (2,Tuhin,4.9,20), (3,Niloy,4.2,12), (4,Samin,4.5,5), (5,Shakil,4.6,20), (6,Niloy,4.1,13)। ৪টা valid FD বের কর।','<b>Step 1:</b> ID unique, তাই ID→Name, ID→Rating, ID→Books তিনটাই ✓।<br><b>Step 2:</b> বাকি attribute জোড়া test: Rating→Name? 4.5 → Samin,Samin; 4.9 → Tuhin; 4.2 → Niloy; 4.6 → Shakil; 4.1 → Niloy। প্রতি Rating-এ একটাই Name, <b>✓ চতুর্থ FD</b>।<br><b>Fail করে:</b> Name→Rating (Niloy: 4.2 আর 4.1), Books→Name (20 → Tuhin আর Shakil), Rating→Books (4.5 → 30 আর 5)।'],
+['B','Easy','A→B, B→C দেওয়া। A→C আর A→BC প্রমাণ কর।','A→B আর B→C শিকল, তাই <b>Transitivity</b>-তে A→C।<br>এখন A→B আর A→C, বাম পাশ এক, ডান পাশ জুড়ে <b>Union</b>-এ A→BC।'],
+['B','Medium','Slide p.26: A→C, B→DF, AB→E, D→F। CD→E আর AB→CE valid কি না দেখ।','<b>CD→E:</b> CD⁺: {C,D} → D→F: {C,D,F}। আর কোনো FD-র বাম পাশ নেই (C কোনো FD-র বাম পাশে নেই)। E আসেনি। <b>Invalid ✗</b>।<br><b>AB→CE:</b> A→C-তে B যোগ (Augmentation): AB→BC। Decomposition: AB→C। AB→E দেওয়া আছে। Union: AB→CE। <b>Valid ✓</b> (closure-এ AB⁺ = সব)।'],
+['B','Medium','Slide p.25: QR→S, S→T, TU→P, P→Q। PR→T valid কি না? প্রতি step-এর rule লিখ।','P→Q দেওয়া। দুই পাশে R যোগ (<b>Augmentation</b>): PR→QR। QR→S আছে, তাই <b>Transitivity</b>: PR→S। S→T আছে, তাই <b>Transitivity</b>: PR→T। <b>Valid ✓</b>।<br><i>কেন R যোগ করলাম:</i> QR→S ব্যবহার করতে বাম পাশ ঠিক QR লাগে, তাই P→Q-কে PR→QR বানালাম।'],
+['B','Hard','X→YZ আর Z→W দেওয়া। X→YW প্রমাণ কর।','<b>Step 1 (Decomposition):</b> X→YZ থেকে X→Y এবং X→Z।<br><b>Step 2 (Transitivity):</b> X→Z আর Z→W থেকে X→W।<br><b>Step 3 (Union):</b> X→Y আর X→W থেকে X→YW। ✓<br><i>চিন্তা:</i> লক্ষ্যে Y আর W দুটো চাই, তাই আলাদা আলাদা বের করে শেষে Union।'],
+['C','Easy','R(A,B,C,D), F={A→B, B→C}। A⁺ বের কর।','শুরু {A}। A→B: {A,B}। B→C: {A,B,C}। আর কোনো FD নতুন কিছু দেয় না (D কোনো FD-র ডান পাশে নেই)। <b>A⁺={A,B,C}</b>। D আসেনি, তাই A Super Key না।'],
+['C','Easy','F={A→B, BC→D, D→E}। AC⁺ বের কর।','শুরু {A,C}। A→B: {A,B,C}। এখন BC আছে, তাই BC→D: {A,B,C,D}। D→E: E যোগ। <b>AC⁺={A,B,C,D,E}</b>।<br><i>লক্ষ্য কর:</i> প্রথমে BC→D চলত না, কারণ B ছিল না। A→B চলার পর চলল। এজন্য বারবার scan।'],
+['C','Medium','R(A,B,C,D,E,F), F={A→BC, CD→E, B→D, E→F}। A⁺ বের কর।','শুরু {A}। A→BC: {A,B,C}। B→D: {A,B,C,D}। CD→E (C,D দুটো আছে): E। E→F: F। <b>A⁺={A,B,C,D,E,F}</b> = সব।<br><i>কেন এই ক্রম:</i> CD→E চালাতে D লাগত, সেটা এলো B→D থেকে।'],
+['C','Hard','R(A,B,C,D,E,F), F={AB→C, BC→AD, D→E, CF→B}। (AB)⁺ বের কর। AB কি Super Key?','শুরু {A,B}। AB→C: {A,B,C}। BC→AD: D আসে (A আছে): {A,B,C,D}। D→E: E। {A,B,C,D,E}। CF→B-তে F লাগে, F নেই। F কোনো FD-র ডান পাশেই নেই, তাই কখনো আসবে না। <b>(AB)⁺={A,B,C,D,E}</b>, F নেই, <b>Super Key না</b>।'],
+['C','Hard','R(A,B,C,D,E,G), F={A→B, BC→D, CD→E, E→A, G→C}। (EG)⁺ বের কর।','শুরু {E,G}। E→A: {A,E,G}। G→C: {A,C,E,G}। A→B: {A,B,C,E,G}। BC→D: D। <b>(EG)⁺={A,B,C,D,E,G}</b> = সব। তাই <b>EG Super Key</b>।'],
+['D','Easy','R(A,B,C), F={A→B, B→C}। Candidate Key কী?','ডান পাশে নেই A, তাই key-তে A। A⁺={A,B,C} = সব। A একটাই attribute, ছোট করার কিছু নেই। <b>Candidate Key: A</b>। Super Key: A, AB, AC, ABC।'],
+['D','Easy','R(A,B,C,D), F={A→B, C→D}। Candidate Key কী?','ডান পাশে B, D। ডান পাশে নেই A, C, তাই AC অবশ্যই। AC⁺: A→B, C→D, তাই {A,B,C,D} = সব। A⁺={A,B}, C⁺={C,D}, কেউ একা যথেষ্ট না। <b>একমাত্র Candidate Key: AC</b>।'],
+['D','Medium','R(A,B,C), F={A→B, B→C, C→A}। সব Candidate Key বের কর।','চক্র A→B→C→A। A⁺=B⁺=C⁺={A,B,C}। প্রতিটা একাই Super Key, একটা attribute তাই minimal। <b>Candidate Keys: A, B, C</b>।'],
+['D','Medium','R(A,B,C,D), F={AB→C, C→D, D→A}। সব Candidate Key বের কর।','B ডান পাশে নেই, তাই সব key-তে B। B⁺={B} যথেষ্ট না। AB⁺: C, তারপর D, সব ✓। BC⁺: D, তারপর A, সব ✓। BD⁺: A, তারপর AB→C, সব ✓। প্রতিটাই B ছাড়া Super Key না, আর দুই attribute-এর, তাই minimal। <b>Candidate Keys: AB, BC, BD</b>।'],
+['D','Hard','Slide p.27: R(A,B,C,D,E,I), F={A→C, AB→C, C→DI, CD→I, EC→AB, EI→C}। সব Candidate Key বের কর।','<b>Step 1:</b> E কোনো ডান পাশে নেই, তাই সব key-তে E। E⁺={E}।<br><b>Step 2-4:</b> EA⁺: A→C, C→DI, EC→AB, সব ✓। EC⁺: EC→AB, C→DI, সব ✓। EI⁺: EI→C, তারপর সব ✓। EB⁺={E,B}, ED⁺={E,D}, কোনোটা Super Key না।<br><b>Step 5:</b> E একা যথেষ্ট না, A,C,I একা E ছাড়া আসে না, তাই তিনটা minimal।<br><b>Candidate Keys: EA, EC, EI</b>। (প্রশ্নের Normal Form অংশ পরের chapter-এ।)'],
+['D','Hard','Slide p.26: EmployeeProjects(A,B,C,D,E), FD: AB→CD, A→B, B→C, C→E, BD→A, BD→C। Candidate Key বের কর।','D কোনো ডান পাশে নেই, তাই সব key-তে D। AD⁺: A→B, B→C, C→E, AB→CD, সব ✓। BD⁺: BD→A, তারপর সব ✓। CD⁺={C,D,E} ✗। ED⁺={E,D} ✗। <b>Candidate Keys: AD, BD</b> (দুটোই minimal)।'],
+['E','Easy','R(A,B,C), F={A→B, B→A}। Prime ও Non-prime attribute কী?','C ডান পাশে নেই, তাই সব key-তে C। AC⁺=সব, BC⁺=সব। Keys: AC, BC। <b>Prime: A, B, C। Non-prime: কেউ নেই।</b>'],
+['E','Medium','R(P,Q,R,S), F={P→Q, Q→R}। Prime ও Non-prime attribute কী?','P আর S ডান পাশে নেই, তাই key-তে। PS⁺: P→Q→R, সব ✓। Key: PS। <b>Prime: P, S। Non-prime: Q, R।</b>'],
+['E','Hard','Slide p.27 problem-এ Key: EA, EC, EI। Prime ও Non-prime কী?','সব key-র attribute একসাথে: E, A, C, I। <b>Prime: A, C, E, I। Non-prime: B, D।</b>'],
+['F','Easy','Minimal cover: {A→B, B→C, A→C}।','Step 1: সব ডান পাশে একটাই attribute, কিছু ভাঙার নেই। Step 2: সব বাম পাশে একটাই attribute। Step 3: A→C বাদ দিলে A⁺ = {A,B,C} ∋ C, তাই A→C redundant। <b>Answer: {A→B, B→C}</b>।'],
+['F','Medium','Minimal cover: {A→BC, B→C}।','Step 1 (split): A→B, A→C, B→C। Step 2: বাম পাশ সব একটা attribute, কিছু ছাঁটার নেই। Step 3: A→C বাদ দিলে A→B→C, তাই redundant। <b>Answer: {A→B, B→C}</b>।'],
+['F','Medium','Minimal cover: {AB→C, A→B}।','Step 1: ভাঙার কিছু নেই। Step 2: AB→C-তে B extraneous কি? A⁺: A→B, তারপর AB→C, A⁺={A,B,C} ∋ C, হ্যাঁ। FD হয় A→C। (A extraneous? B⁺={B}, না।) Step 3: A→B বাদ দিলে A⁺={A,C}, B নেই, রাখতে হবে। A→C বাদ দিলে A⁺={A,B}, রাখতে হবে। <b>Answer: {A→B, A→C}</b>।'],
+['F','Hard','Slide p.26: P→SQR, Q→T, R→U, PR→U, S→Q। Minimal cover বের কর।','Step 1: P→S, P→Q, P→R, Q→T, R→U, PR→U, S→Q।<br>Step 2: PR→U-তে P extraneous কি? R⁺={R,U} ∋ U, হ্যাঁ, তাই FD হয় R→U (আগে থেকেই আছে, একটা রাখলাম)।<br>Step 3: P→Q বাদ দিলে P→S, S→Q, তাই redundant। বাকিগুলো (P→S, P→R, S→Q, Q→T, R→U) প্রতিটার ডান পাশ আর কোনো পথে আসে না, রাখতে হবে।<br><b>Answer: {P→S, P→R, S→Q, Q→T, R→U}</b> (P Candidate Key)।']
+];
+document.querySelectorAll('.exm').forEach(e=>{const [d,b,t,m]=e.dataset.v.split('|');e.innerHTML='<div class="box d"><b>Exam Definition</b>'+d+'</div><div class="box e"><b>বাংলায় বুঝে নে</b>'+b+'</div><div class="box t"><b>Exam Tip</b>'+t+'</div><div class="box w"><b>Common Mistake</b>'+m+'</div>'});
+document.querySelectorAll('.quiz').forEach(q=>{const [t,a,b,c,i,e]=q.dataset.q.split('|');const o=[a,b,c];q.className='q';
+q.innerHTML='<b>'+t+'</b>'+o.map((x,k)=>'<button class="opt" data-k="'+k+'">'+x+'</button>').join('')+'<div class="fb"></div>';
+q.onclick=ev=>{const b=ev.target.closest('.opt');if(!b)return;q.querySelectorAll('.opt').forEach(x=>x.className='opt');const ok=+b.dataset.k==+i;b.classList.add(ok?'g':'b');q.querySelector('.fb').innerHTML=(ok?'<span class="ok">Correct.</span> ':'<span class="no">Not quite.</span> Answer: '+o[+i]+'. ')+e}});
+let n=0;function R(id,g){const el=document.getElementById(id);P.filter(p=>p[0]==g).forEach(p=>{n++;const d=document.createElement('div');d.className='q';
+d.innerHTML='<span class="lv">'+p[1]+'</span> <b>Q'+n+'.</b> '+p[2]+'<br><button>Show / Hide Solution</button><div class="sol">'+p[3]+'</div>';d.querySelector('button').onclick=()=>d.querySelector('.sol').classList.toggle('show');el.appendChild(d)})}
+['A','B','D','E','F'].forEach(g=>R('p'+g,g));R('pC3','C');R('pF3','F');
+const nav=document.querySelector('nav');document.querySelectorAll('main h2').forEach(h=>{const a=document.createElement('a');a.href='#'+h.parentNode.id;a.textContent=h.textContent;nav.appendChild(a);a.onclick=()=>nav.classList.remove('open')});
+const items=['FD কী, row তুলনা করে check করতে পারি','Trivial, Non-trivial, Transitive, Multivalued বুঝি','৬টা Armstrong rule প্রয়োগ করতে পারি','Attribute Closure বের করতে পারি','Super Key চিনতে পারি','Candidate Key বের করতে পারি','Prime/Non-prime আলাদা করতে পারি','Closure দিয়ে FD test করতে পারি','Minimal Cover বের করতে পারি','সব practice problem করেছি'];
+let saved=[];try{saved=JSON.parse(localStorage.getItem('fdchk')||'[]')}catch(e){}
+document.getElementById('chk').innerHTML=items.map((t,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(saved.includes(i)?' checked':'')+'> '+t+'</label>').join('')+'<p id="cp"></p>';
+function cp(){const c=document.querySelectorAll('#chk input:checked').length;document.getElementById('cp').textContent=c+' / '+items.length+' সম্পন্ন';try{localStorage.setItem('fdchk',JSON.stringify([...document.querySelectorAll('#chk input')].map((x,i)=>x.checked?i:-1).filter(x=>x>=0)))}catch(e){}}
+document.getElementById('chk').onchange=cp;cp();
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.width=(100*scrollY/(h.scrollHeight-innerHeight))+'%';document.getElementById('top').style.display=scrollY>600?'block':'none'});
+</script></body></html>
