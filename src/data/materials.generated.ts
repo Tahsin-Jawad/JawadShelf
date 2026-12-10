@@ -385,7 +385,17 @@ export const generatedCourses: CourseData[] = [
     "code": "FINAL ROUTINE FALL 26- ROADMAP",
     "title": "FINAL ROUTINE FALL 26- ROADMAP",
     "chapters": [],
-    "others": []
+    "others": [
+      {
+        "id": "FINAL ROUTINE.html",
+        "title": "FINAL ROUTINE",
+        "filename": "FINAL ROUTINE.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/FINAL%20ROUTINE%20FALL%2026-%20ROADMAP/Others/FINAL%20ROUTINE.html",
+        "sizeInBytes": 20069
+      }
+    ]
   },
   {
     "id": "gen-203",
