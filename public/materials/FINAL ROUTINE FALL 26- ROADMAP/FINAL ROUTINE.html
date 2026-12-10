@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FINAL QURBANI – Final Exam Study Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#0B1020;--bg2:#111A2E;--card:#151F35;--elev:#1B2842;--ink:#F1F5F9;--mute:#A3B1C6;--line:#293750;--acc:#8B5CF6;--acc2:#3B82F6;--hi:#38BDF8;--accs:rgba(139,92,246,.16);--ok:#34D399;--warn:#FBBF24;--r:16px;--grad:linear-gradient(90deg,#8B5CF6,#3B82F6 60%,#38BDF8)}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,"Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;min-height:100vh;background:radial-gradient(900px 480px at 8% -8%,rgba(139,92,246,.20),transparent 60%),radial-gradient(800px 460px at 100% 0,rgba(59,130,246,.16),transparent 60%),var(--bg);background-repeat:no-repeat}
+.wrap{max-width:1060px;margin:0 auto;padding:36px 18px 70px}
+header h1{margin:0;font-size:2.5rem;font-weight:800;letter-spacing:.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+header p{margin:6px 0 0;color:var(--mute);font-size:1.05rem}
+h2{font-size:1.2rem;font-weight:700;margin:40px 0 14px;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(var(--acc),var(--acc2))}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 8px 28px rgba(2,6,18,.35);transition:border-color .2s,transform .2s}
+.grid .card:hover{border-color:#3b4f74;transform:translateY(-2px)}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.big{font-size:2rem;font-weight:800;line-height:1.2}
+.mute{color:var(--mute);font-size:.95rem}
+.bar{height:9px;background:#0E1730;border:1px solid #1f2d48;border-radius:9px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:9px;transition:width .4s ease;box-shadow:0 0 12px rgba(139,92,246,.45)}
+.exam{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.exam:last-child{border:0;padding-bottom:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;box-shadow:0 0 8px currentColor}
+.tabs{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 10px}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:9px 15px;cursor:pointer;font:inherit;color:var(--ink);text-align:left;min-width:96px;transition:all .2s}
+.tab:hover{border-color:var(--acc);background:var(--elev)}
+.tab small{display:block;color:var(--mute)}
+.tab.on{background:linear-gradient(135deg,#8B5CF6,#3B82F6);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(99,102,241,.4)}
+.tab.on small{color:#e6ebff}
+.today{font-size:.72rem;background:rgba(251,191,36,.16);color:var(--warn);border:1px solid rgba(251,191,36,.35);border-radius:7px;padding:1px 7px;margin-left:6px;font-weight:600;vertical-align:middle}
+.day-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.day-head h3{margin:0 0 6px;font-size:1.4rem}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0 4px}
+.stats>div{background:var(--elev);border:1px solid var(--line);border-radius:12px;padding:10px 18px;min-width:110px}
+.stats b{display:block;font-size:1.45rem}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 4px}
+.chip{background:var(--accs);color:#cdb8ff;border:1px solid rgba(139,92,246,.35);border-radius:20px;padding:3px 12px;font-size:.9rem}
+.filters{display:flex;gap:8px;margin:20px 0 8px;flex-wrap:wrap}
+.fb{border:1px solid var(--line);background:var(--bg2);color:var(--mute);border-radius:20px;padding:6px 15px;cursor:pointer;font:inherit;font-size:.92rem;transition:all .2s}
+.fb:hover{color:var(--ink);border-color:#3b4f74}
+.fb.on{background:var(--accs);border-color:var(--acc);color:#e4d9ff}
+.task{display:flex;gap:13px;align-items:flex-start;padding:14px 12px;border:1px solid transparent;border-bottom-color:var(--line);border-radius:12px;cursor:pointer;transition:background .2s,border-color .2s}
+.task:last-child{border-bottom-color:transparent}
+.task:hover{background:var(--elev);border-color:#34466a}
+.task input{width:20px;height:20px;margin-top:3px;accent-color:#8B5CF6;flex:0 0 auto;cursor:pointer}
+.task .tx{flex:1}
+.task.done .tx>span{text-decoration:line-through;color:#6b7a93}
+.task.done{opacity:.7}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px;align-items:center;font-size:.82rem}
+.pill{border-radius:7px;padding:2px 9px;font-weight:700;font-size:.74rem;letter-spacing:.03em;border:1px solid transparent}
+.p-h{background:rgba(248,113,113,.13);color:#FCA5A5;border-color:rgba(248,113,113,.3)}
+.p-m{background:rgba(251,191,36,.12);color:var(--warn);border-color:rgba(251,191,36,.3)}
+.p-r{background:rgba(52,211,153,.12);color:var(--ok);border-color:rgba(52,211,153,.3)}
+.p-e{background:rgba(139,92,246,.18);color:#C4B0FF;border-color:rgba(139,92,246,.45)}
+.empty{padding:26px;text-align:center;color:var(--mute)}
+.reset{margin-top:36px;text-align:center}
+.reset button{border:1px solid rgba(248,113,113,.4);background:transparent;color:#FCA5A5;border-radius:11px;padding:10px 20px;font:inherit;cursor:pointer;transition:background .2s}
+.reset button:hover{background:rgba(248,113,113,.12)}
+button:focus-visible,input:focus-visible{outline:3px solid rgba(56,189,248,.6);outline-offset:2px}
+::-webkit-scrollbar{height:8px}::-webkit-scrollbar-thumb{background:#2a3a58;border-radius:8px}
+@media(max-width:560px){header h1{font-size:1.9rem}.big{font-size:1.65rem}.stats>div{flex:1 1 40%;min-width:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>FINAL QURBANI</h1>
+  <p>December 10 – December 17 | 4 Exams | One Goal</p>
+  <p class="mute" style="margin-top:10px">A flexible guide, not a timetable. Do the tasks in order, at your own pace.</p>
+</header>
+
+<h2>Overview</h2>
+<div class="grid g3" id="top"></div>
+<div class="card" style="margin-top:14px"><b>Exam dates</b><div id="exams"></div></div>
+
+<h2>Subject progress</h2>
+<div class="grid g4" id="subjects"></div>
+
+<h2>Daily study plan</h2>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="card" id="day"></div>
+
+<div class="reset"><button id="reset">Reset all progress</button></div>
+</div>
+
+<script>
+const SUBJ={
+  db:{n:'CSE302 – Database',c:'#8B5CF6'},
+  dl:{n:'CSE345 – Digital Logic',c:'#38BDF8'},
+  env:{n:'GEN209 – Environmental Science',c:'#34D399'},
+  sp:{n:'GEN209 – Social Psychology',c:'#F472B6'},
+  rest:{n:'Rest',c:'#7C8BA3'}
+};
+const CARDS=['db','dl','env','sp'];
+const PRI={H:['HIGH PRIORITY','p-h'],M:['MEDIUM PRIORITY','p-m'],R:['REVISION','p-r'],E:['EXAM DAY','p-e']};
+
+const EXAMS=[
+  {d:'2026-12-14',day:'Monday',s:'env',t:'Morning'},
+  {d:'2026-12-14',day:'Monday',s:'dl',t:'Afternoon'},
+  {d:'2026-12-15',day:'Tuesday',s:'db',t:'Afternoon'},
+  {d:'2026-12-17',day:'Thursday',s:'sp',t:'As scheduled'}
+];
+
+const DAYS=[
+{date:'2026-12-10',label:'Dec 10',dow:'Thursday',
+ focus:'CSE302 – Database: start it properly tonight. No need to finish everything.',
+ topics:['Functional Dependency','Normalization (1NF, 2NF, 3NF)','ER Diagram','Schema Diagram'],
+ tasks:[
+ ['db','H','Read Lecture 8 (Functional Dependency) and write down the key definitions'],
+ ['db','H','Solve 3–4 functional dependency problems: attribute closure and candidate keys'],
+ ['db','H','Read Lecture 9 (Normalization): understand 1NF, 2NF and 3NF'],
+ ['db','H','Practice one normalization problem by hand, decomposing step by step up to 3NF'],
+ ['db','M','If time allows: read Lecture 6 (ER Diagram) and learn the notation'],
+ ['db','M','If time allows: read Lecture 7 (Schema Diagram) and convert one ER diagram into a relational schema']
+ ]},
+{date:'2026-12-11',label:'Dec 11',dow:'Friday',
+ focus:'CSE345 – Digital Logic: Register and Counter first. Then start Sequential Logic Design and Environmental Science.',
+ topics:['Chapter 11: Register and Counter','Chapter 10: Sequential Logic Design (start)','Climate Change (handwritten notes)'],
+ tasks:[
+ ['dl','H','Chapter 11: study the types of registers and how each circuit works'],
+ ['dl','H','Chapter 11: study the types of counters and how each circuit works'],
+ ['dl','H','Draw the register and counter circuit diagrams by hand'],
+ ['dl','H','Solve the important Chapter 11 problems on paper'],
+ ['dl','M','Start Chapter 10: read the basic concepts and the sequential circuit design process'],
+ ['env','M','Read the Climate Change part of your handwritten notes and mark the expected questions']
+ ]},
+{date:'2026-12-12',label:'Dec 12',dow:'Saturday',
+ focus:'CSE345 + GEN209 Environmental Science: finish the remaining Digital Logic chapters and continue your notes.',
+ topics:['Chapter 10: Sequential Logic Design','Chapter 9: Flip-Flop','Chapter 8: Encoder, Multiplexer, Demultiplexer','Development and Environment'],
+ tasks:[
+ ['dl','H','Chapter 10: finish the design process and how flip-flops are used in sequential circuits'],
+ ['dl','H','Design 2–3 sequential circuits by hand and solve important Chapter 10 problems'],
+ ['dl','M','Chapter 9: learn the flip-flop types with truth, characteristic and excitation tables'],
+ ['dl','M','Chapter 9: practice flip-flop circuit diagrams and related problems'],
+ ['dl','M','Chapter 8: study Encoder, Multiplexer and Demultiplexer (truth tables and logic diagrams)'],
+ ['dl','M','Chapter 8: solve the related problems'],
+ ['env','M','Read the Development and Environment part of your handwritten notes and mark the expected questions'],
+ ['env','M','Write answers for the Climate Change questions as listed in your notes']
+ ]},
+{date:'2026-12-13',label:'Dec 13',dow:'Sunday',
+ focus:'Final preparation for December 14. Revise and fix weak areas. No new topics.',
+ topics:['Climate Change','Development and Environment','Register and Counter','Sequential Logic Design','Flip-Flop','Encoder, Mux, Demux'],
+ tasks:[
+ ['env','H','Finish any remaining topics in your handwritten notes'],
+ ['env','H','Write answers for the Development and Environment questions as listed in your notes'],
+ ['env','R','Revise Climate Change and Development and Environment from your notes'],
+ ['dl','R','Revise Register and Counter and redraw the key circuits'],
+ ['dl','R','Revise Sequential Logic Design and redo one problem you found hard'],
+ ['dl','R','Revise Flip-Flop truth, characteristic and excitation tables'],
+ ['dl','R','Revise Encoder, Multiplexer and Demultiplexer'],
+ ['dl','R','Practice the most important circuits and diagrams once more']
+ ]},
+{date:'2026-12-14',label:'Dec 14',dow:'Monday',
+ focus:'Exam day: GEN209 Environmental Science (morning) and CSE345 Digital Logic (afternoon). Then Database.',
+ topics:['Functional Dependency','Normalization up to 3NF','B+ Tree','Transaction and Precedence Graph','ACID','ER and Schema Diagram'],
+ tasks:[
+ ['env','E','GEN209 Environmental Science examination (morning)'],
+ ['dl','E','CSE345 Digital Logic examination (afternoon)'],
+ ['db','H','After exams: revise Functional Dependency and find candidate keys in 2 problems'],
+ ['db','H','Practice Normalization up to 3NF with at least 2 full problems'],
+ ['db','H','Practice B+ Tree construction and operations (Lecture 10)'],
+ ['db','H','Revise Transaction (Lecture 11): precedence graph, conflicts and serial order'],
+ ['db','M','Review ACID properties and how to tell if a schedule or state is consistent or inconsistent'],
+ ['db','M','Revise ER Diagram and Schema Diagram: draw one ER diagram and convert it into a schema']
+ ]},
+{date:'2026-12-15',label:'Dec 15',dow:'Tuesday',
+ focus:'Exam day: CSE302 Database (afternoon). Revise before the exam, rest after it.',
+ topics:['Normalization','Functional Dependency','B+ Tree','Precedence Graph and ACID','ER and Schema Diagram'],
+ tasks:[
+ ['db','R','Revise Normalization: redo one problem up to 3NF'],
+ ['db','R','Review Functional Dependency: closure and candidate keys'],
+ ['db','R','Practice one B+ Tree problem and review the short indexing theory'],
+ ['db','R','Review the Precedence Graph and ACID properties'],
+ ['db','R','Review ER and Schema diagrams'],
+ ['db','E','CSE302 Database Management Systems examination (afternoon)'],
+ ['rest','M','Take a proper rest after the examination'],
+ ['sp','M','If you have energy: read Chapter 5 up to Page 14 (stop before Self-Focusing): Social Identity and Self-Esteem'],
+ ['sp','M','If you have energy: read Chapter 7: Prosocial Behavior and its motives']
+ ]},
+{date:'2026-12-16',label:'Dec 16',dow:'Wednesday',
+ focus:'GEN209 Social Psychology: the main preparation day. Stay inside the page limits.',
+ topics:['Ch 5: Social Identity, Self-Esteem','Ch 7: Prosocial Behavior, Bystander Model','Ch 6: Conformity','Ch 8: Social Loafing, Social Facilitation','Ch 9: Core concepts'],
+ tasks:[
+ ['sp','H','Chapter 5 (10 marks, up to Page 14): learn Social Identity and Self-Esteem and write the answers'],
+ ['sp','H','Chapter 7 (10 marks): learn Prosocial Behavior and the motives of prosocial behavior'],
+ ['sp','H','Chapter 7: learn Diffusion of Responsibility and the steps of the Bystander Intervention Model'],
+ ['sp','M','Chapter 6 (5 marks, up to Page 11, exclude Compliance onwards): learn Social Influence and Conformity'],
+ ['sp','M','Chapter 6: learn the three classic conformity experiments and the factors affecting conformity'],
+ ['sp','M','Chapter 8 (5 marks, up to Page 7): learn Social Facilitation and Social Loafing, stop after Social Loafing'],
+ ['sp','M','Chapter 9 (5 marks, up to Page 4): review the main concepts'],
+ ['sp','R','Active recall: write Chapter 5 and Chapter 7 answers from memory, then check them'],
+ ['sp','R','Revise important definitions, examples and experiments']
+ ]},
+{date:'2026-12-17',label:'Dec 17',dow:'Thursday',
+ focus:'Final exam: GEN209 Social Psychology. Quick revision only.',
+ topics:['Chapter 5','Chapter 7','Chapter 6 experiments','Chapter 8','Chapter 9','Definitions and examples'],
+ tasks:[
+ ['sp','R','Revise Chapter 5: Social Identity and Self-Esteem'],
+ ['sp','R','Revise Chapter 7: Prosocial Behavior, Diffusion of Responsibility, Bystander Model'],
+ ['sp','R','Review the Chapter 6 conformity experiments and factors'],
+ ['sp','R','Review Chapter 8 (Social Loafing, Social Facilitation) and Chapter 9 core concepts'],
+ ['sp','R','Review important definitions and examples'],
+ ['sp','E','GEN209 Social Psychology examination']
+ ]}
+];
+DAYS.forEach((d,i)=>d.tasks=d.tasks.map((t,j)=>({id:'d'+i+'-'+j,s:t[0],p:t[1],x:t[2]})));
+const ALL=DAYS.flatMap(d=>d.tasks);
+
+const KEY='finalQurbaniProgress_v1';
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){done={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+const todayStr=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+let sel=DAYS.findIndex(d=>d.date===todayStr);
+const isToday=sel>=0;
+if(sel<0)sel=todayStr<DAYS[0].date?0:DAYS.length-1;
+let filter='all';
+
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const cnt=list=>{const d=list.filter(t=>done[t.id]).length;return{t:list.length,d,r:list.length-d,p:pct(d,list.length)}};
+const $=id=>document.getElementById(id);
+const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});
+const bar=p=>'<div class="bar"><i style="width:'+p+'%"></i></div>';
+
+function render(){
+  const o=cnt(ALL);
+  const upcoming=EXAMS.filter(e=>e.d>=todayStr);
+  let nextHtml;
+  if(upcoming.length){
+    const first=upcoming[0].d, same=upcoming.filter(e=>e.d===first);
+    const diff=Math.round((new Date(first+'T12:00:00')-new Date(todayStr+'T12:00:00'))/864e5);
+    nextHtml='<div class="mute">Next exam</div><div class="big">'+fmt(first)+'</div><div class="mute">'+
+      (diff===0?'Today':diff===1?'Tomorrow':'In '+diff+' days')+'</div>'+
+      same.map(e=>'<div style="margin-top:6px"><span class="dot" style="background:'+SUBJ[e.s].c+'"></span>'+SUBJ[e.s].n+' <span class="mute">('+e.t+')</span></div>').join('');
+  }else nextHtml='<div class="mute">Next exam</div><div class="big">All done</div><div class="mute">All four exams are finished.</div>';
+  $('top').innerHTML=
+    '<div class="card"><div class="mute">Overall progress</div><div class="big">'+o.p+'%</div>'+bar(o.p)+'</div>'+
+    '<div class="card"><div class="mute">Tasks</div><div class="big">'+o.d+' done</div><div class="mute">'+o.r+' remaining of '+o.t+'</div></div>'+
+    '<div class="card">'+nextHtml+'</div>';
+
+  $('exams').innerHTML=EXAMS.map(e=>'<div class="exam"><span><span class="dot" style="background:'+SUBJ[e.s].c+'"></span><b>'+SUBJ[e.s].n+'</b></span><span class="mute">'+e.day+', '+fmt(e.d)+' · '+e.t+'</span></div>').join('');
+
+  $('subjects').innerHTML=CARDS.map(k=>{
+    const c=cnt(ALL.filter(t=>t.s===k));
+    return '<div class="card"><span class="dot" style="background:'+SUBJ[k].c+'"></span><b>'+SUBJ[k].n+'</b><div class="big" style="margin-top:8px">'+c.p+'%</div>'+
+      '<div class="bar"><i style="width:'+c.p+'%;background:'+SUBJ[k].c+'"></i></div><div class="mute" style="margin-top:8px">'+c.d+' of '+c.t+' tasks done · '+c.r+' left</div></div>';
+  }).join('');
+
+  $('tabs').innerHTML=DAYS.map((d,i)=>{
+    const c=cnt(d.tasks);
+    return '<button class="tab'+(i===sel?' on':'')+'" role="tab" data-day="'+i+'"><b>'+d.label+'</b>'+(d.date===todayStr?'<span class="today">Today</span>':'')+'<small>'+d.dow.slice(0,3)+' · '+c.p+'%</small></button>';
+  }).join('');
+
+  const d=DAYS[sel], c=cnt(d.tasks);
+  let list=d.tasks;
+  if(filter==='left')list=list.filter(t=>!done[t.id]);
+  if(filter==='rev')list=list.filter(t=>t.p==='R');
+  const fb=(k,l)=>'<button class="fb'+(filter===k?' on':'')+'" data-f="'+k+'">'+l+'</button>';
+  $('day').innerHTML=
+    '<div class="day-head"><div><h3>'+d.dow+', '+fmt(d.date)+(d.date===todayStr?'<span class="today">Today</span>':'')+'</h3>'+
+    '<div class="mute" style="max-width:600px"><b style="color:var(--ink)">Main focus:</b> '+d.focus+'</div></div></div>'+
+    '<div class="stats"><div><b>'+c.t+'</b><span class="mute">Total tasks</span></div><div><b>'+c.d+'</b><span class="mute">Completed</span></div><div><b>'+c.r+'</b><span class="mute">Remaining</span></div><div><b>'+c.p+'%</b><span class="mute">Complete</span></div></div>'+
+    bar(c.p)+
+    '<div class="mute" style="margin-top:16px">Important topics</div><div class="chips">'+d.topics.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div>'+
+    '<div class="filters">'+fb('all','All tasks')+fb('left','Remaining')+fb('rev','Revision')+'</div>'+
+    (list.length?list.map(t=>
+      '<label class="task'+(done[t.id]?' done':'')+'"><input type="checkbox" data-t="'+t.id+'"'+(done[t.id]?' checked':'')+'><span class="tx"><span>'+t.x+'</span>'+
+      '<div class="meta"><span class="pill '+PRI[t.p][1]+'">'+PRI[t.p][0]+'</span><span class="mute"><span class="dot" style="background:'+SUBJ[t.s].c+';width:8px;height:8px"></span>'+SUBJ[t.s].n+'</span></div></span></label>').join('')
+     :'<div class="empty">'+(filter==='left'?'Nothing remaining for this day. Well done.':'No revision tasks on this day.')+'</div>');
+}
+
+document.addEventListener('change',e=>{
+  const id=e.target.dataset&&e.target.dataset.t;
+  if(!id)return;
+  if(e.target.checked)done[id]=1;else delete done[id];
+  save();render();
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-day],[data-f]');
+  if(!t)return;
+  if(t.dataset.day!==undefined){sel=+t.dataset.day;filter='all'}
+  else filter=t.dataset.f;
+  render();
+});
+$('reset').addEventListener('click',()=>{
+  if(confirm('Reset all progress? All checked tasks will be cleared. This cannot be undone.')){
+    done={};
+    try{localStorage.removeItem(KEY)}catch(e){}
+    render();
+  }
+});
+render();
+</script>
+</body>
+</html>

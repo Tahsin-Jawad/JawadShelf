@@ -381,6 +381,13 @@ export const generatedCourses: CourseData[] = [
     ]
   },
   {
+    "id": "final-routine-fall-26--roadmap",
+    "code": "FINAL ROUTINE FALL 26- ROADMAP",
+    "title": "FINAL ROUTINE FALL 26- ROADMAP",
+    "chapters": [],
+    "others": []
+  },
+  {
     "id": "gen-203",
     "code": "GEN 203",
     "title": "GEN 203",
