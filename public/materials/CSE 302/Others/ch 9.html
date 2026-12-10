@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSE302 – Normalization Study Note</title>
+<meta name="claude:search" content="Interactive Bangla-English study note on database Normalization (1NF, 2NF, 3NF, BCNF) for CSE302. Has anomalies, candidate key and closure examples, decomposition, solved previous questions, practice with hidden solutions and a self-test. Looks like a sidebar textbook or cheat sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--tx:#1d2433;--mu:#5b6578;--ac:#2557d6;--bd:#dde2ee;--ok:#13804a;--no:#c62828;--wn:#fff4d6;--rl:#e8f0ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1420;--card:#171e2e;--tx:#e6eaf4;--mu:#9aa5bd;--ac:#7ea2ff;--bd:#2a3550;--ok:#4cd08a;--no:#ff7b7b;--wn:#3a3216;--rl:#1c2a4a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1420;--card:#171e2e;--tx:#e6eaf4;--mu:#9aa5bd;--ac:#7ea2ff;--bd:#2a3550;--ok:#4cd08a;--no:#ff7b7b;--wn:#3a3216;--rl:#1c2a4a}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 "Noto Sans Bengali",system-ui,sans-serif}
+#pb{position:fixed;top:0;left:0;height:4px;width:0;background:var(--ac);z-index:50}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--card);border-right:1px solid var(--bd);padding:calc(env(safe-area-inset-top,0px) + 14px) 12px 20px;z-index:40}
+nav b{display:block;margin-bottom:6px}nav a{display:block;padding:4px 8px;color:var(--tx);text-decoration:none;border-radius:6px;font-size:14px}nav a:hover{background:var(--rl)}
+main{margin-left:250px;max-width:920px;padding:20px 24px 80px}
+#mb,#th{position:fixed;right:12px;z-index:60;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit}
+#th{top:calc(env(safe-area-inset-top,0px) + 10px)}#mb{display:none;top:calc(env(safe-area-inset-top,0px) + 50px)}
+@media(max-width:800px){nav{transform:translateX(-100%);transition:.2s}nav.o{transform:none}main{margin:0;padding:16px 14px 80px}#mb{display:block}}
+h1{font-size:28px}h2{margin-top:44px;border-bottom:2px solid var(--ac);padding-bottom:4px;font-size:23px}h3{font-size:18px;color:var(--ac);margin-top:24px}
+.card,details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin:12px 0}
+.r{background:var(--rl);border-left:4px solid var(--ac);padding:8px 12px;border-radius:6px;margin:10px 0}
+.w{background:var(--wn);border-left:4px solid #e0a100;padding:8px 12px;border-radius:6px;margin:10px 0}
+table{border-collapse:collapse;margin:10px 0;font-size:14.5px;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--bd);padding:6px 11px;text-align:left}th{background:var(--rl)}
+code,.fd{font-family:ui-monospace,Menlo,monospace;background:var(--rl);padding:1px 6px;border-radius:5px;font-size:.93em}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+summary{cursor:pointer;font-weight:600;color:var(--ac)}
+.flow{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0}
+.flow div{border:2px solid var(--ac);background:var(--card);border-radius:10px;padding:6px 14px;text-align:center;max-width:100%}
+.flow i{font-style:normal;color:var(--mu);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.row div{flex:1 1 150px}
+.q{font-weight:600}
+</style></head><body>
+<div id="pb"></div><button id="th">🌓</button><button id="mb">☰ Menu</button>
+<nav id="nv"><b>📘 Normalization</b>
+<a href="#s1">1. Introduction</a><a href="#s2">2. Anomalies</a><a href="#s3">3. Basic Concepts</a><a href="#s4">4. 1NF</a><a href="#s5">5. 2NF</a><a href="#s6">6. 3NF</a><a href="#s7">7. BCNF</a><a href="#s8">8. Normal Form বের করা</a><a href="#s9">9. Decomposition</a><a href="#s10">10. Comparison</a><a href="#s11">11. Previous Questions</a><a href="#s12">12. Practice</a><a href="#s13">13. Revision &amp; Self-test</a></nav>
+<main>
+<h1>CSE302 – Chapter: Normalization</h1>
+<p>আগে বুঝা, তারপর solve। Technical term English-এ, ব্যাখ্যা বাংলায়। (Slide page নম্বর সাথে দেওয়া আছে।)</p>
+
+<h2 id="s1">1. Introduction to Normalization</h2>
+<div class="r"><b>Definition:</b> Normalization is the process of organizing data in a database to minimize redundancy and dependency.<br>বাংলায়: একই তথ্য বারবার না রেখে table গুলোকে ভেঙে সাজানোর পদ্ধতি।</div>
+<ul><li><b>Data Redundancy</b> = একই তথ্য একাধিক জায়গায় repeat। (যেমন Comp. Sci. department-এর building ও budget প্রতি instructor-এর row-এ।)</li>
+<li><b>Data Dependency</b> = এক attribute-এর মান অন্য attribute ঠিক করে দেয় (StudentID জানলে নাম জানা যায়)।</li>
+<li><b>Data Integrity</b> = data সঠিক ও consistent থাকা। Redundancy থাকলে একটা জায়গায় update করে অন্যটা ভুলে গেলে integrity নষ্ট হয়।</li></ul>
+<h3>Page 4: in_dep উদাহরণ</h3>
+<p>instructor ও department join করে <code>in_dep(ID, name, salary, dept_name, building, budget)</code> বানালে Comp. Sci.-এর Taylor / 100000 তিনবার (Katz, Srinivasan, Brandt) লেখা হয়। আবার instructor ছাড়া নতুন department যোগ করতে চাইলে ID, name, salary-তে <b>null</b> দিতে হয়।</p>
+<p><b>Advantages:</b> integrity বাড়ে, redundancy কমে, storage/retrieval efficient হয়। <b>Over-normalization:</b> table অনেক বেশি ভাঙলে query-তে অনেক join লাগে, performance কমে।</p>
+<div class="r"><b>Good relational design:</b> কম repetition, null-এর দরকার নেই, তিন anomaly নেই, দরকারে join করে মূল তথ্য ফেরত পাওয়া যায়।</div>
+
+<h2 id="s2">2. Database Anomalies</h2>
+<p>Anomaly = data ঠিকমতো organize না থাকায় অনাকাঙ্ক্ষিত সমস্যা। নিচের table-এ দেখি (ID key):</p>
+<table><tr><th>ID</th><th>name</th><th>dept</th><th>building</th><th>budget</th></tr>
+<tr><td>10101</td><td>Srinivasan</td><td>Comp. Sci.</td><td>Taylor</td><td>100000</td></tr>
+<tr><td>45565</td><td>Katz</td><td>Comp. Sci.</td><td>Taylor</td><td>100000</td></tr>
+<tr><td>15151</td><td>Mozart</td><td>Music</td><td>Packard</td><td>80000</td></tr></table>
+<table><tr><th>Anomaly</th><th>English definition</th><th>উদাহরণ</th><th>Normalization কীভাবে ঠেকায়</th></tr>
+<tr><td><b>Insertion</b></td><td>Cannot insert some data without other unrelated data.</td><td>কোনো instructor ছাড়া নতুন Biology department ঢুকানো যায় না (ID key, null হতে পারে না)।</td><td>department আলাদা table-এ</td></tr>
+<tr><td><b>Deletion</b></td><td>Deleting one fact accidentally deletes another fact.</td><td>Mozart-কে delete করলে Music department-এর তথ্যও হারায়।</td><td>department তথ্য আলাদা থাকে</td></tr>
+<tr><td><b>Update</b></td><td>Changing one fact needs many row changes; missing one causes inconsistency.</td><td>Comp. Sci. budget বদলাতে ২ row বদলাতে হয়; একটা বাদ গেলে দুই budget দেখা যায়।</td><td>budget একবারই সংরক্ষিত</td></tr></table>
+<div class="w"><b>Exam tip:</b> যোগ করতে পারি না → Insertion; মুছতে গিয়ে অন্য তথ্য হারায় → Deletion; বদলাতে অনেক জায়গায় → Update।</div>
+
+<h2 id="s3">3. Basic Concepts</h2>
+<table><tr><th>Term</th><th>অর্থ</th><th>উদাহরণ</th></tr>
+<tr><td>Relation / Table</td><td>row-column আকারে data</td><td>Student table</td></tr>
+<tr><td>Attribute / Column</td><td>একটি field</td><td>StudentName</td></tr>
+<tr><td>Tuple / Row</td><td>একটি record</td><td>একজন student-এর সব তথ্য</td></tr>
+<tr><td>Super Key</td><td>যে attribute set দিয়ে row unique চেনা যায় (extra attribute থাকতে পারে)</td><td>{ID}, {ID, Name}</td></tr>
+<tr><td>Candidate Key</td><td>Minimal super key (কোনো attribute বাদ দিলে আর key থাকে না)</td><td>{ID}</td></tr>
+<tr><td>Primary Key</td><td>Candidate key-দের মধ্য থেকে বাছাই করা একটি</td><td>ID</td></tr>
+<tr><td>Composite Key</td><td>একাধিক attribute মিলে key</td><td>(StudentID, Subject)</td></tr>
+<tr><td>Prime Attribute</td><td>কোনো candidate key-এর অংশ</td><td>StudentID, Subject</td></tr>
+<tr><td>Non-Prime Attribute</td><td>কোনো candidate key-তে নেই</td><td>Grade</td></tr>
+<tr><td>Functional Dependency (FD) <code>X → Y</code></td><td>X-এর মান জানলে Y-এর মান নির্দিষ্টভাবে জানা যায়</td><td>StudentID → StudentName</td></tr>
+<tr><td>Full FD</td><td>Y পুরো key-এর উপর নির্ভর, key-এর কোনো অংশ বাদ দিলে চলে না</td><td>(StudentID, Subject) → Grade</td></tr>
+<tr><td>Partial Dependency</td><td>non-prime attribute key-এর <i>অংশের</i> উপর নির্ভর</td><td>StudentID → StudentName</td></tr>
+<tr><td>Transitive Dependency</td><td><code>X → Y</code>, <code>Y → Z</code> হলে <code>X → Z</code>; Y non-key হলে সমস্যা</td><td>StudentID → HouseName → HouseColor</td></tr></table>
+<div class="r"><b>কেন Composite Key-তে Partial Dependency হয়?</b> Key একটা attribute হলে তার "অংশ" বলে কিছু নেই। Key (StudentID, Subject) হলে StudentID একা একটি অংশ, আর StudentName শুধু StudentID দিয়েই ঠিক হয়ে যায়। তখন নাম প্রতি subject-এর row-এ repeat হয়। তাই Partial Dependency শুধু composite key-তেই সম্ভব।</div>
+<h3>Closure (X⁺) – Candidate Key বের করার হাতিয়ার</h3>
+<p>X⁺ = X দিয়ে FD ধরে ধরে যত attribute পাওয়া যায়। X⁺ সব attribute হলে X super key। <b>কৌশল:</b> যে attribute কোনো FD-এর ডান পাশে নেই, সেটি প্রতিটি key-তে থাকবেই। আগে তা দিয়ে শুরু করো।</p>
+<p>Armstrong’s Axioms: <b>Reflexivity</b> (Y ⊆ X ⇒ X→Y), <b>Augmentation</b> (X→Y ⇒ XZ→YZ), <b>Transitivity</b> (X→Y, Y→Z ⇒ X→Z); derived: Union, Decomposition।</p>
+
+<h2 id="s4">4. First Normal Form (1NF)</h2>
+<div class="r"><b>Definition:</b> A relation is in 1NF if every cell holds one atomic value, rows are unique, and each column has one data type.<br>বাংলায়: প্রতিটি ঘরে ঠিক একটি মান; list/set বা repeating group চলবে না। কারণ এক ঘরে একাধিক মান থাকলে search, update ও key ঠিক করা যায় না।</div>
+<h3>Page 11–15: Student example</h3>
+<p><b>Before</b> (repeating group: Subject, SubjectCost, Grade) → <span class="no">1NF নয়</span></p>
+<table><tr><th>StudentID</th><th>StudentName</th><th>Address</th><th>HouseName</th><th>HouseColor</th><th>Subject</th><th>SubjectCost</th><th>Grade</th></tr>
+<tr><td>19594332X</td><td>Mary Watson</td><td>10 Charles Street</td><td>Bob</td><td>Red</td><td>English<br>Maths<br>Info Tech</td><td>$50<br>$50<br>$100</td><td>B<br>A<br>B+</td></tr></table>
+<p><b>After</b> – প্রতি subject-এর জন্য আলাদা row:</p>
+<table><tr><th>StudentID</th><th>StudentName</th><th>Address</th><th>HouseName</th><th>HouseColor</th><th>Subject</th><th>SubjectCost</th><th>Grade</th></tr>
+<tr><td>19594332X</td><td>Mary Watson</td><td>10 Charles Street</td><td>Bob</td><td>Red</td><td>English</td><td>$50</td><td>B</td></tr>
+<tr><td>19594332X</td><td>Mary Watson</td><td>10 Charles Street</td><td>Bob</td><td>Red</td><td>Maths</td><td>$50</td><td>A</td></tr>
+<tr><td>19594332X</td><td>Mary Watson</td><td>10 Charles Street</td><td>Bob</td><td>Red</td><td>Info Tech</td><td>$100</td><td>B+</td></tr></table>
+<p>এখন StudentID তিন row-এ একই, তাই <b>StudentID আর unique নয়</b>, primary key থাকতে পারে না। StudentID + Subject একসাথে প্রতি row unique করে, তাই নতুন key = <code>(StudentID, Subject)</code>। নতুন সমস্যা: নাম, address বারবার repeat; এটাই 2NF-এর কাজ।</p>
+
+<h2 id="s5">5. Second Normal Form (2NF)</h2>
+<div class="r"><b>Definition:</b> A relation is in 2NF if it is in 1NF and no non-prime attribute is partially dependent on any candidate key.<br>বাংলায়: non-prime attribute-কে পুরো key-এর উপর নির্ভর করতে হবে, key-এর অংশের উপর নয়। (অংশের উপর নির্ভর করলে ওই তথ্য key-এর অন্য অংশের প্রতিটি মানের সাথে repeat হয়।)</div>
+<h3>Page 7 উদাহরণ: R(ABCDEF)</h3>
+<p>Candidate Key = <code>EC</code>; Prime = E, C; Non-prime = A, B, D, F</p>
+<table><tr><th>FD</th><th>LHS কী?</th><th>RHS</th><th>ফল</th></tr>
+<tr><td>C → F</td><td>EC-এর অংশ</td><td>F non-prime</td><td class="no">✘ Partial</td></tr>
+<tr><td>E → A</td><td>EC-এর অংশ</td><td>A non-prime</td><td class="no">✘ Partial</td></tr>
+<tr><td>E → B</td><td>EC-এর অংশ</td><td>B non-prime</td><td class="no">✘ Partial</td></tr>
+<tr><td>EC → D</td><td>পুরো key</td><td>D non-prime</td><td class="ok">✔ Full</td></tr></table>
+<p>তিনটি partial dependency আছে ⇒ <b>R 2NF নয়</b> (1NF-এ আছে)।</p>
+<h3>Page 16–31: Student example</h3>
+<p>Key = (StudentID, Subject)। StudentName, Address (এবং HouseName, HouseColor) শুধু StudentID-এর উপর নির্ভর ⇒ partial। SubjectCost শুধু Subject-এর উপর ⇒ partial। Grade দুটো মিলে ⇒ full। তাই ভাঙি:</p>
+<table><tr><th>Table</th><th>Primary Key</th><th>Foreign Key</th></tr>
+<tr><td>STUDENT(StudentID, StudentName, Address, HouseName, HouseColor)</td><td>StudentID</td><td>–</td></tr>
+<tr><td>SUBJECTS(Subject, SubjectCost)</td><td>Subject</td><td>–</td></tr>
+<tr><td>RESULTS(StudentID, Subject, Grade)</td><td>(StudentID, Subject)</td><td>StudentID → STUDENT, Subject → SUBJECTS</td></tr></table>
+<p>Cardinality: STUDENT-এ একজন student একবার (1), RESULTS-এ অনেকবার (∞); একইভাবে SUBJECTS (1) – RESULTS (∞)। এখন প্রতিটি non-key attribute তার table-এর পুরো key-এর উপর নির্ভর, তাই <span class="ok">2NF ✔</span>।</p>
+
+<h2 id="s6">6. Third Normal Form (3NF)</h2>
+<div class="r"><b>Definition:</b> A relation is in 3NF if it is in 2NF and no non-prime attribute depends on another non-prime attribute (no transitive dependency).<br>বাংলায়: non-key attribute শুধু key-এর উপর নির্ভর করবে, অন্য non-key attribute-এর উপর নয়। 2NF আগে লাগে, কারণ 3NF 2NF-এর উপর গড়া ধাপ।</div>
+<h3>Page 8: R(ABCD)</h3>
+<p>Key = AB; Prime = A, B; Non-prime = C, D; FD: AB → C, C → D।<br>C → D: C ও D দুটোই non-prime ⇒ <b>Transitive</b> (AB → C → D)। C super key নয়, D prime নয় ⇒ <span class="no">3NF নয়</span> (2NF আছে, কারণ key-এর অংশ থেকে কিছু নির্ভর করে না)।</p>
+<div class="r"><b>3NF shortcut:</b> প্রতিটি FD <code>X → Y</code>-এর জন্য যেকোনো একটি সত্য হতে হবে: (১) X super key, অথবা (২) Y prime attribute।<br><b>কেন?</b> X key হলে row unique, কোনো সমস্যা নেই। Y prime হলে Y key-এরই অংশ, তাই non-key-কে non-key নির্ধারণ করছে না।</div>
+<p>উদাহরণ: AB → C ✔ (AB key); C → D ✘ (C key নয়, D prime নয়)।</p>
+<div class="w">Slide page 8 লিখেছে "L.H.S is a candidate key"; ঠিক শর্ত হলো <b>super key</b> (candidate key হলে তো super keyও)।</div>
+<h3>Page 32–42: Student continued</h3>
+<p>STUDENT(StudentID, StudentName, Address, HouseName, HouseColor)-এ: StudentID → HouseName এবং HouseName → HouseColor। অর্থাৎ HouseColor StudentID-এর উপর নির্ভর <i>HouseName হয়ে</i> (transitive)। Bob house-এর ১০০ জন student থাকলে "Red" ১০০ বার repeat। (Slide-এর কথাটা: non-key field key ছাড়াও অন্য কিছুর উপর নির্ভর করছে।) সমাধান: offending attribute আলাদা করো:</p>
+<div class="row"><div class="card"><b>StudentTable</b><br>StudentID (PK), StudentName, Address, HouseName (FK)</div><div class="card"><b>HouseTable</b><br>HouseName (PK), HouseColor</div><div class="card"><b>SUBJECTS</b><br>Subject (PK), SubjectCost</div><div class="card"><b>RESULTS</b><br>(StudentID, Subject) (PK), Grade</div></div>
+<p>সম্পর্ক: HouseTable (1) – StudentTable (∞); StudentTable (1) – RESULTS (∞); SUBJECTS (1) – RESULTS (∞)। <span class="ok">3NF ✔</span></p>
+<p><b>Partial vs Transitive:</b> Partial = non-prime → key-এর <i>অংশ</i> থেকে। Transitive = non-prime → অন্য <i>non-prime</i> থেকে।</p>
+
+<h2 id="s7">7. Boyce-Codd Normal Form (BCNF)</h2>
+<div class="r"><b>Definition:</b> A relation is in BCNF if for every non-trivial FD X → Y, X is a super key.<br>বাংলায়: যে attribute দিয়ে কিছু নির্ধারণ হচ্ছে, সে অবশ্যই super key হতে হবে। 3NF-এ "RHS prime হলে ছাড়" ছিল, BCNF-এ সেই ছাড় নেই, তাই BCNF ⊂ 3NF (বেশি কড়া)।</div>
+<h3>Page 9 উদাহরণ: R(ABCD), FD: AB → C, D → A</h3>
+<p>Slide বলছে CK = AB, BD; Prime = A, B, D; Non-prime = C। Slide-এর মতে:</p>
+<table><tr><th>FD</th><th>LHS super key?</th><th>BCNF</th><th>3NF (RHS prime?)</th></tr>
+<tr><td>AB → C</td><td>✔ (slide মতে)</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+<tr><td>D → A</td><td>✘ (D⁺ = DA)</td><td class="no">✘</td><td class="ok">✔ (A prime)</td></tr></table>
+<p>⇒ slide-এর মতে R <b>3NF, কিন্তু BCNF নয়</b>।</p>
+<div class="w"><b>⚠ Slide-এ গরমিল:</b> AB⁺ = {A, B, C}, D পাওয়া যায় না, তাই AB candidate key নয়। BD⁺ = B, D → A (D→A) → C (AB→C) = ABCD ✔, তাই একমাত্র key = <b>BD</b>, Prime = B, D; Non-prime = A, C। সঠিক key ধরলে: AB → C ✘ (AB super key নয়, C non-prime) ⇒ 3NF-ও নয়; D → A-তে D key-এর অংশ, A non-prime ⇒ partial ⇒ 2NF-ও নয়। অর্থাৎ ঠিকভাবে R 1NF মাত্র। Slide-এর উদ্দেশ্য ছিল 3NF-vs-BCNF বোঝানো। (Exam-এ নিজে closure করে key বের করো।)</div>
+<h3>Page 43–45: College Enrollment</h3>
+<p>(student_id, subject) → professor, professor → subject। Key = (student_id, subject)। professor → subject-এ professor super key নয় ⇒ <span class="no">BCNF নয়</span> (subject prime, তাই 3NF ✔)। সমাধান: Student(student_id, p_id) ও Professor(p_id, professor, subject)।</p>
+<h3>3NF vs BCNF</h3>
+<table><tr><th></th><th>3NF</th><th>BCNF</th></tr><tr><td>শর্ত</td><td>LHS super key <b>অথবা</b> RHS prime</td><td>LHS অবশ্যই super key</td></tr>
+<tr><td>কড়াকড়ি</td><td>কম</td><td>বেশি (3NF-এর special case)</td></tr><tr><td>Redundancy</td><td>কিছু থাকতে পারে</td><td>FD-ভিত্তিক redundancy নেই</td></tr></table>
+
+<h2 id="s8">8. কোন Normal Form-এ আছে? (সবচেয়ে গুরুত্বপূর্ণ)</h2>
+<div class="flow"><div>Step 1: সব Candidate Key বের করো (closure)</div><i>↓</i><div>Step 2: Prime ও Non-prime আলাদা করো</div><i>↓</i><div>Step 3: সব FD-তে LHS super key? → হ্যাঁ হলে <b>BCNF</b></div><i>↓ না</i><div>Step 4: প্রতি FD-তে LHS super key অথবা RHS prime? → হ্যাঁ হলে <b>3NF</b></div><i>↓ না</i><div>Step 5: কোনো non-prime কি key-এর অংশ থেকে নির্ধারিত? না হলে <b>2NF</b></div><i>↓ হ্যাঁ</i><div><b>1NF</b> (atomic value আছে ধরে)</div></div>
+<p>1NF দেখো: প্রতি cell-এ একটি মান? repeating group নেই? তাহলে 1NF।</p>
+<h3>Page 48–52: R(ABCDEF)</h3>
+<p>FD: AB → C, C → D, C → E, E → F, F → A</p>
+<p><b>Step 1:</b> AB⁺ = ABCDEF ✔; FB⁺ = FBACDE ✔; EB⁺ = EBFACD ✔; CB⁺ = CBEFAD ✔ ⇒ CK = AB, FB, EB, CB। (D কোনো key-তে নেই; B কোনো RHS-এ নেই তাই সব key-তে B।)<br><b>Step 2:</b> Prime = A, B, C, E, F; Non-prime = D।</p>
+<table><tr><th>FD</th><th>BCNF (LHS super key?)</th><th>3NF (LHS SK / RHS prime?)</th><th>2NF</th></tr>
+<tr><td>AB → C</td><td class="ok">✔ AB key</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+<tr><td>C → D</td><td class="no">✘ C⁺ = CDEFA, B নেই</td><td class="no">✘ D non-prime</td><td class="no">✘ C ⊂ CB, D non-prime: partial</td></tr>
+<tr><td>C → E</td><td class="no">✘</td><td class="ok">✔ E prime</td><td class="ok">✔</td></tr>
+<tr><td>E → F</td><td class="no">✘</td><td class="ok">✔ F prime</td><td class="ok">✔</td></tr>
+<tr><td>F → A</td><td class="no">✘</td><td class="ok">✔ A prime</td><td class="ok">✔</td></tr></table>
+<div class="r"><b>উপসংহার:</b> BCNF ✘ (C → D ইত্যাদি), 3NF ✘ (C → D), 2NF ✘ (C → D partial) ⇒ R শুধু <b>1NF</b>।</div>
+
+<h2 id="s9">9. Decomposition and Conversion</h2>
+<p><b>Decomposition</b> = একটি relation-কে ছোট ছোট relation-এ ভাঙা, যাতে anomaly যায়। ভালো decomposition-এ তথ্য হারায় না (lossless join) এবং FD রক্ষা পায়।</p>
+<h3>Page 53–55: 2NF-এ রূপান্তর</h3>
+<p>Violator: <code>C → D</code>। ভাঙি: R(ABCDEF) → <b>R1(ABCEF)</b> ও <b>R2(CD)</b>।<br>R1-এ থাকে: AB → C ✔, C → E ✔, E → F ✔, F → A ✔। R2-এ: C → D ✔ (C key)।</p>
+<div class="flow"><div>R(ABCDEF)</div><i>↓ C → D আলাদা</i><div class="row"><div>R1(ABCEF)<br>AB→C, C→E, E→F, F→A</div><div>R2(CD)<br>C→D</div></div></div>
+<h3>Page 56: BCNF-এ রূপান্তর</h3>
+<p>R1-এ AB → C ✔ কিন্তু C → E, E → F, F → A ✘ (BCNF নয়; যদিও RHS prime বলে R1 3NF-এ আছে, R2-ও BCNF)। প্রতিটি FD-কে আলাদা relation দিই:</p>
+<div class="flow"><div>R1(ABCEF)</div><i>↓</i><div class="row"><div>R3(ABC)<br>AB→C ✔</div><div>R4(CE)<br>C→E ✔</div><div>R5(EF)<br>E→F ✔</div><div>R6(FA)<br>F→A ✔</div></div></div>
+<p>প্রতিটিতে LHS সেই relation-এর key ⇒ সবই BCNF। সব FD রক্ষা পেয়েছে, join করলে R1 ফেরত আসে (C, E, F দিয়ে chain join)।</p>
+<div class="w"><b>নোট:</b> Slide পৃ. 55–56-এ R1, R2-কে "2NF থেকে 3NF" বলা হয়েছে, কিন্তু আসলে R1, R2 আগেই 3NF; তাই BCNF-এ নেওয়ার জন্যই পরের ধাপ। এছাড়া slide 52-এ C → D-কে "partial dependency" বলা হয়েছে, সেটি ঠিক (C ⊂ CB), যদিও তা একই সাথে 3NF violation-ও।</div>
+
+<h2 id="s10">10. Comparison Tables</h2>
+<table><tr><th></th><th>1NF</th><th>2NF</th><th>3NF</th><th>BCNF</th></tr>
+<tr><td>শর্ত</td><td>Atomic value</td><td>1NF + no partial dep</td><td>2NF + no transitive dep</td><td>প্রতি FD-তে LHS super key</td></tr>
+<tr><td>দূর করে</td><td>Repeating group</td><td>Key-এর অংশের উপর নির্ভরতা</td><td>non-key → non-key</td><td>বাকি FD redundancy</td></tr></table>
+<table><tr><th>Partial</th><th>Transitive</th></tr><tr><td>non-prime ← key-এর অংশ</td><td>non-prime ← non-prime</td></tr><tr><td>শুধু composite key-এ সম্ভব</td><td>single key-তেও হয়</td></tr><tr><td>2NF ভাঙে</td><td>3NF ভাঙে</td></tr></table>
+<table><tr><th>Candidate Key</th><th>Super Key</th></tr><tr><td>Minimal</td><td>Minimal না-ও হতে পারে</td></tr><tr><td>Extra attribute নেই</td><td>Extra থাকতে পারে</td></tr><tr><td>Super key-এর subset</td><td>প্রতিটি CK একটি super key</td></tr></table>
+<table><tr><th>Prime</th><th>Non-Prime</th></tr><tr><td>কোনো CK-এর অংশ</td><td>কোনো CK-তে নেই</td></tr><tr><td>3NF-এ RHS prime হলে ছাড়</td><td>2NF/3NF violation এখানেই দেখা হয়</td></tr></table>
+<p>3NF vs BCNF: Section 7-এর table দেখো। মনে রাখো: BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF।</p>
+
+<h2 id="s11">11. Solved Previous Questions (Page 57–63)</h2>
+<details><summary>Q1. R1(A,B,C,D,E,F), FD: AB→CD, BC→DE, EF→A, D→E, E→F (i keys, ii BE→CD, AB→F, DE→AC, iii canonical cover, iv normal form)</summary>
+<p><b>(i)</b> B কোনো RHS-এ নেই ⇒ সব key-এ B। AB⁺: C,D → E → F ⇒ সব ✔। BC⁺: D,E → F → A ✔। BD⁺: E → F → A → (AB→CD) C ✔। BE⁺: F → A → C,D ✔। BF⁺ = BF ✘। <b>CK = AB, BC, BD, BE</b>; Prime = A,B,C,D,E; Non-prime = F।</p>
+<p><b>(ii) Armstrong:</b> <b>BE→CD ✔ valid:</b> E→F (given) ⇒ BE→EF (augmentation + decomposition); EF→A ⇒ BE→A (transitivity); BE→B (reflexivity); union BE→AB; AB→CD ⇒ BE→CD (transitivity).<br><b>AB→F ✔ valid:</b> AB→CD ⇒ AB→D (decomposition); D→E ⇒ AB→E; E→F ⇒ AB→F (transitivity).<br><b>DE→AC ✘ invalid:</b> DE⁺ = D,E,F,A = ADEF; C নেই (C-এর জন্য B লাগে, B পাওয়া যায় না)।</p>
+<p><b>(iii) Canonical cover:</b> RHS ভাঙো: AB→C, AB→D, BC→D, BC→E, EF→A, D→E, E→F। Extraneous: E⁺ = EFA, তাই EF→A-এ F extraneous ⇒ E→A। AB→D redundant (AB→C, BC→D দিয়ে পাই)। BC→E redundant (BC→D, D→E)। বাকি: AB→C, BC→D, D→E, E→A, E→F। <b>Fc = {AB→C, BC→D, D→E, E→AF}</b>।</p>
+<p><b>(iv)</b> BCNF: EF→A-তে EF⁺ = EFA, super key নয় ✘। 3NF: E→F, F non-prime, E super key নয় ✘। 2NF: E→F, E ⊂ key BE, F non-prime ⇒ partial ✘। <b>উত্তর: শুধু 1NF।</b></p></details>
+
+<details><summary>Q2. Publisher(ID, Name, Rating, NumBooks) – ৪টি valid FD (data অনুযায়ী)</summary>
+<p>Data: (1,Samin,4.5,30), (2,Tuhin,4.9,20), (3,Niloy,4.2,12), (4,Samin,4.5,5), (5,Shakil,4.6,20), (6,Niloy,4.1,13)। ID unique ⇒ <b>ID→Name, ID→Rating, ID→NumBooks</b>। Rating→Name-ও valid (4.5→Samin, 4.9→Tuhin, 4.2→Niloy, 4.6→Shakil, 4.1→Niloy, প্রতি Rating-এ একটিই Name) ⇒ <b>Rating→Name</b>। Invalid উদাহরণ: Name→Rating ✘ (Niloy: 4.2 ও 4.1), NumBooks→Name ✘ (20: Tuhin, Shakil)।</p></details>
+
+<details><summary>Q3. R(A,B,C,D,E,I), FD: A→C, AB→C, C→DI, CD→I, EC→AB, EI→C (keys, normal form, minimal cover)</summary>
+<p><b>Keys:</b> E কোনো RHS-এ নেই ⇒ সব key-এ E। EC⁺: A,B,D,I ⇒ সব ✔। EA⁺: C → D,I → B ✔। EI⁺: C → D → A,B ✔। EB, ED ✘। <b>CK = EC, EA, EI</b>; Prime = A,C,E,I; Non-prime = B, D।</p>
+<p><b>Normal form:</b> C→D: C super key নয় (C⁺ = CDI), D non-prime ⇒ 3NF ✘, BCNF ✘। C ⊂ EC, D non-prime ⇒ partial ⇒ 2NF ✘। <b>উত্তর: 1NF।</b></p>
+<p><b>Minimal cover:</b> ভাঙো: A→C, AB→C, C→D, C→I, CD→I, EC→A, EC→B, EI→C। AB→C-এ B extraneous (A→C আছে) ⇒ duplicate। CD→I-এ D extraneous (C→I আছে) ⇒ duplicate। বাকি সব essential। <b>Fm = {A→C, C→D, C→I, EC→A, EC→B, EI→C}</b> (C→DI লিখলেও চলে)।</p></details>
+
+<details><summary>Q4. Short note: Transitive Dependency, Insertion Anomaly</summary>
+<p><b>Transitive Dependency:</b> X→Y এবং Y→Z হলে X→Z পরোক্ষভাবে হয়, যখন Y key নয় আর Y→X নেই। যেমন StudentID→HouseName→HouseColor। এটি 3NF ভাঙে এবং redundancy আনে।<br><b>Insertion Anomaly:</b> অন্য তথ্য ছাড়া কিছু তথ্য ঢুকানো যায় না (বা null লাগে)। যেমন in_dep-এ instructor ছাড়া নতুন department ঢুকানো।</p></details>
+
+<details><summary>Q5. R1(A..G), FD: AB→CD, BCD→E, DG→F, EF→A, G→B – সব Candidate Key</summary>
+<div class="w">স্লাইডের পাতায় (পৃ. ৬০) দেখা যাচ্ছে <b>BCD→E</b> (তোমার prompt-এ BCD→F লেখা ছিল)। আমি slide অনুযায়ী করেছি।</div>
+<p>G কোনো RHS-এ নেই ⇒ সব key-এ G; G→B তাই B লাগে না। AG⁺ = A,G,B → C,D → F,E ✔ সব। CDG⁺: B → E → F → A ✔। DEG⁺: B, F → A → C ✔। EFG⁺: B, A → C,D ✔। CG, DG, EG, FG ✘। <b>CK = AG, CDG, DEG, EFG</b>।<br>(যদি BCD→F হতো: CK = AEG, DEG, EFG।)</p></details>
+
+<details><summary>Q6. R1(A..G), FD: A→B, B→C, CD→E, E→F, AG→C, AC→D, F→G, AE→B – Minimal cover, Non-prime</summary>
+<p>A⁺ = ABCDEFG। AG→C-এ G extraneous ⇒ A→C। AC→D-এ C extraneous ⇒ A→D। AE→B-এ E extraneous ⇒ A→B (duplicate)। A→C redundant (A→B→C)। CD→E-এ C, D কোনোটাই বাদ যায় না (C⁺=C, D⁺=D)। <b>Minimal cover = {A→B, B→C, A→D, CD→E, E→F, F→G}</b>।<br><b>Non-prime:</b> A কোনো RHS-এ নেই ⇒ A key-তে থাকবে, A⁺ = সব ⇒ একমাত্র CK = A। Prime = A; <b>Non-prime = B, C, D, E, F, G</b>।</p></details>
+
+<details><summary>Q7. R(A..F), FD: A→C, B→DF, AB→E, D→F – CD→E ও AB→CE valid?</summary>
+<p><b>CD→E ✘:</b> CD⁺ = C, D, F (D→F)। E আসে না ⇒ invalid।<br><b>AB→CE ✔:</b> ১) AB→A (reflexivity); ২) A→C (given) ⇒ AB→C (transitivity); ৩) AB→E (given); ৪) AB→C, AB→E ⇒ AB→CE (union)।</p></details>
+
+<details><summary>Q8. R(P,Q,R,S,T,U), FD: P→SQR, Q→T, R→U, PR→U, S→Q – keys, minimal cover, normal form</summary>
+<p><b>Key:</b> P কোনো RHS-এ নেই; P⁺ = P,S,Q,R → T,U = সব ⇒ <b>CK = P</b>; Prime = P; Non-prime = Q,R,S,T,U।<br><b>Minimal cover:</b> ভাঙো: P→S, P→Q, P→R, Q→T, R→U, PR→U, S→Q। PR→U-এ P extraneous ⇒ R→U (duplicate)। P→Q redundant (P→S→Q)। <b>Fm = {P→S, P→R, S→Q, Q→T, R→U}</b> (= P→SR, …)।<br><b>Normal form:</b> Q→T: Q super key নয় ⇒ BCNF ✘, T non-prime ⇒ 3NF ✘ (transitive P→S→Q→T)। Key একটি attribute, partial dependency অসম্ভব ⇒ <b>2NF ✔। উত্তর: 2NF।</b></p></details>
+
+<h2 id="s12">12. Practice (Show Solution চাপো)</h2>
+<details><summary class="q">P1 (Easy). Mozart delete করায় Music department-এর তথ্যও গেল। কোন anomaly?</summary><p><b>Deletion anomaly।</b> কারণ একটি row মুছতে গিয়ে অন্য তথ্য (department) হারিয়েছে। Department আলাদা table-এ থাকলে এটা ঘটত না।</p></details>
+<details><summary class="q">P2 (Easy). এক ঘরে "Math, Physics" লেখা। কোন normal form ভাঙে? ঠিক করো।</summary><p>1NF ভাঙে (atomic নয়)। প্রতি subject-এর জন্য আলাদা row করো, তারপর key নতুন করে ঠিক করো (যেমন StudentID + Subject)।</p></details>
+<details><summary class="q">P3 (Medium). R(A,B,C,D), FD: A→B, B→C, C→D। কোন normal form?</summary><p>A⁺ = ABCD ⇒ CK = A, Prime = A। BCNF: B→C-তে B key নয় ✘। 3NF: B→C, C non-prime ✘ (transitive)। 2NF: key একক attribute, partial নেই ✔। <b>উত্তর: 2NF।</b></p></details>
+<details><summary class="q">P4 (Medium). R(A,B,C), FD: AB→C, C→A। CK ও normal form?</summary><p>AB⁺ = ABC ✔; CB⁺: A → ABC ✔। CK = AB, CB; Prime = A,B,C। C→A: C super key নয় ⇒ BCNF ✘; A prime ⇒ 3NF ✔। <b>উত্তর: 3NF, BCNF নয়।</b></p></details>
+<details><summary class="q">P5 (Exam). R(A,B,C,D,E), FD: A→B, AC→D, D→E। CK বের করো ও 3NF-এ ভাঙো।</summary><p>A, C কোনো RHS-এ নেই ⇒ সব key-এ আছে; AC⁺ = ACBDE ⇒ <b>CK = AC</b>। A→B: partial (A ⊂ AC, B non-prime) ⇒ ভাঙো R1(A,B)। বাকি R2(A,C,D,E): D→E transitive ⇒ R2(A,C,D), R3(D,E)। <b>ফল: R1(A,B), R2(A,C,D), R3(D,E)</b>, সব FD রক্ষিত।</p></details>
+<details><summary class="q">P6 (Exam). R(A,B,C,D), FD: AB→C, C→D, D→A। সব CK ও normal form?</summary><p>B কোনো RHS-এ নেই ⇒ সব key-এ B। AB⁺ = ABCD ✔; BC⁺: D → A ✔; BD⁺: A → C ✔। <b>CK = AB, BC, BD</b>, সব attribute prime। কোনো non-prime নেই ⇒ 2NF, 3NF ✔। BCNF: C→D-তে C super key নয় ✘। <b>উত্তর: 3NF, BCNF নয়।</b></p></details>
+
+<h2 id="s13">13. Quick Revision &amp; Self-test</h2>
+<div class="card"><h3>Cheat Sheet</h3>
+<ul><li><b>1NF:</b> atomic value, no repeating group।</li><li><b>2NF:</b> 1NF + no non-prime ← key-এর অংশ।</li><li><b>3NF:</b> 2NF + প্রতি FD-তে LHS super key অথবা RHS prime।</li><li><b>BCNF:</b> প্রতি non-trivial FD-তে LHS super key।</li><li>BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF।</li><li>RHS-এ না থাকা attribute সব key-এ থাকবে। X⁺ = সব ⇒ X super key।</li><li>Checklist: key → prime/non-prime → BCNF → 3NF → 2NF → 1NF।</li></ul></div>
+<div class="w"><b>সাধারণ ভুল:</b> (১) key বের না করেই FD check করা; (২) BCNF-এ "RHS prime" ছাড় ব্যবহার করা; (৩) partial dependency single-attribute key-তে খোঁজা; (৪) super key ও candidate key গুলিয়ে ফেলা; (৫) minimal cover-এ আগে RHS না ভেঙে LHS reduce করা; (৬) closure করার সময় FD বাদ পড়া।</div>
+<h3>Short Q&amp;A</h3>
+<p><b>Normalization কেন?</b> redundancy ও anomaly কমাতে। <b>Over-normalization-এর ক্ষতি?</b> বেশি join, ধীর query। <b>Super key কী?</b> যে set-এর closure সব attribute।</p>
+<h3>Self-test</h3>
+<p><b>True / False</b></p>
+<details><summary>১. BCNF-এ থাকা relation অবশ্যই 3NF-এ থাকে।</summary><p><b>সত্য।</b> BCNF, 3NF-এর চেয়ে কড়া।</p></details>
+<details><summary>২. Single-attribute key-এ partial dependency হতে পারে।</summary><p><b>মিথ্যা।</b> অংশ বলে কিছু নেই।</p></details>
+<details><summary>৩. 3NF-এ RHS prime হলে FD গ্রহণযোগ্য।</summary><p><b>সত্য।</b> (BCNF-এ নয়।)</p></details>
+<details><summary>৪. Candidate key সবসময় একটাই থাকে।</summary><p><b>মিথ্যা।</b> Q1-এ চারটি।</p></details>
+<p><b>MCQ</b></p>
+<details><summary>৫. Non-key attribute ← অন্য non-key attribute। কোনটি ভাঙে? (a) 1NF (b) 2NF (c) 3NF</summary><p><b>(c) 3NF।</b> এটাই transitive dependency।</p></details>
+<details><summary>৬. AB→C, C→A, key AB, CB। Relation কোনটি? (a) BCNF (b) 3NF (c) 2NF</summary><p><b>(b) 3NF।</b> C→A-তে A prime, কিন্তু C super key নয়।</p></details>
+<details><summary>৭. কোন anomaly-তে নতুন তথ্য যোগ করা যায় না? (a) Insertion (b) Deletion (c) Update</summary><p><b>(a) Insertion।</b></p></details>
+<p><b>One-word / Short</b></p>
+<details><summary>৮. Minimal super key-কে কী বলে?</summary><p><b>Candidate Key।</b></p></details>
+<details><summary>৯. X⁺ বের করা কীসের জন্য?</summary><p>X দিয়ে কোন attribute-গুলো নির্ধারিত হয় তা জানতে; X⁺ = সব হলে X super key।</p></details>
+<details><summary>১০. Decomposition-এ কোন দুটি জিনিস রক্ষা করা উচিত?</summary><p>Lossless join ও dependency preservation।</p></details>
+<p style="margin-top:40px;color:var(--mu)">— শেষ —</p>
+</main>
+<script>
+const r=document.documentElement,pb=document.getElementById('pb'),nv=document.getElementById('nv');
+addEventListener('scroll',()=>{const h=r.scrollHeight-innerHeight;pb.style.width=(h>0?scrollY/h*100:0)+'%'});
+document.getElementById('mb').onclick=()=>nv.classList.toggle('o');
+nv.onclick=e=>{if(e.target.tagName=='A')nv.classList.remove('o')};
+document.getElementById('th').onclick=()=>{const d=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);r.setAttribute('data-theme',d?'light':'dark')};
+</script></body></html>

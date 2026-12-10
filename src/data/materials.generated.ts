@@ -136,24 +136,6 @@ export const generatedCourses: CourseData[] = [
     ],
     "others": [
       {
-        "id": "ch 3.html",
-        "title": "Ch 3",
-        "filename": "ch 3.html",
-        "type": "HTML",
-        "extension": "html",
-        "url": "/materials/CSE%20302/Others/ch%203.html",
-        "sizeInBytes": 63849
-      },
-      {
-        "id": "Ch 4 Details Overview.html",
-        "title": "Ch 4 Details Overview",
-        "filename": "Ch 4 Details Overview.html",
-        "type": "HTML",
-        "extension": "html",
-        "url": "/materials/CSE%20302/Others/Ch%204%20Details%20Overview.html",
-        "sizeInBytes": 190609
-      },
-      {
         "id": "CH 6.html",
         "title": "CH 6",
         "filename": "CH 6.html",
@@ -181,6 +163,15 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 68166
       },
       {
+        "id": "ch 9.html",
+        "title": "Ch 9",
+        "filename": "ch 9.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/CSE%20302/Others/ch%209.html",
+        "sizeInBytes": 39957
+      },
+      {
         "id": "ch 10.html",
         "title": "Ch 10",
         "filename": "ch 10.html",
@@ -197,42 +188,6 @@ export const generatedCourses: CourseData[] = [
         "extension": "html",
         "url": "/materials/CSE%20302/Others/ch%2011.html",
         "sizeInBytes": 126168
-      },
-      {
-        "id": "LAB 1-2-3.html",
-        "title": "LAB 1 2 3",
-        "filename": "LAB 1-2-3.html",
-        "type": "HTML",
-        "extension": "html",
-        "url": "/materials/CSE%20302/Others/LAB%201-2-3.html",
-        "sizeInBytes": 76113
-      },
-      {
-        "id": "LAB 4.html",
-        "title": "LAB 4",
-        "filename": "LAB 4.html",
-        "type": "HTML",
-        "extension": "html",
-        "url": "/materials/CSE%20302/Others/LAB%204.html",
-        "sizeInBytes": 60173
-      },
-      {
-        "id": "lecture 1 to 4.html",
-        "title": "Lecture 1 To 4",
-        "filename": "lecture 1 to 4.html",
-        "type": "HTML",
-        "extension": "html",
-        "url": "/materials/CSE%20302/Others/lecture%201%20to%204.html",
-        "sizeInBytes": 56674
-      },
-      {
-        "id": "sql_exam_prep.html",
-        "title": "Sql Exam Prep",
-        "filename": "sql_exam_prep.html",
-        "type": "HTML",
-        "extension": "html",
-        "url": "/materials/CSE%20302/Others/sql_exam_prep.html",
-        "sizeInBytes": 44302
       }
     ]
   },
