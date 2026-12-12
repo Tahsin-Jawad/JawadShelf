@@ -421,22 +421,13 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 64047412
       },
       {
-        "id": "Week 2 Lecture 1_Environmental Sustainability Intro (updated) (1).pdf",
-        "title": "Week 2 Lecture 1 Environmental Sustainability Intro (updated) (1)",
-        "filename": "Week 2 Lecture 1_Environmental Sustainability Intro (updated) (1).pdf",
+        "id": "Development_and_Environment .pdf",
+        "title": "Development And Environment",
+        "filename": "Development_and_Environment .pdf",
         "type": "PDF",
         "extension": "pdf",
-        "url": "/materials/GEN%20203/Chapters/Week%202%20Lecture%201_Environmental%20Sustainability%20Intro%20(updated)%20(1).pdf",
-        "sizeInBytes": 3069274
-      },
-      {
-        "id": "Week 6 Environmental Pllution-compressed.pdf",
-        "title": "Week 6 Environmental Pllution Compressed",
-        "filename": "Week 6 Environmental Pllution-compressed.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/GEN%20203/Chapters/Week%206%20Environmental%20Pllution-compressed.pdf",
-        "sizeInBytes": 20473433
+        "url": "/materials/GEN%20203/Chapters/Development_and_Environment%20.pdf",
+        "sizeInBytes": 1344548
       }
     ],
     "others": [
@@ -457,6 +448,24 @@ export const generatedCourses: CourseData[] = [
         "extension": "html",
         "url": "/materials/GEN%20203/Others/development_and_environment_study_notes.html",
         "sizeInBytes": 137563
+      },
+      {
+        "id": "Final prep by Claude.html",
+        "title": "Final Prep By Claude",
+        "filename": "Final prep by Claude.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/GEN%20203/Others/Final%20prep%20by%20Claude.html",
+        "sizeInBytes": 53393
+      },
+      {
+        "id": "Final prep by Gemini.html",
+        "title": "Final Prep By Gemini",
+        "filename": "Final prep by Gemini.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/GEN%20203/Others/Final%20prep%20by%20Gemini.html",
+        "sizeInBytes": 149125
       },
       {
         "id": "week 6.html",

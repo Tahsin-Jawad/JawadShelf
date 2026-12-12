@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEN203 Final Exam Prep — Environment, Climate Change & Development</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Hind Siliguri (for crisp Bangla) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'system-ui', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'Inter', 'sans-serif']
+          },
+          colors: {
+            navy: {
+              950: '#070b1a',
+              900: '#0c1229',
+              800: '#131b3a',
+              700: '#1b254f'
+            },
+            plum: {
+              900: '#1e1338',
+              800: '#2b1b4f',
+              700: '#3c266e'
+            },
+            electric: {
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for dark academic theme */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0c1229; }
+    ::-webkit-scrollbar-thumb { background: #2b1b4f; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+    body {
+      background: radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.10), transparent 35%),
+                  radial-gradient(circle at 88% 20%, rgba(139, 92, 246, 0.12), transparent 40%),
+                  #070b1a;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(19, 27, 58, 0.88), rgba(30, 19, 56, 0.72));
+      border: 1px solid rgba(96, 165, 250, 0.18);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.18));
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #f8fafc;
+    }
+
+    .bangla-text {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      line-height: 1.75;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blue-500/30 selection:text-blue-200">
+  <!-- App Shell -->
+  <div class="flex flex-col lg:flex-row min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 py-3 bg-navy-900/95 border-b border-blue-500/20 backdrop-blur">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-white text-sm">G</div>
+        <div>
+          <h1 class="text-sm font-bold text-white leading-tight">GEN203 Final Prep</h1>
+          <p class="text-[11px] text-blue-300/80">35 Marks Exam Hub</p>
+        </div>
+      </div>
+      <button id="mobileMenuBtn" class="p-2 rounded-lg bg-navy-800 border border-blue-500/25 text-slate-200" aria-label="Toggle menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="hidden lg:flex flex-col w-full lg:w-72 shrink-0 bg-navy-900/95 border-r border-blue-500/15 lg:sticky lg:top-0 lg:h-screen z-30">
+      <div class="p-5 border-b border-blue-500/15 hidden lg:block">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center font-extrabold text-white shadow-lg shadow-blue-500/20">G</div>
+          <div>
+            <h1 class="text-base font-extrabold text-white tracking-tight">GEN203 Final Prep</h1>
+            <p class="text-xs text-blue-300/80">Final Exam • 35 Marks</p>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+            <span>Overall Progress</span>
+            <span id="sidebarProgressText" class="font-semibold text-blue-300">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-navy-950 overflow-hidden border border-blue-500/15">
+            <div id="sidebarProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-violet-500 transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="p-4 border-b border-blue-500/10">
+        <div class="relative">
+          <input id="globalSearchInput" type="text" placeholder="Search topic, term, question..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-navy-950/90 border border-blue-500/20 text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-400" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        </div>
+        <div id="searchResultsBox" class="hidden mt-2 max-h-60 overflow-y-auto rounded-xl bg-navy-950 border border-blue-500/25 divide-y divide-slate-800"></div>
+      </div>
+
+      <!-- Main Navigation Links -->
+      <nav class="p-3 space-y-1.5 flex-1 overflow-y-auto">
+        <button data-section="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 border border-transparent hover:bg-navy-800/80 transition text-left">
+          <span class="w-2 h-2 rounded-full bg-blue-400"></span> Dashboard
+        </button>
+        <button data-section="chapter1" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 border border-transparent hover:bg-navy-800/80 transition text-left">
+          <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Full Ch. 1: Climate</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">PDF 1</span>
+        </button>
+        <button data-section="chapter2" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 border border-transparent hover:bg-navy-800/80 transition text-left">
+          <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-teal-400"></span> Full Ch. 2: Dev & Env</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300">PDF 2</span>
+        </button>
+        <div class="pt-2 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Exam Priority Layer</div>
+        <button data-section="partA" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 border border-transparent hover:bg-navy-800/80 transition text-left">
+          <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-cyan-400"></span> Climate Change</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-navy-950 text-cyan-300">7</span>
+        </button>
+        <button data-section="partB" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 border border-transparent hover:bg-navy-800/80 transition text-left">
+          <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Dev & Environment</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-navy-950 text-emerald-300">8</span>
+        </button>
+        <button data-section="partC" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 border border-transparent hover:bg-navy-800/80 transition text-left">
+          <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Political Power</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">★ Hot</span>
+        </button>
+        <button data-section="qbank" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 border border-transparent hover:bg-navy-800/80 transition text-left">
+          <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-violet-400"></span> Exam Question Bank</span>
+          <span id="qbankCountBadge" class="text-[11px] px-1.5 py-0.5 rounded bg-navy-950 text-violet-300">0</span>
+        </button>
+        <button data-section="practice" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 border border-transparent hover:bg-navy-800/80 transition text-left">
+          <span class="w-2 h-2 rounded-full bg-rose-400"></span> Revision & Practice
+        </button>
+      </nav>
+
+      <!-- Bottom Quick Action -->
+      <div class="p-4 border-t border-blue-500/15 space-y-2">
+        <button id="continueLearningBtn" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/20 transition">
+          Continue Learning →
+        </button>
+        <button id="resetProgressBtn" class="w-full py-1.5 px-3 rounded-xl bg-navy-950/80 border border-rose-500/25 hover:bg-rose-500/15 text-rose-300 text-xs font-medium transition">
+          Reset Saved Progress
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+      <!-- Dynamic Section Container -->
+      <div id="appContent" class="fade-in"></div>
+    </main>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No browser confirm/alert) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl p-6 max-w-sm w-full shadow-2xl border border-rose-500/30">
+      <h3 class="text-lg font-bold text-white mb-2">Reset All Study Progress?</h3>
+      <p class="text-sm text-slate-300 mb-5">This will clear your completed topics, practice self-assessments, and last studied topic from this browser.</p>
+      <div class="flex justify-end gap-3">
+        <button id="cancelResetBtn" class="px-4 py-2 rounded-xl bg-navy-800 text-slate-200 text-sm hover:bg-navy-700 transition">Cancel</button>
+        <button id="confirmResetBtn" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-500 transition">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-navy-800 border border-blue-400/40 text-sm text-blue-100 shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // DATA LAYER: COMPLETE GEN203 SYLLABUS (16 Topics: Part A, B, C)
+    // Primary Sources: Climate Change Basic Lecture (56p), Development & Environment (18p), Teacher's Notes
+    // =========================================================================
+
+    const DIAGRAMS = {
+      greenhouse: `
+        <svg viewBox="0 0 680 280" class="w-full h-auto rounded-xl bg-navy-950/90 border border-blue-500/20">
+          <!-- Sun -->
+          <circle cx="90" cy="70" r="34" fill="#f59e0b" />
+          <text x="90" y="75" text-anchor="middle" fill="#070b1a" font-size="13" font-weight="700">SUN</text>
+          <!-- Atmosphere Layer -->
+          <path d="M 0 135 Q 340 85 680 135 L 680 280 L 0 280 Z" fill="rgba(59,130,246,0.12)" stroke="#60a5fa" stroke-dasharray="6,4" stroke-width="2"/>
+          <text x="530" y="135" fill="#93c5fd" font-size="12" font-weight="600">Atmosphere (GHG Blanket)</text>
+          <!-- Earth Surface -->
+          <rect x="0" y="232" width="680" height="48" fill="#1e3a5f" />
+          <path d="M 0 232 Q 170 218 340 232 T 680 232 L 680 280 L 0 280 Z" fill="#14532d" opacity="0.6"/>
+          <text x="340" y="262" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">EARTH'S SURFACE</text>
+          <!-- Short-wave incoming -->
+          <line x1="125" y1="88" x2="260" y2="225" stroke="#fbbf24" stroke-width="3.5" marker-end="url(#arrowYellow)"/>
+          <text x="155" y="165" fill="#fcd34d" font-size="11" font-weight="600">Short-wave solar radiation</text>
+          <!-- Long-wave outgoing -->
+          <line x1="310" y1="228" x2="310" y2="62" stroke="#f87171" stroke-width="3" stroke-dasharray="5,3" marker-end="url(#arrowRed)"/>
+          <text x="320" y="78" fill="#fca5a5" font-size="11" font-weight="600">Some heat escapes</text>
+          <!-- Re-radiated trapped heat -->
+          <circle cx="420" cy="145" r="24" fill="rgba(167,139,250,0.3)" stroke="#a78bfa" stroke-width="2"/>
+          <text x="420" y="143" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">CO₂ CH₄</text>
+          <text x="420" y="155" text-anchor="middle" fill="#e9d5ff" font-size="10" font-weight="700">N₂O</text>
+          <line x1="360" y1="228" x2="405" y2="168" stroke="#f87171" stroke-width="3" marker-end="url(#arrowRed)"/>
+          <line x1="430" y1="168" x2="475" y2="225" stroke="#fb7185" stroke-width="3" marker-end="url(#arrowRed)"/>
+          <text x="468" y="196" fill="#fda4af" font-size="11" font-weight="600">Trapped & re-radiated</text>
+          <defs>
+            <marker id="arrowYellow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#fbbf24"/></marker>
+            <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f87171"/></marker>
+          </defs>
+        </svg>
+      `,
+      bucket: `
+        <svg viewBox="0 0 640 240" class="w-full h-auto rounded-xl bg-navy-950/90 border border-blue-500/20">
+          <!-- Faucet (Human Emissions) -->
+          <rect x="210" y="18" width="120" height="22" rx="6" fill="#475569"/>
+          <text x="270" y="33" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Fossil Fuels + Industry</text>
+          <line x1="330" y1="30" x2="330" y2="85" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/>
+          <text x="435" y="54" fill="#fca5a5" font-size="12" font-weight="700">INFLOW: Human CO₂ (Fast)</text>
+          <!-- Bucket (Atmosphere) -->
+          <path d="M 240 90 L 420 90 L 400 205 L 260 205 Z" fill="rgba(59,130,246,0.18)" stroke="#60a5fa" stroke-width="3"/>
+          <path d="M 250 135 L 410 135 L 400 205 L 260 205 Z" fill="rgba(239,68,68,0.35)"/>
+          <text x="330" y="172" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">ATMOSPHERE CO₂</text>
+          <text x="330" y="188" text-anchor="middle" fill="#fecaca" font-size="11">Level rising = Warming</text>
+          <!-- Drain (Carbon Sinks) -->
+          <line x1="330" y1="205" x2="330" y2="230" stroke="#22c55e" stroke-width="6"/>
+          <text x="445" y="216" fill="#86efac" font-size="11" font-weight="700">OUTFLOW: Carbon Sinks (Slow)</text>
+          <text x="115" y="148" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="600">1. Oceans (Largest Sink)</text>
+          <text x="115" y="168" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">2. Forests (2nd Largest)</text>
+          <text x="115" y="188" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600">3. Soils</text>
+        </svg>
+      `,
+      layers: `
+        <svg viewBox="0 0 680 250" class="w-full h-auto rounded-xl bg-navy-950/90 border border-blue-500/20">
+          <!-- Cause -->
+          <rect x="20" y="75" width="150" height="90" rx="12" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="2"/>
+          <text x="95" y="108" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">CAUSE</text>
+          <text x="95" y="128" text-anchor="middle" fill="#e2e8f0" font-size="11">Extra GHGs →</text>
+          <text x="95" y="145" text-anchor="middle" fill="#e2e8f0" font-size="11">Global Temp ↑↑</text>
+          <line x1="170" y1="120" x2="210" y2="120" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrB)"/>
+          <!-- 1st Layer -->
+          <rect x="215" y="45" width="205" height="150" rx="12" fill="rgba(59,130,246,0.18)" stroke="#3b82f6" stroke-width="2"/>
+          <text x="317" y="72" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700">1st LAYER IMPACT (★★★★★)</text>
+          <text x="317" y="98" text-anchor="middle" fill="#f1f5f9" font-size="11">• Higher disaster frequency</text>
+          <text x="317" y="120" text-anchor="middle" fill="#f1f5f9" font-size="11">• Greater intensity/magnitude</text>
+          <text x="317" y="142" text-anchor="middle" fill="#f1f5f9" font-size="11">• Stronger storms/cyclones</text>
+          <text x="317" y="164" text-anchor="middle" fill="#f1f5f9" font-size="11">• Shifting flooding patterns</text>
+          <line x1="420" y1="120" x2="460" y2="120" stroke="#f87171" stroke-width="3" marker-end="url(#arrR)"/>
+          <!-- 2nd Layer -->
+          <rect x="465" y="45" width="195" height="150" rx="12" fill="rgba(239,68,68,0.16)" stroke="#ef4444" stroke-width="2"/>
+          <text x="562" y="72" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">2nd LAYER IMPACT</text>
+          <text x="562" y="98" text-anchor="middle" fill="#f1f5f9" font-size="11">• Loss of GDP</text>
+          <text x="562" y="120" text-anchor="middle" fill="#f1f5f9" font-size="11">• Loss of livelihood</text>
+          <text x="562" y="142" text-anchor="middle" fill="#f1f5f9" font-size="11">• Infrastructure damage</text>
+          <text x="562" y="164" text-anchor="middle" fill="#f1f5f9" font-size="11">• Injury, death & disease</text>
+          <defs>
+            <marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#60a5fa"/></marker>
+            <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f87171"/></marker>
+          </defs>
+        </svg>
+      `,
+      ekc: `
+        <svg viewBox="0 0 680 300" class="w-full h-auto rounded-xl bg-navy-950/90 border border-blue-500/20">
+          <!-- Axes -->
+          <line x1="70" y1="250" x2="620" y2="250" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="70" y1="250" x2="70" y2="35" stroke="#94a3b8" stroke-width="2.5"/>
+          <text x="615" y="275" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="700">GDP per capita (Economic Growth) →</text>
+          <text x="26" y="145" text-anchor="middle" transform="rotate(-90 26 145)" fill="#cbd5e1" font-size="12" font-weight="700">Environmental Degradation ↑</text>
+          <!-- Zones -->
+          <line x1="250" y1="45" x2="250" y2="250" stroke="#475569" stroke-dasharray="5,5"/>
+          <line x1="440" y1="45" x2="440" y2="250" stroke="#475569" stroke-dasharray="5,5"/>
+          <text x="160" y="65" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700">Pre-industrial</text>
+          <text x="345" y="65" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">Industrial (Turning Point)</text>
+          <text x="530" y="65" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700">Post-industrial</text>
+          <!-- Inverted U Curve -->
+          <path d="M 90 238 Q 345 -50 600 238" fill="none" stroke="url(#ekcGrad)" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Turning point dot -->
+          <circle cx="345" cy="94" r="7" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+          <text x="345" y="122" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">Turning Point</text>
+          <text x="180" y="175" fill="#fca5a5" font-size="11" font-weight="600">Pollution rises ↗</text>
+          <text x="485" y="175" fill="#86efac" font-size="11" font-weight="600">↘ Pollution falls</text>
+          <defs>
+            <linearGradient id="ekcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f87171"/>
+              <stop offset="50%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      `,
+      decoupling: `
+        <svg viewBox="0 0 660 260" class="w-full h-auto rounded-xl bg-navy-950/90 border border-blue-500/20">
+          <line x1="70" y1="215" x2="600" y2="215" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="70" y1="215" x2="70" y2="30" stroke="#94a3b8" stroke-width="2"/>
+          <text x="335" y="242" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">Time →</text>
+          <!-- GDP line going up -->
+          <path d="M 90 190 Q 250 155 580 55" fill="none" stroke="#3b82f6" stroke-width="4"/>
+          <text x="480" y="65" fill="#60a5fa" font-size="12" font-weight="700">GDP / Development Gains ↑</text>
+          <!-- Pollution Relative Decoupling -->
+          <path d="M 90 190 Q 280 170 580 120" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6,4"/>
+          <text x="420" y="114" fill="#fde68a" font-size="11" font-weight="600">Relative Decoupling (slower rise)</text>
+          <!-- Pollution Absolute Decoupling -->
+          <path d="M 90 190 Q 220 140 580 195" fill="none" stroke="#22c55e" stroke-width="4"/>
+          <text x="415" y="198" fill="#86efac" font-size="11" font-weight="700">Absolute Decoupling (Pollution ↓)</text>
+        </svg>
+      `,
+      twoway: `
+        <svg viewBox="0 0 660 220" class="w-full h-auto rounded-xl bg-navy-950/90 border border-blue-500/20">
+          <rect x="30" y="40" width="220" height="140" rx="14" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="2"/>
+          <text x="140" y="68" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">Development Activities</text>
+          <text x="140" y="94" text-anchor="middle" fill="#e2e8f0" font-size="11.5">• Industry & Manufacturing</text>
+          <text x="140" y="114" text-anchor="middle" fill="#e2e8f0" font-size="11.5">• Transport & Urbanization</text>
+          <text x="140" y="134" text-anchor="middle" fill="#e2e8f0" font-size="11.5">• Agriculture & Energy Use</text>
+          <!-- Coupled double arrow -->
+          <path d="M 265 95 L 395 95" stroke="#60a5fa" stroke-width="3" marker-end="url(#ar2)"/>
+          <path d="M 395 128 L 265 128" stroke="#f87171" stroke-width="3" marker-end="url(#ar3)"/>
+          <text x="330" y="84" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700">Causes damage</text>
+          <text x="330" y="148" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">Feedback loop</text>
+          <rect x="410" y="40" width="220" height="140" rx="14" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="2"/>
+          <text x="520" y="68" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="700">Environmental Impacts</text>
+          <text x="520" y="94" text-anchor="middle" fill="#e2e8f0" font-size="11.5">• Emissions & Pollution</text>
+          <text x="520" y="114" text-anchor="middle" fill="#e2e8f0" font-size="11.5">• Resource Depletion</text>
+          <text x="520" y="134" text-anchor="middle" fill="#e2e8f0" font-size="11.5">• Biodiversity Loss</text>
+          <text x="520" y="154" text-anchor="middle" fill="#e2e8f0" font-size="11.5">• Health Risks</text>
+          <defs>
+            <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#60a5fa"/></marker>
+            <marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#f87171"/></marker>
+          </defs>
+        </svg>
+      `
+    };
+
+    const TOPICS = [
+      // ===================== PART A: CLIMATE CHANGE =====================
+      {
+        id: 'a1',
+        part: 'partA',
+        partLabel: 'Part A: Climate Change',
+        title: 'Foundations of Climate Change & Greenhouse Effect',
+        stars: 3,
+        slideRef: 'Climate Change PDF, pp. 4–15',
+        bangla: `ভাবো তুমি একদিন সকালে বের হয়ে দেখলে রোদ, আর বিকেলে হঠাৎ বৃষ্টি—এটাকে বলে <b>Weather (আবহাওয়া)</b>। মানে আজকের বা এই সপ্তাহের তাপমাত্রা, বাতাস, বৃষ্টিপাত আর আর্দ্রতা (Humidity)। কিন্তু যদি বলো "গত ৩০ বছরে বাংলাদেশের গরমকাল আগের চেয়ে অনেক বেশি গরম হয়ে গেছে"—এটাই হলো <b>Climate (জলবায়ু)</b>। স্যার ক্লাসে দারুণ একটা উদাহরণ দিয়েছেন: Weather হলো একটা ক্লাস টেস্টের নম্বর, আর Climate হলো তোমার পুরো সেমিস্টারের CGPA ট্রেন্ড!<br><br>
+        এখন প্রশ্ন হলো <b>পৃথিবী গরম হয় কীভাবে?</b> সূর্য থেকে আলো আসে <b>Short-wave solar radiation</b> হিসেবে। পৃথিবী সেটা শোষণ করে গরম হয়, তারপর সেই তাপ <b>Long-wave heat radiation</b> হিসেবে মহাকাশে ফেরত পাঠাতে চায়। কিন্তু বায়ুমণ্ডলে থাকা কিছু গ্যাস—যেমন CO₂, CH₄ (মিথেন), N₂O—একটা পাতলা কম্বলের মতো কাজ করে কিছু তাপ আটকে রাখে। এটাই <b>Natural Greenhouse Effect</b>। এটা না থাকলে পৃথিবী বরফ হয়ে যেত! কিন্তু মানুষ কয়লা, তেল, গ্যাস পুড়িয়ে অতিরিক্ত গ্যাস বাতাসে ছাড়ছে। মানে পাতলা কম্বলের বদলে দশটা মোটা কম্বল জড়িয়ে ফেলা—এটাই <b>Enhanced Greenhouse Effect</b>, যার কারণে পৃথিবী অতিরিক্ত গরম হচ্ছে।<br><br>
+        <b>CO₂ Bucket Analogy (★★★):</b> ভাবো একটা বালতিতে (বায়ুমণ্ডল) কল দিয়ে পানি (মানুষের CO₂) পড়ছে খুব দ্রুত, কিন্তু নিচের ছোট্ট ছিদ্র দিয়ে (Carbon Sinks) পানি বের হচ্ছে খুব ধীরে। এই ছিদ্র বা <b>Carbon Sink</b>গুলোর মধ্যে <b>মহাসাগর (Oceans) সবচেয়ে বড়</b>, আর <b>বনভূমি (Forests) দ্বিতীয় বৃহত্তম</b>। যেহেতু পানি ঢোকার গতি বের হওয়ার চেয়ে বেশি, তাই বালতিতে CO₂ জমে যাচ্ছে। এছাড়া <b>Feedback Loop</b> (যেমন বরফ গলে গেলে সাদা বরফের বদলে গাঢ় সাগর বেশি রোদ টেনে নেয়) এই গরম হওয়াকে আরও বাড়িয়ে দেয়। আর <b>IPCC</b> বলেছে—মানুষের কারণে গত ২০০০ বছরে পৃথিবী এত দ্রুত কখনো গরম হয়নি। হিমালয়ে বরফ গলে তৈরি হওয়া হ্রদ ফেটে যে বন্যা হয় (<b>GLOF</b> — Glacial Lake Outburst Flood), তাও এই উষ্ণায়নের ফল (হিমালয়ে প্রায় ৪০% বৃদ্ধি)।`,
+        terms: [
+          { term: 'Weather vs Climate', meaning: 'Weather হলো স্বল্পমেয়াদী অবস্থা, Climate হলো দীর্ঘমেয়াদী (৩০+ বছর) গড় প্যাটার্ন।', def: 'Weather refers to short-term atmospheric conditions, while climate is the long-term average pattern over 30 years or more.' },
+          { term: 'Greenhouse Effect', meaning: 'বায়ুমণ্ডলের কিছু গ্যাস তাপ আটকে রেখে পৃথিবীকে উষ্ণ রাখে।', def: 'A process where greenhouse gases absorb and re-emit outgoing long-wave heat, slowing its escape to space.' },
+          { term: 'Carbon Sink', meaning: 'যা বাতাস থেকে CO₂ শোষণ করে জমা রাখে (সাগর ১ম, বন ২য়)।', def: 'Natural reservoirs such as oceans, forests, and soils that absorb and store more carbon dioxide than they release.' },
+          { term: 'GLOF', meaning: 'হিমালয়ের হিমবাহ গলে তৈরি হ্রদ হঠাৎ ফেটে ভয়াবহ বন্যা।', def: 'Glacial Lake Outburst Flood—a sudden flood caused by the breach of a dam containing a glacial lake.' }
+        ],
+        diagram: 'greenhouse',
+        diagramNote: 'Draw incoming Short-wave arrows from the Sun, outgoing Long-wave arrows from Earth, and a GHG blanket trapping/re-radiating heat. Also practice the CO₂ Bucket diagram below.',
+        extraDiagram: 'bucket',
+        quickRev: 'Weather (today) vs Climate (30+ yrs) • Natural GHG = good blanket, Enhanced GHG = too many blankets • Bucket Analogy: fast inflow vs slow outflow • Sinks: Ocean (#1), Forest (#2), Soil (#3).',
+        questions: [
+          {
+            type: 'Combined', marks: 5, stars: 3,
+            q: '(a) Distinguish between weather and climate with an example. (2)\n(b) Explain the greenhouse effect step by step. (3)',
+            a: '<b>(a) Weather vs Climate (2 Marks):</b><br>• <b>Weather</b> is the short-term condition of the atmosphere (today or this week), including temperature, rainfall, wind, and humidity. <i>Example:</i> "Dhaka was hot and rainy today."<br>• <b>Climate</b> is the long-term average weather pattern of a place, usually measured over 30 years or more. <i>Example:</i> "Summers in Bangladesh are becoming hotter over decades."<br><br><b>(b) Step-by-Step Greenhouse Effect (3 Marks):</b><br>1. Incoming <b>short-wave solar radiation</b> enters Earth’s atmosphere.<br>2. Earth’s surface absorbs this energy and warms up.<br>3. Earth radiates heat back upward as <b>long-wave heat radiation</b>.<br>4. Greenhouse gases (CO₂, CH₄, N₂O) trap some of this heat and re-emit it, slowing down its escape to space.<br>5. Because human activities add extra GHGs, more heat is trapped, causing global warming.'
+          },
+          {
+            type: 'Explanation', marks: 5, stars: 3,
+            q: 'Explain the "CO₂ bucket analogy" and the role of major carbon sinks.',
+            a: '• In the <b>CO₂ bucket analogy</b>, the atmosphere is like a bucket, human CO₂ emissions (from fossil fuels, industry, deforestation) are the <b>inflow</b> from a tap, and natural carbon sinks are the <b>outflow</b> drain.<br>• Because human emissions enter the atmosphere much faster than sinks can remove them, the CO₂ level keeps rising—causing the planet to warm.<br>• <b>Major Carbon Sinks:</b><br>  1. <b>Oceans</b> (largest carbon sink — absorbs huge amounts of CO₂).<br>  2. <b>Forests</b> (second-largest sink — though deforestation can turn them into carbon sources).<br>  3. <b>Soils</b> (store massive amounts of organic carbon).'
+          }
+        ]
+      },
+      {
+        id: 'a2',
+        part: 'partA',
+        partLabel: 'Part A: Climate Change',
+        title: 'Evidence of Climate Change',
+        stars: 3,
+        slideRef: 'Climate Change PDF, pp. 27–34',
+        bangla: `কেউ যদি তোমাকে বলে "জলবায়ু পরিবর্তন তো গুজব, এটা তো প্রকৃতির নিয়ম"—তাহলে তুমি তাকে কী প্রমাণ দেখাবে? আমাদের লেকচারে (এবং IPCC/Copernicus ডেটায়) একদম পরিষ্কার বৈজ্ঞানিক প্রমাণ দেওয়া আছে:<br><br>
+        ১. <b>গড় তাপমাত্রা বৃদ্ধি:</b> প্রাক-শিল্প যুগের (১৮৫০-১৯০০) তুলনায় ২০২৫ সালে পৃথিবীর তাপমাত্রা প্রায় <b>1.39°C</b> বেড়েছে, যার মধ্যে <b>মানুষের অবদান 1.37°C</b> (ক্লাসের নোটে সহজ করে বলা হয়েছে: Human ≈ 1.3°C vs Nature ≈ 0.2°C)। অর্থাৎ প্রায় পুরো উষ্ণায়নটাই মানুষের তৈরি!<br>
+        ২. <b>রেকর্ড ভাঙা গরম:</b> ২০২৪ সাল ছিল ইতিহাসের সবচেয়ে উষ্ণ বছর (প্রথমবার 1.5°C অতিক্রম করে)। প্রতিদিনই কোথাও না কোথাও তাপমাত্রার রেকর্ড ভাঙছে।<br>
+        ৩. <b>সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি (Sea-level rise):</b> ১৯০১ থেকে ২০২৫ পর্যন্ত সমুদ্রপৃষ্ঠ প্রায় <b>22.96 cm</b> বেড়েছে, কারণ গরম হয়ে পানি প্রসারিত হচ্ছে (thermal expansion) এবং হিমবাহ/বরফ গলছে।<br>
+        ৪. <b>Marine Heatwaves (সামুদ্রিক তাপপ্রবাহ):</b> সাগরের পানিও অতিরিক্ত গরম হচ্ছে (২০১৬–২০২৫ গড়ে বছরে <b>58 দিন</b>, যা আগে ছিল ৩৬ দিন)। এতে প্রবাল ও মাছের ক্ষতি হয়।<br>
+        ৫. <b>চরম আবহাওয়া (Extreme Weather):</b> বিশ্বজুড়ে প্রায় ১০০০টি গবেষণার মধ্যে ৭৪৩টিতেই দেখা গেছে যে জলবায়ু পরিবর্তনের কারণে বন্যা, খরা ও ঘূর্ণিঝড় আরও তীব্র হয়েছে।`,
+        terms: [
+          { term: 'Anthropogenic Warming', meaning: 'মানুষের কর্মকাণ্ডের কারণে সৃষ্ট উষ্ণতা।', def: 'Global warming caused directly by human activities such as burning fossil fuels and deforestation.' },
+          { term: 'Marine Heatwave', meaning: 'সমুদ্রের পানির তাপমাত্রা দীর্ঘ সময় অস্বাভাবিকভাবে বেশি থাকা।', def: 'Prolonged periods of abnormally warm ocean temperatures that harm marine ecosystems and fisheries.' },
+          { term: 'Thermal Expansion', meaning: 'তাপ পেলে পানির আয়তন বেড়ে যাওয়া (সমুদ্রপৃষ্ঠ বৃদ্ধির কারণ)।', def: 'The expansion of seawater as it warms, which is a major driver of global sea-level rise.' }
+        ],
+        quickRev: 'Temp rise: Human ~1.3°C (Copernicus: 1.37°C) vs Nature ~0.2°C • 2024 warmest year (>1.5°C) • Sea level +22.96 cm since 1901 • Marine heatwaves: 58 days/yr.',
+        questions: [
+          {
+            type: 'Explanation', marks: 5, stars: 3,
+            q: 'Present five key scientific evidences that prove climate change is happening.',
+            a: 'Scientists use multiple physical indicators to prove climate change:<br>1. <b>Rising Average Global Temperature:</b> Observed warming reached <b>1.39°C</b> in 2025 above pre-industrial levels, with <b>human-induced warming accounting for 1.37°C</b> (roughly 1.3°C human vs 0.2°C natural in lecture summary).<br>2. <b>Breaking Temperature Records:</b> 2024 was the warmest year on record and the first to exceed 1.5°C, with daily heat records broken globally.<br>3. <b>Rising Sea Levels:</b> Global mean sea level rose <b>22.96 cm</b> between 1901 and 2025 due to thermal expansion of oceans and melting glaciers.<br>4. <b>Marine Heatwaves:</b> Average marine heatwave days rose from 36 days/year (AR6) to <b>58 days/year</b> (2016–2025), damaging marine life.<br>5. <b>Extreme Weather & Melting Ice:</b> More frequent flash floods, droughts, heatwaves, and melting Himalayan glaciers (leading to GLOFs).'
+          }
+        ]
+      },
+      {
+        id: 'a3',
+        part: 'partA',
+        partLabel: 'Part A: Climate Change',
+        title: 'Greenhouse Gases & Emission Sources by Sector',
+        stars: 3,
+        slideRef: 'Climate Change PDF, pp. 16–25',
+        bangla: `কোন কোন গ্যাস পৃথিবীকে গরম করে? প্রধান ৪টি গ্যাস মনে রাখবে:<br>
+        • <b>CO₂ (Carbon Dioxide):</b> সবচেয়ে বড় ভিলেন! কয়লা, তেল, গ্যাস পোড়ানো, সিমেন্ট তৈরি ও বন কাটা থেকে আসে। বাতাসে শত শত বছর (প্রায় ৫০০ বছর!) টিকে থাকে।<br>
+        • <b>CH₄ (Methane):</b> পরিমাণে কম কিন্তু অনেক শক্তিশালী (তবে কম সময় থাকে)। গবাদিপশু (livestock), ধানক্ষেত (জমে থাকা পানিতে অক্সিজেনহীন পচন), ও বর্জ্য (landfills) থেকে আসে।<br>
+        • <b>N₂O (Nitrous Oxide):</b> কৃষি সার (fertilizer) ও কিছু শিল্প থেকে আসে।<br>
+        • <b>F-gases:</b> এসি/ফ্রিজ ও শিল্পে ব্যবহৃত হয়।<br><br>
+        <b>কোন সেক্টর বেশি গ্যাস ছড়ায়?</b> বিশ্বব্যাপী সবচেয়ে বড় উৎস হলো <b>Energy সেক্টর (73.2%)</b>—যেখানে বিদ্যুৎ, শিল্পে জ্বালানি ও পরিবহন (Transport 16.2%) আছে। এরপর <b>Agriculture, Forestry & Land Use (18.4%)</b>। মজার ব্যাপার হলো, <b>বাংলাদেশে</b> কৃষি (Agriculture) সবচেয়ে বড় উৎস (৯০.৬ মিলিয়ন টন), তারপর বিদ্যুৎ ও তাপ (৫৯.২ মিলিয়ন টন)।<br><br>
+        <b>একটি ব্যতিক্রম দেশ — Bhutan:</b> ভুটান হলো পৃথিবীর একমাত্র <b>Carbon-negative</b> দেশ! অর্থাৎ তারা যতটা CO₂ ছড়ায়, তাদের বিশাল বনভূমি তার চেয়ে অনেক বেশি CO₂ শোষণ করে নেয়।`,
+        terms: [
+          { term: 'CO₂eq (CO₂ equivalent)', meaning: 'সব গ্রিনহাউস গ্যাসকে CO₂-এর সমান উষ্ণায়ন ক্ষমতায় হিসাব করা।', def: 'A standard metric that weights each greenhouse gas by its Global Warming Potential (GWP) relative to CO₂.' },
+          { term: 'Carbon-negative', meaning: 'যে দেশ নিঃসরণের চেয়ে বেশি কার্বন শোষণ করে (যেমন ভুটান)।', def: 'Removing more carbon dioxide from the atmosphere than is emitted, as achieved by Bhutan.' }
+        ],
+        quickRev: 'Gases: CO₂ (fossil fuels, ~500 yrs), CH₄ (rice, livestock, waste), N₂O (fertilizer), F-gases (cooling) • Global top sector: Energy (73.2%) • Exception: Bhutan (carbon-negative).',
+        questions: [
+          {
+            type: 'Combined', marks: 5, stars: 3,
+            q: '(a) Name three major greenhouse gases and one human source for each. (3)\n(b) Why is Bhutan considered an exception in global emissions? (2)',
+            a: '<b>(a) Three Major GHGs & Sources (3 Marks):</b><br>1. <b>Carbon Dioxide (CO₂):</b> Burning fossil fuels (coal, oil, gas), cement production, and deforestation.<br>2. <b>Methane (CH₄):</b> Rice cultivation (waterlogged fields), livestock digestion/manure, and landfills.<br>3. <b>Nitrous Oxide (N₂O):</b> Agricultural fertilizers, manure, and industrial processes.<br><br><b>(b) Bhutan as an Exception (2 Marks):</b><br>Bhutan is known as the world’s only <b>carbon-negative country</b>. Due to its extensive forest cover and clean hydropower, it absorbs more carbon dioxide from the atmosphere than it emits.'
+          }
+        ]
+      },
+      {
+        id: 'a4',
+        part: 'partA',
+        partLabel: 'Part A: Climate Change',
+        title: 'Developed vs Developing Countries & Global Inequality',
+        stars: 3,
+        slideRef: 'Climate Change PDF, pp. 35–38',
+        bangla: `জলবায়ু পরিবর্তনের সবচেয়ে বড় অবিচার হলো: <b>যারা সমস্যাটা তৈরি করেছে, তারা কম ভোগে; আর যারা প্রায় কিছুই করেনি, তারা সবচেয়ে বেশি ভোগে!</b><br><br>
+        বিশ্বব্যাংকের হিসাব অনুযায়ী দেশগুলোকে ৪ ভাগে ভাগ করা হয়: <b>LIC/LDC</b> (নিম্ন-আয়ের দেশ, যেমন ৩৯টি LDC), <b>LMIC</b> (নিম্ন-মধ্যম আয়, যেমন বাংলাদেশ), <b>UMIC</b> (উচ্চ-মধ্যম আয়), এবং <b>HIC</b> (উচ্চ-আয়ের ধনী দেশ)।<br>
+        লেকচারের ডেটা দেখো: <b>HIC</b>-তে পৃথিবীর মাত্র <b>15.6%</b> মানুষ থাকে, কিন্তু তারা মোট আয়ের <b>62.5%</b> পায় এবং প্রতিজন মানুষ <b>12.4 tCO₂e</b> গ্যাস ছড়ায়—যা দরিদ্র দেশের (<b>2.9 tCO₂e</b>) চেয়ে ৪ গুণের বেশি!<br><br>
+        <b>Current vs Historic Emissions (★★★):</b> আজকে চীন সবচেয়ে বেশি CO₂ ছড়াচ্ছে (Current emitter), কিন্তু ১৮৫০ সাল থেকে শিল্পবিপ্লব শুরু করে আজ পর্যন্ত মোট জমা হওয়া (Historic cumulative) নিঃসরণে <b>যুক্তরাষ্ট্র (20.3%)</b> সবার উপরে! যেহেতু CO₂ বাতাসে শত শত বছর থাকে, তাই ঐতিহাসিকভাবে ধনী দেশগুলোই মূল দায়ী।<br><br>
+        <b>Climate Finance (Grant vs Loan Debate):</b> ক্ষতিগ্রস্ত দরিদ্র দেশগুলো ধনী দেশগুলোর কাছে টাকা চায়। কিন্তু বিতর্ক হলো: এটা কি <b>Grant (অনুদান)</b> হবে নাকি <b>Loan (ঋণ)</b>? দরিদ্র দেশগুলো বলে, "তোমাদের দূষণের কারণে আমরা বিপদে পড়েছি, তাই ক্ষতিপূরণ হিসেবে Grant (বিনামূল্যে সহায়তা) দিতে হবে—ঋণ দিয়ে আমাদের আরও গরিব বানিও না!"`,
+        terms: [
+          { term: 'Historic Emissions', meaning: 'শিল্পবিপ্লব (১৮৫০) থেকে আজ পর্যন্ত জমে থাকা মোট কার্বন নিঃসরণ।', def: 'Cumulative greenhouse gases emitted by a country since the beginning of industrialization (1850–present).' },
+          { term: 'Climate Justice', meaning: 'যারা কম দায়ী কিন্তু বেশি ভুক্তভোগী, তাদের ন্যায্যতা ও ক্ষতিপূরণ নিশ্চিত করা।', def: 'The ethical principle that addresses the unequal responsibility for climate change and unequal vulnerability to its impacts.' },
+          { term: 'Grant vs Loan', meaning: 'অনুদান (ফেরত দিতে হয় না) বনাম ঋণ (সুদসহ ফেরত দিতে হয়)।', def: 'Grants are non-repayable funds demanded by vulnerable nations as justice, while loans increase their debt burden.' }
+        ],
+        quickRev: 'HIC = 15.6% pop, 62.5% income, 12.4t per capita • LIC welfare loss is ~5x higher • Historic top emitter: USA (20.3%) • Current top emitter: China (31.8%) • Vulnerable nations demand Grants, not Loans.',
+        questions: [
+          {
+            type: 'Comparison', marks: 8, stars: 3,
+            q: 'Distinguish between historic emissions and current emissions. Why do developing countries demand climate finance as grants rather than loans?',
+            a: '<b>Introduction:</b> Climate change reveals deep global inequality between wealthy polluters and vulnerable developing nations.<br><br><b>Historic vs Current Emissions:</b><br>• <b>Historic Emissions</b> measure the cumulative GHGs emitted since 1850. Because CO₂ stays in the atmosphere for centuries, historic emitters like the <b>United States (20.3%)</b> and industrialized Europe are largely responsible for today’s warming.<br>• <b>Current Emissions</b> measure annual emissions today. Emerging economies like <b>China (31.8% of fossil CO₂ in 2024)</b> and India now lead annual totals due to large populations and manufacturing.<br><br><b>Why Vulnerable Countries Demand Grants (Not Loans):</b><br>1. <b>Polluter Pays & Fairness:</b> Low-income countries contributed very little to global warming but suffer roughly <b>five times larger welfare losses</b> than rich nations.<br>2. <b>Debt Burden:</b> Taking loans to rebuild after climate disasters pushes developing nations deeper into debt.<br>3. <b>Moral Responsibility:</b> Climate finance is seen as climate justice and compensation, not charity or business lending.<br><br><b>Conclusion:</b> Fair climate action requires historic polluters to provide adequate, predictable grant-based finance to vulnerable countries.'
+          }
+        ]
+      },
+      {
+        id: 'a5',
+        part: 'partA',
+        partLabel: 'Part A: Climate Change',
+        title: 'Bangladesh: Climate Vulnerability & Two-Layer Impacts',
+        stars: 5,
+        slideRef: 'Climate Change PDF, p. 39 & Notebook (★★★★★)',
+        bangla: `বাংলাদেশ বৈশ্বিক কার্বন নিঃসরণে একদমই নগণ্য ভূমিকা রাখে (১%-এরও কম)। তবুও আমরা বিশ্বের অন্যতম শীর্ষ ঝুঁকিপূর্ণ দেশ (<b>Risk = Hazard × Exposure × Vulnerability</b>)। কারণ আমাদের ভৌগোলিক অবস্থান (সমতল বদ্বীপ, দক্ষিণে বঙ্গোপসাগর, উত্তরে হিমালয়) ও ঘনবসতি।<br><br>
+        স্যার ক্লাসে ৫-স্টার (★★★★★) দিয়ে দুটি স্তরের প্রভাব বুঝিয়েছেন:<br>
+        <b>১ম স্তরের প্রভাব (1st Layer Impact):</b> গড় তাপমাত্রা বাড়ার ফলে সরাসরি প্রকৃতিতে যে পরিবর্তন আসে—<br>
+        • দুর্যোগের <b>সংখ্যা (Frequency)</b> বেড়ে যাওয়া<br>
+        • দুর্যোগের <b>তীব্রতা (Intensity/Magnitude)</b> বেড়ে যাওয়া<br>
+        • <b>দুর্যোগের ধরন বদলে যাওয়া:</b> ঘূর্ণিঝড় দিন দিন শক্তিশালী হচ্ছে এবং বন্যার স্বাভাবিক সময় ও প্যাটার্ন (flooding pattern) পাল্টে যাচ্ছে।<br><br>
+        <b>২য় স্তরের প্রভাব (2nd Layer Impact):</b> ১ম স্তরের প্রভাবে মানুষের জীবন ও অর্থনীতিতে যে ক্ষতি হয়—<br>
+        • <b>GDP-র ক্ষতি</b> (অর্থনৈতিক লোকসান)<br>
+        • <b>জীবিকার ক্ষতি (Loss of livelihood)</b>—কৃষক, জেলেদের আয় বন্ধ হওয়া<br>
+        • <b>অবকাঠামোর ক্ষতি</b>—রাস্তা, সেতু, বাড়িঘর ভেঙে যাওয়া<br>
+        • <b>আহত, মৃত্যু ও রোগবালাই</b>।`,
+        terms: [
+          { term: '1st Layer Impact', meaning: 'দুর্যোগের সংখ্যা, তীব্রতা ও প্যাটার্ন পরিবর্তন (সরাসরি প্রকৃতিগত)।', def: 'Direct physical changes such as increased disaster frequency, higher intensity, stronger storms, and shifting flooding patterns.' },
+          { term: '2nd Layer Impact', meaning: 'মানুষ ও অর্থনীতির ওপর প্রভাব (GDP ক্ষতি, জীবিকা, অবকাঠামো, মৃত্যু ও রোগ)।', def: 'Consequential socio-economic damages including GDP loss, loss of livelihood, infrastructure destruction, injury, death, and disease.' }
+        ],
+        diagram: 'layers',
+        diagramNote: 'Always draw the 3-box chain (Cause → 1st Layer → 2nd Layer) if this question appears in the exam.',
+        quickRev: 'Risk = Hazard × Exposure × Vulnerability • 1st Layer (★★★★★): Frequency ↑, Intensity ↑, Disaster pattern changes • 2nd Layer: Loss of GDP, livelihood, infrastructure, injury/death, disease.',
+        questions: [
+          {
+            type: 'Explanation', marks: 5, stars: 5,
+            q: 'Explain the two layers of climate change impacts with a flowchart in the context of Bangladesh.',
+            a: 'Climate change impacts occur in two connected layers:<br>• <b>Flowchart:</b> <i>Rising GHGs & Temp → <b>1st Layer Impact</b> (More frequent/intense disasters & shifting patterns) → <b>2nd Layer Impact</b> (Human & economic losses).</i><br><br>• <b>1st Layer Impact (Direct Physical Changes):</b> Rising global temperatures increase the <b>frequency</b> and <b>intensity (magnitude)</b> of disasters. In Bangladesh, cyclones are getting stronger, and riverine/flash <b>flooding patterns</b> are changing unpredictably.<br>• <b>2nd Layer Impact (Socio-Economic Consequences):</b> These harsher disasters result in <b>loss of GDP</b>, <b>loss of livelihood</b> (farming and fishing), <b>infrastructure damage</b> (roads, embankments, homes), and <b>injury, death, and disease</b>.'
+          }
+        ]
+      },
+      {
+        id: 'a6',
+        part: 'partA',
+        partLabel: 'Part A: Climate Change',
+        title: 'Mitigation vs Adaptation (& Bangladesh as Role Model)',
+        stars: 4,
+        slideRef: 'Climate Change PDF, pp. 40–48',
+        bangla: `জলবায়ু পরিবর্তনের মোকাবিলা করার দুটো রাস্তা আছে:<br><br>
+        <b>১. Mitigation (প্রশমন / কারণ কমানো):</b> মূল সমস্যাটাকেই (CO₂ ও CH₄ নিঃসরণ) কমানো। কেন জরুরি? কারণ CO₂ বাতাসে প্রায় <b>৫০০ বছর</b> থাকে! এর উপায় হলো: নবায়নযোগ্য শক্তি (Solar—যেমন গাইবান্ধার তিস্তা সোলার), বনায়ন (afforestation), বর্জ্য ব্যবস্থাপনা (waste management), জ্বালানি দক্ষতা বৃদ্ধি, এবং পরিবহন খাতে (Transport) পাবলিক বাস, ইলেকট্রিক গাড়ি (EV), হাঁটা ও সাইকেল চালানো।<br><br>
+        <b>২. Adaptation (অভিযোজন / খাপ খাইয়ে নেওয়া):</b> যা ঘটে গেছে বা ঘটবে, তার <b>ক্ষতি (impact) কমানো</b>। <b>বাংলাদেশ এখানে সারা বিশ্বের রোল মডেল!</b> বিশেষ করে আমাদের <b>CPP (Cyclone Preparedness Programme)</b>—স্বেচ্ছাসেবক, আগাম সতর্কতা (early warning) ও সাইক্লোন শেল্টারের মাধ্যমে হাজার হাজার মানুষের প্রাণ বাঁচায়। এছাড়া লবণাক্ততা-সহিষ্ণু ধান, ভাসমান বাগান (floating gardens), উঁচু ভিটায় বাড়ি তৈরি—এসবই অভিযোজনের সেরা উদাহরণ।`,
+        terms: [
+          { term: 'Mitigation', meaning: 'গ্রিনহাউস গ্যাস নিঃসরণ কমিয়ে জলবায়ু পরিবর্তনের কারণ রোধ করা।', def: 'Actions taken to reduce greenhouse gas emissions or enhance carbon sinks to limit climate change.' },
+          { term: 'Adaptation', meaning: 'পরিবর্তিত জলবায়ুর সাথে খাপ খাইয়ে নিয়ে ক্ষতি কমানো।', def: 'Adjusting natural or human systems to reduce harm and cope with actual or expected climate impacts.' },
+          { term: 'CPP', meaning: 'Cyclone Preparedness Programme—বাংলাদেশের সফল আগাম সতর্কতা ব্যবস্থা।', def: 'Bangladesh’s volunteer-based early warning and evacuation system that dramatically reduces cyclone deaths.' }
+        ],
+        quickRev: 'Mitigation = reduces causes (CO₂/CH₄; lifetime ~500 yrs) • Transport mitigation: EVs, public transit, cycling • Adaptation = reduces harm/impact • Bangladesh = Role model (CPP, floating gardens, salinity-tolerant crops).',
+        questions: [
+          {
+            type: 'Comparison', marks: 5, stars: 4,
+            q: 'Differentiate between mitigation and adaptation. Why is Bangladesh considered a role model in climate adaptation?',
+            a: '<b>Mitigation vs Adaptation:</b><br>• <b>Focus:</b> Mitigation deals with the <i>causes</i> (reducing GHG emissions like CO₂ and CH₄). Adaptation deals with the <i>impacts</i> (adjusting to reduce harm).<br>• <b>Examples:</b> Mitigation uses solar power (e.g., Teesta Solar), EVs, public transport, and afforestation. Adaptation uses cyclone shelters, raised plinths, and salinity-tolerant crops.<br><br><b>Why Bangladesh is a Role Model in Adaptation:</b><br>Bangladesh has saved thousands of lives through its <b>Cyclone Preparedness Programme (CPP)</b> using early warning systems, trained local volunteers, and shelters. Farmers also practice <b>floating gardens</b> and use flood/salinity-tolerant crop varieties.'
+          }
+        ]
+      },
+      {
+        id: 'a7',
+        part: 'partA',
+        partLabel: 'Part A: Climate Change',
+        title: 'Global Climate Governance (UNFCCC, COP, Paris & CBDR-RC)',
+        stars: 3,
+        slideRef: 'Climate Change PDF, pp. 49–53',
+        bangla: `বাতাসের কোনো বর্ডার নেই—আমেরিকার ধোঁয়াও বাংলাদেশের ক্ষতি করে। তাই সারা পৃথিবীকে একসাথে কাজ করতে হয়। এই ব্যবস্থাকে বোঝার জন্য ৪টি শব্দ গুলিয়ে ফেলবে না:<br>
+        • <b>UNFCCC (১৯৯২):</b> মূল ছাতা বা আন্তর্জাতিক ফ্রেমওয়ার্ক (Framework)। এর মূল লক্ষ্য বায়ুমণ্ডলে বিপজ্জনক মানবিক হস্তক্ষেপ রোধ করা। এটি কাজ করে <b>Policy এবং Soft Law</b>-এর মাধ্যমে (মানে কেউ না মানলে জোর করে জেল-জরিমানা করা যায় না)।<br>
+        • <b>COP (Conference of the Parties):</b> প্রতি বছর UNFCCC-এর সদস্য দেশগুলো যে সম্মেলনে বসে।<br>
+        • <b>Paris Agreement (২০১৫):</b> COP21-এ হওয়া ঐতিহাসিক চুক্তি। লক্ষ্য: তাপমাত্রা <b>2°C-এর অনেক নিচে</b> রাখা এবং <b>1.5°C-এর মধ্যে</b> সীমাবদ্ধ রাখার চেষ্টা করা।<br>
+        • <b>NDCs (Nationally Determined Contributions):</b> প্রতিটি দেশ নিজে ঠিক করে জানায় যে তারা কতটুকু গ্যাস কমাবে।<br><br>
+        <b>CBDR-RC Principle (★★★):</b> <i>Common But Differentiated Responsibilities and Respective Capabilities</i>। সহজ কথায়: পৃথিবী বাঁচানোর দায়িত্ব সবার (Common), কিন্তু যারা ঐতিহাসিকভাবে বেশি দূষণ করেছে এবং যাদের সামর্থ্য বেশি (ধনী দেশ), তাদের দায়িত্বও বেশি (Differentiated)!`,
+        terms: [
+          { term: 'UNFCCC', meaning: '১৯৯২ সালে গঠিত জাতিসংঘের মূল জলবায়ু আলোচনা কাঠামো।', def: 'United Nations Framework Convention on Climate Change (1992), the main global framework for climate negotiations.' },
+          { term: 'CBDR-RC', meaning: 'দায়িত্ব সবার, কিন্তু দূষণ ও সামর্থ্য অনুযায়ী আলাদা।', def: 'Common But Differentiated Responsibilities and Respective Capabilities—historic polluters bear greater responsibility.' },
+          { term: 'Soft Law', meaning: 'আইনগতভাবে জোরপূর্বক নয়, বরং রাজনৈতিক/নৈতিক অঙ্গীকার।', def: 'Non-binding international agreements, policies, and guidelines that rely on voluntary compliance and peer pressure.' }
+        ],
+        quickRev: 'UNFCCC (1992 framework, Soft Law) → COP (annual meetings) → Paris Agreement (2015: <2°C / 1.5°C) → NDCs (national plans) • Principle: CBDR-RC.',
+        questions: [
+          {
+            type: 'Combined', marks: 6, stars: 3,
+            q: '(a) What is the full form of CBDR-RC? (1)\n(b) What is the main goal of the Paris Agreement? (2)\n(c) Explain the relationship between UNFCCC, COP, and NDCs. (3)',
+            a: '<b>(a) Full Form (1 Mark):</b> Common But Differentiated Responsibilities and Respective Capabilities.<br><br><b>(b) Paris Agreement Goal (2 Marks):</b> Hold global warming well below <b>2°C</b> above pre-industrial levels and pursue efforts to limit it to <b>1.5°C</b>, while strengthening adaptation and climate finance.<br><br><b>(c) Relationship (3 Marks):</b><br>• <b>UNFCCC</b> (1992) is the parent framework treaty providing rules and soft law mechanisms.<br>• <b>COP</b> (Conference of the Parties) is the annual meeting where UNFCCC member countries negotiate.<br>• <b>NDCs</b> (Nationally Determined Contributions) are the voluntary national climate plans submitted by each country under the Paris Agreement.'
+          }
+        ]
+      },
+
+      // ===================== PART B: DEVELOPMENT & ENVIRONMENT =====================
+      {
+        id: 'b1',
+        part: 'partB',
+        partLabel: 'Part B: Development & Environment',
+        title: 'Understanding Development & Measuring Progress',
+        stars: 2,
+        slideRef: 'Dev & Env PDF, pp. 2–3',
+        bangla: `উন্নয়ন মানে শুধু বড় বড় বিল্ডিং বা টাকা নয়। লেকচারে উন্নয়নের ৩টি অর্থ আছে:<br>
+        ১. <b>Economic Growth:</b> আয়, উৎপাদন, ব্যবসা আর অবকাঠামো বাড়া ("How much more?")।<br>
+        ২. <b>Human Development:</b> মানুষের স্বাস্থ্য, শিক্ষা, নিরাপত্তা ও মর্যাদা বাড়া ("Better lives for whom?")।<br>
+        ৩. <b>Sustainable Development:</b> ভবিষ্যৎ প্রজন্মের ক্ষতি না করে বর্তমানের চাহিদা মেটানো ("At what environmental cost?")।<br><br>
+        <b>মাপার ৪টি সূচক (Indicators):</b><br>
+        • <b>GDP:</b> শুধু অর্থনীতি মাপে; মানুষের সুখ বা প্রকৃতির ক্ষতি মাপে না।<br>
+        • <b>HDI (Human Development Index):</b> দীর্ঘ ও সুস্থ জীবন, শিক্ষা, এবং জীবনযাত্রার মান মাপে।<br>
+        • <b>EPI (Environmental Performance Index):</b> একটি দেশের পরিবেশগত নীতি কতটা ভালো কাজ করছে তা নম্বর দিয়ে মাপে।<br>
+        • <b>Ecological Footprint:</b> আমরা প্রকৃতির ওপর কতটা চাপ সৃষ্টি করছি তা দেখায়।`,
+        terms: [
+          { term: 'GDP', meaning: 'মোট দেশজ উৎপাদন—শুধু অর্থনৈতিক আকার মাপে।', def: 'Gross Domestic Product measures economic output, but is weak at measuring wellbeing or environmental harm.' },
+          { term: 'HDI', meaning: 'স্বাস্থ্য, শিক্ষা ও আয়ের ভিত্তিতে মানব উন্নয়ন সূচক।', def: 'Human Development Index evaluates health, access to knowledge, and standard of living.' },
+          { term: 'EPI', meaning: 'কোনো দেশের পরিবেশগত নীতির দক্ষতা মাপার সূচক।', def: 'Environmental Performance Index quantifies the environmental performance of a state’s policies.' }
+        ],
+        quickRev: '3 meanings: Economic Growth, Human Dev, Sustainable Dev • GDP alone misses wellbeing & nature • HDI (health/edu/income) • EPI (policy performance) • Footprint (resource demand).',
+        questions: [
+          {
+            type: 'Explanation', marks: 5, stars: 2,
+            q: 'Why can GDP alone not measure overall development? Explain briefly with alternative indicators.',
+            a: 'GDP measures only total economic output (income, production, trade). It fails to show whether people are healthier, better educated, or if the environment is being destroyed.<br>Therefore, we also need:<br>1. <b>HDI (Human Development Index):</b> Measures health, education, and living standards.<br>2. <b>EPI (Environmental Performance Index):</b> Evaluates a country’s environmental policies.<br>3. <b>Ecological Footprint:</b> Shows human resource demand and pressure on nature.'
+          }
+        ]
+      },
+      {
+        id: 'b2',
+        part: 'partB',
+        partLabel: 'Part B: Development & Environment',
+        title: 'Development & Environment: Two-Way Relationship',
+        stars: 3,
+        slideRef: 'Dev & Env PDF, p. 4',
+        bangla: `উন্নয়ন আর পরিবেশ একে অপরের সাথে ওতপ্রোতভাবে জড়িত—এটা একটা <b>Two-way Coupled System</b>।<br>
+        একদিকে <b>উন্নয়ন কাজ</b> (শিল্পায়ন, পরিবহন, নগরায়ন, কৃষি, জ্বালানি ব্যবহার) পরিবেশে নিঃসরণ, দূষণ, সম্পদ হ্রাস, জীববৈচিত্র্য নষ্ট ও স্বাস্থ্যঝুঁকি তৈরি করে।<br>
+        আবার অন্যদিকে, পরিবেশ নষ্ট হলে (<b>Feedback Loop</b>) তা উল্টো উন্নয়নকে বাধাগ্রস্ত করে—যেমন দূষণে শ্রমিকরা অসুস্থ হয়ে পড়ে, বন্যায় রাস্তাঘাট ভেঙে যায়, ফসল নষ্ট হয়!`,
+        terms: [
+          { term: 'Coupled Feedback Loop', meaning: 'উন্নয়ন পরিবেশকে বদলায়, আর বদলানো পরিবেশ আবার উন্নয়নকে প্রভাবিত করে।', def: 'A two-way system where development alters the environment, and environmental degradation in turn harms development.' }
+        ],
+        diagram: 'twoway',
+        diagramNote: 'Show Development Activities on the left, Environmental Impacts on the right, and arrows going BOTH ways.',
+        quickRev: 'Industry/transport/urban/agri/energy ↔ emissions/pollution/resource depletion/biodiversity loss/health risks.',
+        questions: [
+          {
+            type: 'Explanation', marks: 5, stars: 3,
+            q: 'Explain the two-way coupled relationship between development and the environment.',
+            a: 'Development and the environment form a <b>coupled feedback loop</b>:<br>• <b>Development → Environment:</b> Activities like industrialization, transport, urban expansion, agriculture, and energy use cause GHG emissions, pollution, resource depletion, and biodiversity loss.<br>• <b>Environment → Development:</b> Degraded environments create health risks for workers, reduce agricultural productivity, and trigger costly climate disasters that slow economic growth.'
+          }
+        ]
+      },
+      {
+        id: 'b3',
+        part: 'partB',
+        partLabel: 'Part B: Development & Environment',
+        title: 'Modernization & Growth-First Thinking',
+        stars: 3,
+        slideRef: 'Dev & Env PDF, pp. 6–8',
+        bangla: `<b>Modernization Theory</b> বলে: শিল্পায়ন, অর্থনৈতিক প্রবৃদ্ধি এবং প্রযুক্তির মাধ্যমে একটি দেশ "সনাতন" (traditional) থেকে "আধুনিক" (modern) হতে পারে। এই চিন্তায় আগে উন্নয়ন/প্রবৃদ্ধিকে গুরুত্ব দেওয়া হয় (<b>Growth-First Approach</b>)—যেমন কয়লাভিত্তিক শিল্পায়ন। এতে চাকরি ও অবকাঠামো বাড়ে ঠিকই, কিন্তু ভয়াবহ বায়ু ও নদী দূষণ তৈরি হয়।<br><br>
+        <b>মূল সমালোচনা/প্রশ্ন:</b> উন্নত হতে হলে কি প্রতিটি দেশকে "আগে দূষণ করো, পরে পরিষ্কার করো" (Pollute first, clean up later) পথেই হাঁটতে হবে? আধুনিক পরিবেশবিদরা বলেন—না, এতে অপূরণীয় ক্ষতি হয়ে যায়!`,
+        terms: [
+          { term: 'Modernization Theory', meaning: 'শিল্পায়ন ও প্রযুক্তির মাধ্যমে আধুনিক হওয়ার তত্ত্ব।', def: 'A theory claiming that economic growth, industrialization, and technology move societies from traditional to modern.' },
+          { term: 'Growth-First Thinking', meaning: 'পরিবেশের চেয়ে অর্থনৈতিক প্রবৃদ্ধিকে বেশি অগ্রাধিকার দেওয়া।', def: 'Prioritizing rapid economic expansion and coal-based industry over immediate environmental protection.' }
+        ],
+        quickRev: 'Helps see: infrastructure, energy access, tech • Criticism: locks in emissions, severe air/water pollution ("pollute first, clean later").',
+        questions: [
+          {
+            type: 'Analytical', marks: 5, stars: 3,
+            q: 'What is modernization / growth-first thinking? Must a country pollute first and clean up later to develop?',
+            a: 'Modernization theory argues that growth, industrialization, and technology move societies from traditional to modern. While coal-powered industrialization creates jobs and infrastructure, it locks in high carbon emissions and severe pollution.<br><b>No</b>, a country should not have to pollute first and clean up later—because some environmental damages (like biodiversity loss and climate tipping points) are irreversible, and modern clean technologies allow greener development paths today.'
+          }
+        ]
+      },
+      {
+        id: 'b4',
+        part: 'partB',
+        partLabel: 'Part B: Development & Environment',
+        title: 'Ecological Modernization vs Environmental Justice',
+        stars: 3,
+        slideRef: 'Dev & Env PDF, p. 12',
+        bangla: `পরিবেশ রক্ষার দুটো ভিন্ন দৃষ্টিভঙ্গি আছে:<br>
+        <b>১. Ecological Modernization:</b> এরা প্রযুক্তিতে বিশ্বাস করে—পরিচ্ছন্ন প্রযুক্তি (cleaner tech), নবায়নযোগ্য শক্তি, Circular Economy (পুনঃব্যবহার), জ্বালানি দক্ষতা ও ভালো আইনের মাধ্যমে উন্নয়নকে সবুজ করা সম্ভব। <i>সীমাবদ্ধতা:</i> প্রযুক্তির ওপর অতিরিক্ত ভরসা করে।<br>
+        <b>২. Environmental Justice:</b> এরা ন্যায্যতার প্রশ্ন তোলে—কে দূষণ করছে? কে লাভবান হচ্ছে? কে ভুগছে? সিদ্ধান্তে কারা থাকছে? আর কে ক্ষতিপূরণ পাচ্ছে? <i>সীমাবদ্ধতা:</i> অন্যায় চিহ্নিত করে ঠিকই, কিন্তু বাস্তবায়নের পথ (implementation pathway) সবসময় দিতে পারে না।`,
+        terms: [
+          { term: 'Ecological Modernization', meaning: 'প্রযুক্তি ও দক্ষতার মাধ্যমে সবুজ উন্নয়ন।', def: 'Using cleaner technology, circular economy, efficiency, renewables, and better regulation to green development.' },
+          { term: 'Environmental Justice', meaning: 'পরিবেশগত লাভ ও ক্ষতির ন্যায্য বণ্টন নিশ্চিত করা।', def: 'A framework asking who causes harm, who benefits, who is exposed, who participates, and who receives compensation.' }
+        ],
+        quickRev: 'Eco Mod = tech/efficiency/circular economy (risk: over-trusts tech) • Env Justice = fairness/who suffers/who pays (risk: lacks implementation path).',
+        questions: [
+          {
+            type: 'Comparison', marks: 5, stars: 3,
+            q: 'Compare Ecological Modernization and Environmental Justice, including one limitation of each.',
+            a: '• <b>Ecological Modernization</b> focuses on making development greener through cleaner technology, renewable energy, circular economy, energy efficiency, and better regulation. <i>Limitation:</i> It may over-trust technology.<br>• <b>Environmental Justice</b> focuses on fairness—asking who causes harm, who benefits, who suffers, who participates in decisions, and who gets compensation. <i>Limitation:</i> It may diagnose injustice without offering clear implementation pathways.'
+          }
+        ]
+      },
+      {
+        id: 'b5',
+        part: 'partB',
+        partLabel: 'Part B: Development & Environment',
+        title: 'Environmental Kuznets Curve (EKC)',
+        stars: 5,
+        slideRef: 'Dev & Env PDF, p. 15 & Notebook ("আসবে" ★★★)',
+        bangla: `<b>পরীক্ষায় নিশ্চিত আসার মতো টপিক!</b><br><br>
+        EKC একটা <b>উল্টো-U আকৃতির (Inverted U-shaped)</b> গ্রাফ। নিচের অক্ষে (X-axis) থাকে <b>GDP per capita</b> (মাথাপিছু আয়/অর্থনৈতিক প্রবৃদ্ধি), আর উপরের অক্ষে (Y-axis) থাকে <b>Environmental Degradation</b> (পরিবেশ দূষণ)।<br><br>
+        এটি ৩টি ধাপ দেখায়:<br>
+        ১. <b>Pre-industrial (শুরুতে):</b> একটি গরিব দেশ যখন শিল্পায়ন শুরু করে, তখন দূষণ দ্রুত বাড়তে থাকে।<br>
+        ২. <b>Turning Point (সর্বোচ্চ বিন্দু):</b> আয় একটি নির্দিষ্ট পর্যায়ে পৌঁছালে দূষণ সর্বোচ্চ হয়ে থামে।<br>
+        ৩. <b>Post-industrial (পরে):</b> দেশ ধনী হয়ে গেলে, সেবা খাত (service sector) বড় হয়, মানুষ সচেতন হয়, উন্নত প্রযুক্তি ও কঠোর আইন আসে—ফলে <b>দূষণ কমতে শুরু করে</b>!<br><br>
+        <b>সমালোচনা:</b> অনেক সময় এটা দিয়ে "এখন দূষণ করো, ধনী হলে পরে পরিষ্কার করো" যুক্তি দেওয়া হয়। কিন্তু বাস্তবে CO₂-এর মতো দূষণ ধনী হলেও কমে না, আর কিছু ক্ষতি (যেমন বিলুপ্ত প্রাণী) আর ফেরানো যায় না।`,
+        terms: [
+          { term: 'EKC', meaning: 'আয় বাড়লে শুরুতে দূষণ বাড়ে, পরে একটা বিন্দুর পর কমে (Inverted U)।', def: 'Environmental Kuznets Curve: a hypothesis showing environmental degradation initially rises with GDP per capita, reaches a turning point, and then declines.' },
+          { term: 'Turning Point', meaning: 'যে আয়ের স্তরের পর দূষণ আর না বেড়ে কমতে শুরু করে।', def: 'The income threshold on the EKC where pollution peaks and begins to decrease.' }
+        ],
+        diagram: 'ekc',
+        diagramNote: 'MUST draw in exam! Label X-axis (GDP per capita), Y-axis (Environmental Degradation), Pre-industrial, Industrial (Turning Point), Post-industrial, and the Inverted-U curve.',
+        quickRev: 'Inverted U-shape • X: GDP per capita, Y: Degradation • Rise → Turning Point → Fall • Criticism: justifies "pollute now, clean later"; doesn’t always work for CO₂.',
+        questions: [
+          {
+            type: 'Broad', marks: 8, stars: 5,
+            q: 'Explain the Environmental Kuznets Curve (EKC) with a labelled diagram. Critically evaluate its limitations.',
+            a: '<b>Introduction:</b> The Environmental Kuznets Curve (EKC) describes an <b>inverted U-shaped</b> relationship between economic growth (GDP per capita) and environmental degradation.<br><br><b>Explanation of the Curve:</b><br>1. <b>Pre-industrial to Industrial Stage:</b> As a poor country begins industrializing, factories and energy use rise rapidly, causing pollution to increase.<br>2. <b>Turning Point:</b> Once GDP per capita reaches a certain threshold, environmental degradation peaks.<br>3. <b>Post-industrial (Service) Stage:</b> Wealthier societies adopt cleaner technologies, stricter laws, and shift toward service sectors, causing pollution to decline.<br><br><b>Limitations & Criticisms:</b><br>• It is often used to justify a dangerous <b>"pollute now, clean up later"</b> approach.<br>• Global pollutants like <b>CO₂</b> do not automatically fall as income rises.<br>• Some environmental damage (e.g., species extinction) is irreversible.<br>• Rich countries sometimes reduce local pollution only by outsourcing dirty factories to poorer nations.<br><br><b>Conclusion:</b> Growth alone does not automatically fix the environment; strong policy and clean technology are essential.'
+          }
+        ]
+      },
+      {
+        id: 'b6',
+        part: 'partB',
+        partLabel: 'Part B: Development & Environment',
+        title: 'Decoupling',
+        stars: 4,
+        slideRef: 'Dev & Env PDF, p. 10 & Notebook (★★★★)',
+        bangla: `<b>Decoupling মানে বিচ্ছেদ!</b> আগে আমরা ভাবতাম উন্নয়ন (অর্থনৈতিক প্রবৃদ্ধি) হতে হলে পরিবেশ দূষণ হবেই। <b>Decoupling</b> বলে: <i>আমরা কি অর্থনৈতিক উন্নয়ন আর পরিবেশ দূষণের এই জোড়া ভেঙে আলাদা করতে পারি?</i><br><br>
+        উত্তর হলো হ্যাঁ—উন্নত প্রযুক্তি, পরিচ্ছন্ন উৎপাদন (cleaner production), সম্পদের দক্ষ ব্যবহার ও নবায়নযোগ্য শক্তির মাধ্যমে।<br>
+        • <b>Relative Decoupling:</b> GDP দ্রুত বাড়ছে, কিন্তু দূষণ তুলনামূলক ধীরে বাড়ছে।<br>
+        • <b>Absolute Decoupling:</b> GDP বাড়ছে, কিন্তু পরিবেশ দূষণ আসলেই <b>কমছে</b> (এটাই আসল লক্ষ্য!)।`,
+        terms: [
+          { term: 'Decoupling', meaning: 'পরিবেশ দূষণ না বাড়িয়েই অর্থনৈতিক প্রবৃদ্ধি ধরে রাখা।', def: 'Separating economic growth and development gains from environmental degradation through technology and smarter resource management.' }
+        ],
+        diagram: 'decoupling',
+        diagramNote: 'Show GDP line rising steeply while Absolute Decoupling pollution curve drops downward.',
+        quickRev: 'Separating economic growth from environmental costs • Achieved via clean tech, efficiency, renewables • Relative (slower rise) vs Absolute (actual decline).',
+        questions: [
+          {
+            type: 'Explanation', marks: 5, stars: 4,
+            q: 'What is decoupling? Differentiate between relative and absolute decoupling.',
+            a: '<b>Decoupling</b> is the concept of separating economic growth (GDP) from environmental degradation through technological advancement, resource efficiency, and cleaner production.<br>• <b>Relative Decoupling:</b> Economic growth continues rapidly while environmental damage still rises, but at a <i>slower rate</i>.<br>• <b>Absolute Decoupling:</b> The economy keeps growing while environmental degradation actually <i>decreases</i>.'
+          }
+        ]
+      },
+      {
+        id: 'b7',
+        part: 'partB',
+        partLabel: 'Part B: Development & Environment',
+        title: 'Bangladesh Case Study: River Pollution & Decoupling',
+        stars: 5,
+        slideRef: 'Dev & Env PDF, pp. 9, 14 & Notebook (★★★★★)',
+        bangla: `স্যারের খাতায় ৫-স্টার দেওয়া প্রশ্ন: <b>How can Bangladesh decouple river pollution from development gains?</b><br><br>
+        আমাদের পোশাক (textile) ও চামড়া শিল্প (tannery) প্রচুর চাকরি, রপ্তানি আয় আর শহুরে জীবিকা তৈরি করছে (<b>Development gains</b>)। কিন্তু দুর্বল আইনের কারণে অপরিশোধিত বর্জ্য (untreated effluent) নদীতে মিশে বুড়িগঙ্গা ও শীতলক্ষ্যার মতো নদীকে মেরে ফেলছে এবং শ্রমিক ও সাধারণ মানুষের স্বাস্থ্যঝুঁকি তৈরি করছে।<br><br>
+        <b>সমাধান কী? (৩টি স্তম্ভ + Polluter Pays Principle):</b><br>
+        ১. <b>Regulatory Enforcement:</b> বাধ্যতামূলক <b>ETP (Effluent Treatment Plant)</b> স্থাপন, <b>Polluter Pays Principle</b> (যে দূষণ করবে সেই জরিমানা ও পরিষ্কারের খরচ দেবে), রিয়েল-টাইম ডিজিটাল সেন্সর, ও DoE-কে শক্তিশালী করা।<br>
+        ২. <b>Infrastructure Expansion:</b> যৌথ শিল্প বর্জ্য শোধনাগার (CETP), পৌর পয়ঃনিষ্কাশন ও কঠিন বর্জ্য ব্যবস্থাপনার উন্নতি।<br>
+        ৩. <b>Sustainable Policy & Incentives:</b> গ্রিন ফ্যাক্টরির জন্য প্রণোদনা (incentive), আন্তর্জাতিক কমপ্লায়েন্স অডিট, এবং ডেল্টা প্ল্যান অনুযায়ী পানির টেকসই ব্যবহার।`,
+        terms: [
+          { term: 'Polluter Pays Principle', meaning: 'যে পরিবেশ দূষণ করবে, পরিষ্কারের খরচ ও জরিমানা তাকেই দিতে হবে।', def: 'An environmental law principle stating that those who produce pollution should bear the costs of managing and cleaning it up.' },
+          { term: 'ETP', meaning: 'Effluent Treatment Plant—কারখানার বিষাক্ত পানি পরিষ্কার করার যন্ত্র।', def: 'Effluent Treatment Plant used by factories to treat toxic wastewater before releasing it into rivers.' }
+        ],
+        quickRev: 'Gains: jobs, exports • Costs: untreated effluent, dead rivers, health risk • Solutions: Polluter Pays Principle, mandatory ETP/CETP, digital sensors, green factory incentives, Delta Plan.',
+        questions: [
+          {
+            type: 'Case Study', marks: 10, stars: 5,
+            q: 'How can Bangladesh decouple river pollution from industrial development gains? Discuss with reference to the Polluter Pays Principle.',
+            a: '<b>Introduction:</b> Bangladesh’s textile and leather industries generate vital employment, export earnings, and urban livelihoods. However, weak regulation has allowed untreated industrial effluent to contaminate rivers, threatening ecosystems and public health. Decoupling means keeping these economic gains while stopping river pollution.<br><br><b>1. Regulatory Enforcement & Polluter Pays Principle:</b><br>• Apply the <b>Polluter Pays Principle</b> so factories bear the full financial cost of their pollution through steep fines.<br>• Mandate functional <b>Effluent Treatment Plants (ETPs)</b> for every polluting factory.<br>• Deploy real-time digital sensors and empower the Department of Environment (DoE) to monitor rivers.<br><br><b>2. Infrastructure Expansion:</b><br>• Build and properly operate shared industrial treatment zones (CETPs).<br>• Upgrade municipal sewage systems and solid waste networks with funding support (e.g., World Bank).<br><br><b>3. Sustainable Policy & Incentives:</b><br>• Offer tax breaks and green financing for eco-friendly factory conversions.<br>• Enforce strict international buyer compliance audits.<br>• Integrate ecological safety into national planning (e.g., Bangladesh Delta Plan).<br><br><b>Conclusion:</b> Strong enforcement of the Polluter Pays Principle alongside modern infrastructure and green incentives enables Bangladesh to sustain economic growth while restoring its living rivers.'
+          }
+        ]
+      },
+      {
+        id: 'b8',
+        part: 'partB',
+        partLabel: 'Part B: Development & Environment',
+        title: 'Globalization & Its 4 Environmental Effects',
+        stars: 3,
+        slideRef: 'Dev & Env PDF, pp. 16–17',
+        bangla: `<b>Globalization (বিশ্বায়ন)</b> মানে হলো ব্যবসা-বাণিজ্য, বিনিয়োগ, প্রযুক্তি আর তথ্যের মাধ্যমে পৃথিবীর সব দেশ একে অপরের ওপর নির্ভরশীল ও যুক্ত হয়ে যাওয়া। যেমন একটি স্মার্টফোনের খনিজ আসে কঙ্গো থেকে, চিপ তৈরি হয় তাইওয়ানে, স্ক্রিন কোরিয়ায়, অ্যাসেম্বলি চীনে, আর বিক্রি হয় বাংলাদেশে!<br><br>
+        পরিবেশের ওপর বিশ্বায়নের <b>৪টি প্রভাব</b> (Harvard Business School Online / লেকচার স্লাইড):<br>
+        ১. <b>Increased Transport of Goods:</b> সারা বিশ্বে জাহাজ, ট্রাক আর বিমানে পণ্য পাঠাতে গিয়ে প্রচুর CO₂ নিঃসরণ হয়।<br>
+        ২. <b>Economic Specialization:</b> একেক দেশ শুধু এক-দুটো পণ্যে ঝুঁকে পড়ে (যেমন ইন্দোনেশিয়া/মালয়েশিয়ায় পাম অয়েল), ফলে প্রাকৃতিক সম্পদ দ্রুত ফুরিয়ে যায়।<br>
+        ৩. <b>Decreased Biodiversity:</b> বিশ্ববাজারের চাহিদা মেটাতে বন কেটে ফেলা (যেমন আমাজনে সয়াবিন ও গরু চাষ) এবং জীববৈচিত্র্য ধ্বংস হওয়া।<br>
+        ৪. <b>Increased Global Awareness (ইতিবাচক!):</b> মানুষ একে অপরের সাথে যুক্ত বলে পরিবেশ সম্পর্কে সচেতনতা বাড়ে এবং প্যারিস চুক্তির (২০১৫) মতো বৈশ্বিক আইন তৈরি হয়।`,
+        terms: [
+          { term: 'Globalization', meaning: 'বাণিজ্য, প্রযুক্তি ও তথ্যের মাধ্যমে দেশগুলোর পারস্পরিক নির্ভরশীলতা।', def: 'The growing interdependence and integration of global economies, cultures, and populations through trade, investment, and technology.' }
+        ],
+        quickRev: '4 Effects: (1) Increased transport emissions, (2) Economic specialization, (3) Decreased biodiversity (palm oil/Amazon), (4) Increased global awareness (Paris Agreement).',
+        questions: [
+          {
+            type: 'Explanation', marks: 8, stars: 3,
+            q: 'Define globalization and explain its four major environmental effects with real-world examples.',
+            a: '<b>Definition:</b> Globalization is the growing interdependence and integration of the world’s economies, cultures, and populations through cross-border trade, investment, technology, and information.<br><br><b>Four Environmental Effects:</b><br>1. <b>Increased Transport of Goods:</b> Global supply chains (e.g., smartphones made across USA, Taiwan, South Korea, China) rely on ships, trucks, and planes that emit high greenhouse gases.<br>2. <b>Economic Specialization:</b> Countries focus heavily on single export goods, depleting natural resources quickly (e.g., palm oil plantations in Indonesia and Malaysia).<br>3. <b>Decreased Biodiversity:</b> Forest clearing to meet global demand destroys habitats (e.g., Brazil’s Amazon cleared for soybean and cattle exports).<br>4. <b>Increased Global Awareness:</b> Global communication spreads environmental awareness and drives international treaties such as the <b>Paris Agreement (2015)</b>.'
+          }
+        ]
+      },
+
+      // ===================== PART C: POLITICAL POWER & ENVIRONMENT =====================
+      {
+        id: 'c1',
+        part: 'partC',
+        partLabel: 'Part C: Political Power & Environment',
+        title: 'Political Power & Environmental Pollution (Bangladesh Energy Sector)',
+        stars: 5,
+        slideRef: 'Notebook (★★★) + Verified External Sources',
+        bangla: `<b>খুবই গুরুত্বপূর্ণ সম্ভাব্য পরীক্ষার প্রশ্ন!</b> পরিবেশ দূষণ শুধু বিজ্ঞানের বিষয় নয়—এটা <b>রাজনৈতিক ক্ষমতারও (Political Power)</b> বিষয়। কার হাতে সিদ্ধান্ত নেওয়ার ক্ষমতা? কে বিদ্যুৎকেন্দ্রের চুক্তি করে? কে লাভবান হয় আর কে ধোঁয়া খায়?—এসব প্রশ্নের মধ্যেই উত্তর লুকিয়ে আছে।<br><br>
+        <b>১. বাংলাদেশের কয়লা বনাম সৌরবিদ্যুৎ:</b> কয়লাভিত্তিক বিদ্যুৎকেন্দ্র বেশি CO₂ ও বায়ু দূষণ ছড়ায়, আর সৌরবিদ্যুৎ পরিচ্ছন্ন। কিন্তু দীর্ঘমেয়াদী চুক্তি, ক্যাপাসিটি চার্জ, জমির সংকট ও প্রভাবশালী বিনিয়োগকারীদের কারণে কয়লা/জীবাশ্ম জ্বালানির ওপর নির্ভরতা সহজে কমে না।<br>
+        <b>২. Adani Power চুক্তি (বাস্তব তথ্য):</b> ভারতের ঝাড়খণ্ডের গোড্ডা (Godda) কয়লা বিদ্যুৎকেন্দ্র থেকে বাংলাদেশে বিদ্যুৎ আনার জন্য ২০১৭ সালে BPDB ও Adani Power-এর মধ্যে ২৫ বছরের চুক্তি হয়। <i>বিশ্লেষণ:</i> পরিবেশগতভাবে এটি কয়লাভিত্তিক (উচ্চ কার্বন নিঃসরণ) এবং অর্থনৈতিকভাবে ব্যয়বহুল ও বকেয়া বিল নিয়ে বিতর্ক তৈরি হয়েছে। (মনে রাখবে: যেকোনো চুক্তিকে প্রমাণ ছাড়া সরাসরি "দুর্নীতি" না বলে "নীতিগত অসামঞ্জস্য ও স্বচ্ছতার অভাব" হিসেবে বিশ্লেষণ করা ভালো)।<br>
+        <b>৩. নেপালের জলবিদ্যুৎ (Hydropower) ও আঞ্চলিক বাণিজ্য:</b> নেপালে প্রচুর পরিচ্ছন্ন জলবিদ্যুৎ তৈরির সম্ভাবনা আছে। কিন্তু নেপাল থেকে বাংলাদেশে বিদ্যুৎ আনতে হলে ভারতের গ্রিড ব্যবহার করতে হয়। <i>গুরুত্বপূর্ণ সত্য:</i> নেপালের বিদ্যুৎ বাংলাদেশে আনা <b>অসম্ভব নয়</b>—২০২৪ সালে বাংলাদেশ, ভারত ও নেপালের মধ্যে ত্রিপক্ষীয় চুক্তির মাধ্যমে নেপাল থেকে ৪০ মেগাওয়াট জলবিদ্যুৎ আমদানি শুরু হয়েছে। তবে ভারতের ট্রান্সমিশন অনুমোদন, শুল্ক এবং ভূরাজনৈতিক নীতির কারণে বড় পরিসরে পরিচ্ছন্ন বিদ্যুৎ বাণিজ্য এখনো বাধাপ্রাপ্ত।<br><br>
+        <b>৪. Environmental Justice সংযোগ:</b> জীবাশ্ম জ্বালানির মুনাফা পায় বড় কোম্পানি ও শক্তিশালী গোষ্ঠী, কিন্তু দূষণের রোগ, জমি হারানো ও জলবায়ু ক্ষতির শিকার হয় সাধারণ ও দরিদ্র মানুষ!`,
+        terms: [
+          { term: 'Political Power in Environment', meaning: 'নীতি, চুক্তি ও অর্থনৈতিক স্বার্থের মাধ্যমে জ্বালানি ও পরিবেশগত সিদ্ধান্ত নিয়ন্ত্রণ।', def: 'The ability of governments, corporations, and geopolitical actors to shape energy policies and environmental outcomes.' },
+          { term: 'Tripartite Power Trade', meaning: 'ভারতের গ্রিড ব্যবহার করে নেপাল থেকে বাংলাদেশে বিদ্যুৎ আমদানি চুক্তি (৪০ MW, ২০২৪)।', def: 'A 2024 agreement among Bangladesh, India, and Nepal enabling cross-border hydropower trade via the Indian grid.' }
+        ],
+        quickRev: 'Who decides? Govts + private investors + geopolitical neighbors • Case 1: Coal vs Solar • Case 2: Adani Godda (25-yr coal PPA, BPDB) • Case 3: Nepal hydropower (40 MW started in 2024, barriers remain via India grid) • Link: Environmental Justice (profit vs suffering).',
+        questions: [
+          {
+            type: 'Analytical', marks: 10, stars: 5,
+            q: 'Critically analyze how political power shapes energy decisions and environmental pollution in Bangladesh, using the coal vs solar debate and regional electricity trade.',
+            a: '<b>Introduction:</b> Environmental pollution is not only a technical problem—it is deeply shaped by <b>political power</b>, policy priorities, and corporate influence. In Bangladesh’s energy sector, decisions over coal, solar, and cross-border electricity trade show how power shapes environmental outcomes.<br><br><b>1. Coal vs Solar Energy Choices:</b><br>Although Bangladesh has strong potential for clean solar energy, long-term fossil fuel policies, guaranteed payments, and investor interests have encouraged continued reliance on coal, locking in high CO₂ emissions and air pollution.<br><br><b>2. Cross-Border Coal Deal (Adani Power Case):</b><br>Under a 25-year Power Purchase Agreement (2017) with BPDB, Adani Power supplies electricity from its coal-fired Godda plant in India. Critics highlight high costs, import dependence, lack of transparency, and the environmental cost of supporting coal power instead of domestic renewables.<br><br><b>3. Geopolitics & Nepal’s Hydropower:</b><br>Nepal has abundant clean hydropower. While Bangladesh began importing <b>40 MW</b> of hydropower from Nepal via India’s grid under a <b>2024 tripartite agreement</b>, larger-scale clean energy trade faces documented geopolitical, transmission-access, and regulatory barriers involving India.<br><br><b>4. Environmental Justice Perspective:</b><br>Economically powerful actors and private investors capture profits and energy contracts, while local communities and vulnerable citizens bear the environmental costs of air pollution, health risks, and climate vulnerability.<br><br><b>Conclusion:</b> Achieving cleaner energy in Bangladesh requires transparent contracts, reduced fossil-fuel lock-in, stronger regional renewable trade, and policies centered on environmental justice.'
+          },
+          {
+            type: 'Explanation', marks: 5, stars: 4,
+            q: 'How is political power in energy decisions connected to Environmental Justice?',
+            a: 'Environmental justice asks who benefits, who suffers, and who makes decisions. When political power favors coal contracts and large private investors over clean solar or regional hydropower, powerful groups earn financial benefits while ordinary and low-income communities suffer air pollution, land loss, and climate risks without having a voice in decision-making.'
+          }
+        ],
+        sources: [
+          'Bangladesh Power Development Board (BPDB) — Annual Reports & Power Purchase Agreements',
+          'World Bank & International Energy Agency (IEA) — South Asia Regional Power Trade Reports',
+          'Nepal Electricity Authority (NEA) — Tripartite Power Export Updates (2024)'
+        ]
+      }
+    ];
+
+    // Flatten all questions for Question Bank & Practice
+    const ALL_QUESTIONS = TOPICS.flatMap(t =>
+      t.questions.map((q, idx) => ({
+        id: `${t.id}-q${idx}`,
+        topicId: t.id,
+        topicTitle: t.title,
+        part: t.part,
+        partLabel: t.partLabel,
+        type: q.type,
+        marks: q.marks,
+        stars: q.stars || t.stars,
+        q: q.q,
+        a: q.a
+      }))
+    );
+
+    // =========================================================================
+    // FULL CHAPTER OVERVIEWS (Both Uploaded PDFs — Complete Story-Style)
+    // Clearly separates [Lecture Slide Content] vs [Background Context]
+    // =========================================================================
+    const FULL_CHAPTERS = {
+      chapter1: {
+        id: 'chapter1',
+        badge: 'PDF 1 • Climate Change Basic Lecture (56 Pages)',
+        title: 'Full Chapter 1 Overview: Climate Change',
+        subtitle: 'Complete story-style walkthrough from basic Earth science to GHGs, evidence, Bangladesh vulnerability, adaptation/mitigation, and UNFCCC governance.',
+        examLink: 'partA',
+        sections: [
+          {
+            heading: '1. Basic Science: Energy Balance & Why Earth Warms',
+            tag: 'Slides pp. 4–15',
+            content: `শুরুটা করি একদম শূন্য থেকে। <b>Weather</b> হলো আজকের বা এই সপ্তাহের আকাশের অবস্থা—তাপমাত্রা, বৃষ্টি, বাতাস, আর্দ্রতা। আর <b>Climate</b> হলো কোনো এলাকার ৩০ বছর বা তার বেশি সময়ের গড় আবহাওয়ার প্যাটার্ন। (ক্লাসের উদাহরণ: Weather = একটা টেস্টের নম্বর, Climate = পুরো CGPA ট্রেন্ড)।<br><br>
+            <b>Energy Balance (শক্তির ভারসাম্য):</b> পৃথিবীতে সূর্য থেকে <b>Short-wave solar radiation</b> আসে। পৃথিবী সেই আলো শোষণ করে গরম হয় এবং পরে <b>Long-wave heat radiation</b> হিসেবে মহাকাশে ফেরত পাঠায়।<br>
+            • যদি <i>Incoming ≈ Outgoing</i> হয় → <b>Stable climate</b>।<br>
+            • যদি <i>Incoming &gt; Outgoing</i> হয় → <b>Warming climate</b> (এটাই এখন হচ্ছে!)।<br><br>
+            <span class="inline-block px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[11px] font-bold mr-1">Lecture Slide</span> Natural Greenhouse Effect পৃথিবীর জন্য ভালো—পাতলা কম্বলের মতো। কিন্তু মানুষ অতিরিক্ত গ্যাস ছেড়ে <b>Enhanced Greenhouse Effect</b> তৈরি করছে—যেন দশটা মোটা কম্বল! এর সাথে যোগ হয়েছে <b>Climate Forcing</b> (উষ্ণায়ন বাড়ানোর ধাক্কা: CO₂, CH₄, কালো পৃষ্ঠতল; বনাম ঠান্ডা করার ধাক্কা: আগ্নেয়গিরির ছাই, কিছু aerosol)।<br><br>
+            <b>CO₂ Bucket & Feedback Loops:</b> বায়ুমণ্ডল একটি বালতির মতো—কল দিয়ে CO₂ ঢুকছে খুব দ্রুত, কিন্তু <b>Carbon Sink</b> (১. মহাসাগর, ২. বনভূমি, ৩. মাটি) দিয়ে বের হচ্ছে ধীরে। আর <b>Ice-albedo feedback</b> (বরফ গললে গাঢ় সাগর বেশি রোদ টানে) ও <b>Water vapour feedback</b> (গরম বাতাসে বেশি জলীয় বাষ্প → বেশি তাপ আটকায়) এই উষ্ণায়নকে আরও বড় করে।`
+          },
+          {
+            heading: '2. Greenhouse Gases & Sectoral Sources',
+            tag: 'Slides pp. 16–25',
+            content: `<b>চারটি প্রধান গ্রিনহাউস গ্যাস:</b> CO₂ (জীবাশ্ম জ্বালানি, সিমেন্ট, বন উজাড় — দীর্ঘস্থায়ী), CH₄ (গবাদিপশু, ধানক্ষেতের অক্সিজেনহীন মাটি, বর্জ্য — শক্তিশালী কিন্তু কম সময় থাকে), N₂O (কৃষি সার, শিল্প), এবং F-gases (এসি/ফ্রিজ — খুব উচ্চ warming potential)।<br><br>
+            <span class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[11px] font-bold mr-1">Background Context</span> <b>CO₂eq (Carbon Dioxide Equivalent)</b> মানে সব গ্যাসকে CO₂-এর সমান উষ্ণায়ন ক্ষমতা (GWP) দিয়ে একই স্কেলে মাপা, যাতে নীতি নির্ধারকরা তুলনা করতে পারেন।<br><br>
+            বিশ্বব্যাপী <b>Energy সেক্টর (73.2%)</b> সবচেয়ে বড় উৎস (শিল্প, বিদ্যুৎ, পরিবহন 16.2%)। কিন্তু বাংলাদেশে <b>Agriculture</b> (৯০.৬ মিলিয়ন টন) সবার উপরে, তারপর বিদ্যুৎ ও তাপ (৫৯.২ মিলিয়ন টন)।`
+          },
+          {
+            heading: '3. Scientific Evidence & Global Inequality',
+            tag: 'Slides pp. 27–39',
+            content: `২০২৫ সালে পর্যবেক্ষিত উষ্ণতা <b>1.39°C</b>, যার মধ্যে মানুষের অবদান <b>1.37°C</b>। ২০২৪ ছিল ইতিহাসের সবচেয়ে উষ্ণ বছর (প্রথমবার 1.5°C পার করেছে)। সমুদ্রপৃষ্ঠ ১৯০১ সাল থেকে <b>22.96 cm</b> বেড়েছে, আর <b>Marine Heatwaves</b> বছরে গড়ে <b>58 দিন</b> হয়েছে।<br><br>
+            <b>অসমতা ও Climate Justice:</b> HIC (উচ্চ আয়ের দেশ) মাত্র <b>15.6%</b> জনসংখ্যা নিয়ে <b>62.5%</b> আয় ও মাথাপিছু <b>12.4 tCO₂e</b> নিঃসরণ করে। ঐতিহাসিকভাবে <b>USA (20.3%)</b> সবচেয়ে বড় দূষণকারী, আর বর্তমানে <b>China (31.8%)</b>। অথচ দরিদ্র দেশগুলোতে (LIC) কল্যাণ-ক্ষতি ধনী দেশের তুলনায় প্রায় <b>৫ গুণ বেশি</b>! বাংলাদেশের ক্ষেত্রে <i>Risk = Hazard × Exposure × Vulnerability</i>।`
+          },
+          {
+            heading: '4. Mitigation, Adaptation & UNFCCC Governance',
+            tag: 'Slides pp. 40–53',
+            content: `<b>Mitigation Ladder (IPCC):</b> <i>Avoid → Shift → Improve → Remove</i>। বিদ্যুৎ, পরিবহন (public transport, EVs, cycling), ভবন, শিল্প, কৃষি ও বর্জ্য—সব খাতেই প্রশমন দরকার।<br>
+            <b>Adaptation Staircase:</b> <i>Know the risk → Reduce exposure → Reduce vulnerability → Prepare & respond → Learn & improve</i>। বাংলাদেশ এখানে রোল মডেল (CPP, লবণাক্ততা-সহিষ্ণু ফসল, ভাসমান বাগান, উঁচু ভিটা)।<br><br>
+            <b>UNFCCC (1992):</b> আন্তর্জাতিক জলবায়ু আলোচনার মূল ছাতা (Soft Law)। সদস্যরা প্রতি বছর <b>COP</b>-এ বসে। <b>Paris Agreement (2015)</b>-এর লক্ষ্য উষ্ণতা 2°C-এর অনেক নিচে (সম্ভব হলে 1.5°C) রাখা। প্রতিটি দেশ <b>NDCs</b> জমা দেয়। মূল নীতি: <b>Equity, CBDR-RC, Precaution, Sustainable Development</b>।`
+          }
+        ],
+        connectionFlow: 'Incoming Solar Energy → Enhanced GHGs (CO₂, CH₄, N₂O) → Energy Imbalance & Feedback Loops → Rising Temp, Sea Level & Marine Heatwaves → Unequal Risk (Bangladesh 1st & 2nd Layer Impacts) → Dual Response (Mitigation + Adaptation) → Global Governance (UNFCCC / COP / Paris / CBDR-RC)'
+      },
+      chapter2: {
+        id: 'chapter2',
+        badge: 'PDF 2 • Development and Environment (18 Pages)',
+        title: 'Full Chapter 2 Overview: Development & Environment',
+        subtitle: 'Complete story-style walkthrough from meanings of development and indicators to theories (Modernization, EKC, Eco-Modernization, Env Justice), decoupling, river pollution, and globalization.',
+        examLink: 'partB',
+        sections: [
+          {
+            heading: '1. What Is Development & How Do We Measure It?',
+            tag: 'Slides pp. 2–3',
+            content: `উন্নয়ন মানে শুধু টাকা বা বিল্ডিং নয়। এর ৩টি স্তর আছে: <b>Economic Growth</b> ("How much more?"), <b>Human Development</b> ("Better lives for whom?"), এবং <b>Sustainable Development</b> ("At what environmental cost?")।<br><br>
+            তাই শুধু <b>GDP</b> দিয়ে উন্নয়ন মাপা যায় না—কারণ GDP প্রকৃতির ক্ষতি বা মানুষের স্বাস্থ্য-শিক্ষা দেখায় না। এজন্য আমরা <b>HDI</b> (স্বাস্থ্য, শিক্ষা, জীবনযাত্রার মান), <b>EPI</b> (দেশের পরিবেশ নীতির দক্ষতা), এবং <b>Ecological Footprint</b> (প্রকৃতির ওপর চাপ) ব্যবহার করি।`
+          },
+          {
+            heading: '2. Two-Way Coupled System & Development Theories',
+            tag: 'Slides pp. 4–8, 12, 15',
+            content: `উন্নয়ন আর পরিবেশ হলো একটি <b>Two-way Coupled System</b>। শিল্পায়ন, পরিবহন, নগরায়ন ও কৃষি পরিবেশে দূষণ ও সম্পদ হ্রাস ঘটায়; আবার সেই নষ্ট পরিবেশ <i>feedback loop</i>-এর মাধ্যমে স্বাস্থ্যঝুঁকি ও অর্থনৈতিক ক্ষতি তৈরি করে উন্নয়নকে পিছিয়ে দেয়।<br><br>
+            <b>তত্ত্ব ১ — Modernization / Growth-First:</b> শিল্পায়ন ও প্রযুক্তি মানুষকে আধুনিক করে। <i>প্রশ্ন:</i> উন্নত হতে কি আগে দূষণ করতেই হবে?<br>
+            <b>বিকল্প লেন্স — Ecological Modernization vs Environmental Justice:</b> Ecological Modernization বলে প্রযুক্তি, দক্ষতা ও circular economy দিয়ে উন্নয়ন সবুজ করা যায়। আর Environmental Justice প্রশ্ন করে: কে ক্ষতি করছে, কে লাভবান হচ্ছে, কে ভুগছে, এবং কে ক্ষতিপূরণ পাচ্ছে?<br>
+            <b>তত্ত্ব ২ — Environmental Kuznets Curve (EKC):</b> একটি <b>Inverted U-shaped</b> গ্রাফ—শুরুতে GDP per capita বাড়ার সাথে দূষণ বাড়ে, একটি <i>Turning Point</i>-এর পর ধনী দেশে সেবা খাত ও ভালো আইনের কারণে দূষণ কমে।`
+          },
+          {
+            heading: '3. Decoupling & Bangladesh River Pollution Case Study',
+            tag: 'Slides pp. 9–10, 14',
+            content: `<b>Decoupling</b> মানে অর্থনৈতিক প্রবৃদ্ধি আর পরিবেশ ধ্বংসকে আলাদা করা। বাংলাদেশে পোশাক ও চামড়া শিল্প চাকরি ও রপ্তানি আয় দেয়, কিন্তু অপরিশোধিত বর্জ্য নদী দূষিত করে।<br><br>
+            <span class="inline-block px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[11px] font-bold mr-1">Lecture Slide</span> সমাধানের ৩ স্তম্ভ: (১) <b>Regulatory Enforcement</b> (ETP বাধ্যতামূলক, ভারী জরিমানা, ডিজিটাল সেন্সর, DoE শক্তিশালীকরণ, নদীকে জীবন্ত সত্তা হিসেবে রক্ষা), (২) <b>Infrastructure Expansion</b> (যৌথ ট্রিটমেন্ট প্ল্যান্ট CETP, পয়ঃনিষ্কাশন ও বর্জ্য ব্যবস্থাপনা), এবং (৩) <b>Sustainable Policy & Incentives</b> (গ্রিন ফ্যাক্টরি প্রণোদনা, আন্তর্জাতিক কমপ্লায়েন্স অডিট, Delta Plan)।`
+          },
+          {
+            heading: '4. Globalization & Its Environmental Effects',
+            tag: 'Slides pp. 16–17',
+            content: `<b>Globalization</b> হলো বাণিজ্য, বিনিয়োগ, প্রযুক্তি ও তথ্যের মাধ্যমে বিশ্বজুড়ে পারস্পরিক নির্ভরশীলতা (যেমন একটি স্মার্টফোনের যন্ত্রাংশ কঙ্গো, তাইওয়ান, কোরিয়া ও চীন ঘুরে বাংলাদেশে আসে)।<br><br>
+            এর <b>৪টি পরিবেশগত প্রভাব</b>: (১) পণ্যের পরিবহন বৃদ্ধি → বেশি নিঃসরণ, (২) অর্থনৈতিক বিশেষায়ন → সম্পদের দ্রুত ক্ষয় (যেমন পাম অয়েল), (৩) জীববৈচিত্র্য হ্রাস → আমাজনে সয়াবিন ও গরু চাষ, এবং (৪) বৈশ্বিক সচেতনতা বৃদ্ধি → প্যারিস চুক্তির (২০১৫) মতো আন্তর্জাতিক উদ্যোগ।`
+          }
+        ],
+        connectionFlow: 'Meaning of Development (GDP/HDI/EPI) → Two-Way Coupled System → Modernization ("Pollute First?") → EKC & Decoupling → Bangladesh River Pollution Case (Polluter Pays + ETP) → Globalization (4 Effects) & Cross-Link to Ch. 1 (Climate Justice & Paris Agreement)'
+      }
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT (localStorage persistence)
+    // =========================================================================
+    const STORAGE_KEY = 'gen203_exam_prep_v1';
+    let state = {
+      completedTopics: [],
+      lastTopicId: 'a1',
+      practiceStatus: {},
+      currentSection: 'dashboard',
+      activeTopicId: null,
+      activeTopicTab: 'bangla'
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+      updateSidebarProgress();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    function starsHtml(count) {
+      const filled = '★'.repeat(count);
+      const empty = '☆'.repeat(Math.max(0, 5 - count));
+      return `<span class="text-amber-400 tracking-wider text-xs" title="Priority: ${count}/5">${filled}<span class="text-slate-600">${empty}</span></span>`;
+    }
+
+    function updateSidebarProgress() {
+      const total = TOPICS.length;
+      const done = state.completedTopics.length;
+      const pct = Math.round((done / total) * 100);
+      const bar = document.getElementById('sidebarProgressBar');
+      const txt = document.getElementById('sidebarProgressText');
+      if (bar) bar.style.width = `${pct}%`;
+      if (txt) txt.textContent = `${pct}%`;
+      const qBadge = document.getElementById('qbankCountBadge');
+      if (qBadge) qBadge.textContent = ALL_QUESTIONS.length;
+    }
+
+    // =========================================================================
+    // NAVIGATION & RENDERERS
+    // =========================================================================
+    function setSection(section, topicId = null) {
+      state.currentSection = section;
+      if (topicId) {
+        state.activeTopicId = topicId;
+        state.lastTopicId = topicId;
+        state.activeTopicTab = 'bangla';
+      }
+      saveState();
+
+      // Update sidebar active styles
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.section === section);
+      });
+
+      // Collapse mobile menu if open
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebar').classList.add('hidden');
+      }
+
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      const container = document.getElementById('appContent');
+      if (state.activeTopicId && ['partA', 'partB', 'partC'].includes(state.currentSection)) {
+        container.innerHTML = renderTopicDetail(state.activeTopicId);
+        bindTopicDetailEvents();
+        return;
+      }
+
+      switch (state.currentSection) {
+        case 'dashboard': container.innerHTML = renderDashboard(); break;
+        case 'chapter1': container.innerHTML = renderFullChapter('chapter1'); break;
+        case 'chapter2': container.innerHTML = renderFullChapter('chapter2'); break;
+        case 'partA': container.innerHTML = renderTopicList('partA', 'Part A: Climate Change', 'Foundations, evidence, GHGs, inequality, Bangladesh impacts, mitigation/adaptation, and UNFCCC.'); break;
+        case 'partB': container.innerHTML = renderTopicList('partB', 'Part B: Development & Environment', 'Development indicators, two-way system, theories, EKC, decoupling, river pollution case study, and globalization.'); break;
+        case 'partC': container.innerHTML = renderTopicList('partC', 'Part C: Political Power & Environment', 'Special high-priority module analyzing Bangladesh’s coal vs solar debate, Adani PPA, Nepal hydropower, and environmental justice.'); break;
+        case 'qbank': container.innerHTML = renderQuestionBank(); bindQuestionBankEvents(); break;
+        case 'practice': container.innerHTML = renderPracticeMode(); bindPracticeEvents(); break;
+      }
+      bindCommonEvents();
+    }
+
+    function renderDashboard() {
+      const total = TOPICS.length;
+      const done = state.completedTopics.length;
+      const remaining = total - done;
+      const pct = Math.round((done / total) * 100);
+      const priorityTopics = TOPICS.filter(t => t.stars >= 4);
+      const revisionIds = Object.keys(state.practiceStatus).filter(id => state.practiceStatus[id] === 'revision');
+      const revisionQuestions = ALL_QUESTIONS.filter(q => revisionIds.includes(q.id));
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- Hero Card -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-semibold mb-2">
+                GEN203 • Final Exam (35 Marks)
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Environment, Climate Change & Development</h2>
+              <p class="text-sm text-slate-300 mt-2 max-w-2xl">
+                Start with the <strong class="text-sky-300">Full Chapter Overviews</strong> for complete understanding, then master the <strong class="text-amber-300">Exam Priority Layer</strong> with Bangla stories, diagrams, and easy English answers.
+              </p>
+            </div>
+            <button onclick="document.getElementById('continueLearningBtn').click()" class="shrink-0 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-sm font-bold shadow-lg shadow-blue-600/25 transition">
+              Continue Learning →
+            </button>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-xs text-slate-400">Total Topics</p>
+              <p class="text-3xl font-extrabold text-white mt-1">${total}</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-xs text-emerald-300/80">Completed</p>
+              <p class="text-3xl font-extrabold text-emerald-400 mt-1">${done}</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-xs text-amber-300/80">Remaining</p>
+              <p class="text-3xl font-extrabold text-amber-400 mt-1">${remaining}</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-xs text-blue-300/80">Progress</p>
+              <p class="text-3xl font-extrabold text-blue-400 mt-1">${pct}%</p>
+            </div>
+          </div>
+
+          <!-- Full Chapter Quick Entry -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="glass-card rounded-2xl p-5 border border-sky-400/25 flex flex-col justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300">PDF 1 • 56 Pages</span>
+                <h3 class="text-lg font-bold text-white mt-2">Full Chapter 1: Climate Change</h3>
+                <p class="text-xs text-slate-300 mt-1">Energy balance, GHGs, evidence, inequality, adaptation/mitigation, and UNFCCC.</p>
+              </div>
+              <button onclick="setSection('chapter1')" class="w-full py-2.5 rounded-xl bg-sky-600/20 hover:bg-sky-600/35 border border-sky-400/35 text-sky-200 text-sm font-semibold transition">
+                Open Full Chapter 1 →
+              </button>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border border-teal-400/25 flex flex-col justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300">PDF 2 • 18 Pages</span>
+                <h3 class="text-lg font-bold text-white mt-2">Full Chapter 2: Dev & Environment</h3>
+                <p class="text-xs text-slate-300 mt-1">Indicators, two-way system, EKC, decoupling, river pollution, and globalization.</p>
+              </div>
+              <button onclick="setSection('chapter2')" class="w-full py-2.5 rounded-xl bg-teal-600/20 hover:bg-teal-600/35 border border-teal-400/35 text-teal-200 text-sm font-semibold transition">
+                Open Full Chapter 2 →
+              </button>
+            </div>
+          </div>
+
+          <!-- High-Priority Topics -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold text-white">High-Priority Exam Topics (★★★★ – ★★★★★)</h3>
+              <span class="text-xs text-amber-300">${priorityTopics.length} topics</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${priorityTopics.map(t => `
+                <button onclick="setSection('${t.part}', '${t.id}')" class="text-left p-4 rounded-xl bg-navy-950/80 hover:bg-navy-800/90 border border-blue-500/20 hover:border-blue-400/40 transition flex items-center justify-between gap-3">
+                  <div>
+                    <div class="mb-1">${starsHtml(t.stars)}</div>
+                    <p class="text-sm font-bold text-white">${t.title}</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">${t.partLabel}</p>
+                  </div>
+                  <span class="text-blue-400 font-bold text-sm">→</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Suggested Revision List -->
+          ${revisionQuestions.length > 0 ? `
+            <div class="glass-card rounded-2xl p-6 border border-amber-500/30">
+              <h3 class="text-base font-bold text-amber-300 mb-3">↻ Suggested Revision List (${revisionQuestions.length})</h3>
+              <ul class="space-y-2 text-sm text-slate-200">
+                ${revisionQuestions.map(rq => `
+                  <li class="p-3 rounded-xl bg-navy-950/80 flex items-center justify-between gap-2">
+                    <span>${rq.topicTitle} (${rq.marks} Marks)</span>
+                    <button onclick="setSection('practice')" class="text-xs text-blue-300 hover:underline">Practice →</button>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderFullChapter(key) {
+      const ch = FULL_CHAPTERS[key];
+      if (!ch) return renderDashboard();
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="glass-card rounded-2xl p-6 sm:p-7">
+            <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold mb-3">${ch.badge}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">${ch.title}</h2>
+            <p class="text-sm text-slate-300 mt-2 max-w-3xl">${ch.subtitle}</p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <button onclick="setSection('${ch.examLink}')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">
+                Switch to Exam Priority Topics →
+              </button>
+              <button onclick="setSection('qbank')" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-blue-500/25 text-slate-200 text-xs font-semibold transition">
+                Practice Question Bank
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            ${ch.sections.map(sec => `
+              <div class="glass-card rounded-2xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <h3 class="text-lg font-bold text-white">${sec.heading}</h3>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-navy-950 text-slate-300 border border-slate-700">${sec.tag}</span>
+                </div>
+                <div class="bangla-text text-slate-100 text-sm sm:text-base leading-relaxed">
+                  ${sec.content}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Chapter Connection Flowchart -->
+          <div class="glass-card rounded-2xl p-6 border border-emerald-400/30">
+            <h3 class="text-base font-bold text-emerald-300 mb-2">🔗 Chapter Connection Map</h3>
+            <p class="text-sm text-slate-100 leading-relaxed font-medium">${ch.connectionFlow}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTopicList(partKey, heading, subtitle) {
+      const list = TOPICS.filter(t => t.part === partKey);
+      return `
+        <div class="space-y-6 fade-in">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">${heading}</h2>
+            <p class="text-sm text-slate-300 mt-1">${subtitle}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.map(t => {
+              const isDone = state.completedTopics.includes(t.id);
+              return `
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-blue-400/40 transition">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      ${starsHtml(t.stars)}
+                      <span class="text-[11px] px-2 py-0.5 rounded-full ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-blue-500/15 text-blue-300'}">${isDone ? '✓ Completed' : t.questions.length + ' Exam Qs'}</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white">${t.title}</h3>
+                    <p class="text-xs text-slate-400 mt-1">${t.slideRef}</p>
+                  </div>
+                  <button onclick="setSection('${t.part}', '${t.id}')" class="w-full py-2.5 rounded-xl bg-navy-950/90 hover:bg-blue-600/25 border border-blue-500/25 text-blue-200 text-sm font-semibold transition">
+                    Open Lesson →
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTopicDetail(topicId) {
+      const t = TOPICS.find(x => x.id === topicId);
+      if (!t) return renderDashboard();
+      const isDone = state.completedTopics.includes(t.id);
+      const tab = state.activeTopicTab || 'bangla';
+
+      return `
+        <div class="space-y-5 fade-in">
+          <!-- Breadcrumb & Back -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="state.activeTopicId=null; render();" class="inline-flex items-center gap-1.5 text-sm text-blue-300 hover:text-blue-200 font-medium">
+              ← Back to ${t.partLabel}
+            </button>
+            <button id="toggleCompleteBtn" data-id="${t.id}" class="px-4 py-2 rounded-xl text-xs font-bold transition ${isDone ? 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-300' : 'bg-navy-800 border border-blue-500/30 text-slate-200 hover:bg-blue-600/30'}">
+              ${isDone ? '✓ Marked Completed' : 'Mark as Completed'}
+            </button>
+          </div>
+
+          <!-- Topic Header -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex flex-wrap items-center gap-3 mb-2">
+              ${starsHtml(t.stars)}
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-navy-950 text-slate-300 border border-slate-700">${t.slideRef}</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-white">${t.title}</h2>
+          </div>
+
+          <!-- Tabs -->
+          <div class="flex flex-wrap gap-2">
+            ${[
+              { id: 'bangla', label: 'A. সহজ বাংলায় বোঝো' },
+              { id: 'terms', label: 'B. Important Terms' },
+              { id: 'questions', label: `C. Exam Answers (${t.questions.length})` },
+              ...(t.diagram ? [{ id: 'diagram', label: 'Diagram' }] : []),
+              { id: 'quick', label: 'Quick Revision' }
+            ].map(item => `
+              <button data-tab="${item.id}" class="topic-tab-btn px-4 py-2 rounded-xl text-sm font-semibold border transition ${tab === item.id ? 'bg-blue-600 text-white border-blue-400' : 'bg-navy-900/80 text-slate-300 border-blue-500/20 hover:bg-navy-800'}">
+                ${item.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Tab Content -->
+          <div class="glass-card rounded-2xl p-6">
+            ${tab === 'bangla' ? `
+              <div class="bangla-text text-slate-100 text-base sm:text-[17px] space-y-3">
+                ${t.bangla}
+              </div>
+              ${t.sources ? `
+                <div class="mt-6 pt-4 border-t border-slate-700/70">
+                  <h4 class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-2">Verified Sources & References</h4>
+                  <ul class="list-disc list-inside text-xs text-slate-300 space-y-1">
+                    ${t.sources.map(s => `<li>${s}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+            ` : ''}
+
+            ${tab === 'terms' ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${t.terms.map(v => `
+                  <div class="p-4 rounded-xl bg-navy-950/80 border border-blue-500/20">
+                    <h4 class="text-sm font-bold text-blue-300">${v.term}</h4>
+                    <p class="bangla-text text-sm text-emerald-300 mt-1">${v.meaning}</p>
+                    <p class="text-xs text-slate-300 mt-2"><span class="text-slate-400 font-semibold">Exam Def:</span> ${v.def}</p>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${tab === 'questions' ? `
+              <div class="space-y-4">
+                ${t.questions.map((q, i) => `
+                  <div class="p-5 rounded-xl bg-navy-950/85 border border-blue-500/20">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-violet-500/25 text-violet-200">${q.marks} Marks</span>
+                      <span class="text-[11px] px-2 py-0.5 rounded bg-navy-800 text-slate-300">${q.type}</span>
+                    </div>
+                    <h4 class="text-sm sm:text-base font-bold text-white whitespace-pre-line mb-3">${q.q}</h4>
+                    <button onclick="document.getElementById('ans-${t.id}-${i}').classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 border border-blue-400/35 text-blue-200 text-xs font-semibold transition">
+                      Show / Hide Easy English Answer
+                    </button>
+                    <div id="ans-${t.id}-${i}" class="mt-3 pt-3 border-t border-slate-800 text-sm text-slate-200 leading-relaxed">
+                      ${q.a}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${tab === 'diagram' && t.diagram ? `
+              <div class="space-y-4">
+                ${DIAGRAMS[t.diagram]}
+                ${t.extraDiagram ? DIAGRAMS[t.extraDiagram] : ''}
+                <div class="p-4 rounded-xl bg-blue-500/10 border border-blue-400/25 text-sm text-blue-100">
+                  <strong class="text-blue-300">Exam Drawing Tip:</strong> ${t.diagramNote}
+                </div>
+              </div>
+            ` : ''}
+
+            ${tab === 'quick' ? `
+              <div class="p-5 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
+                <h4 class="text-sm font-bold text-emerald-300 mb-2">⚡ Last-Minute Revision Sheet</h4>
+                <p class="text-sm text-slate-100 leading-relaxed">${t.quickRev}</p>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindTopicDetailEvents() {
+      document.querySelectorAll('.topic-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTopicTab = btn.dataset.tab;
+          render();
+        });
+      });
+
+      const compBtn = document.getElementById('toggleCompleteBtn');
+      if (compBtn) {
+        compBtn.addEventListener('click', () => {
+          const id = compBtn.dataset.id;
+          if (state.completedTopics.includes(id)) {
+            state.completedTopics = state.completedTopics.filter(x => x !== id);
+            showToast('Topic marked as incomplete');
+          } else {
+            state.completedTopics.push(id);
+            showToast('Topic marked completed! Keep going!');
+          }
+          saveState();
+          render();
+        });
+      }
+    }
+
+    // =========================================================================
+    // QUESTION BANK
+    // =========================================================================
+    let qbFilters = { part: 'all', marks: 'all', type: 'all' };
+
+    function renderQuestionBank() {
+      const filtered = ALL_QUESTIONS.filter(q => {
+        if (qbFilters.part !== 'all' && q.part !== qbFilters.part) return false;
+        if (qbFilters.marks !== 'all' && String(q.marks) !== qbFilters.marks) return false;
+        if (qbFilters.type !== 'all' && q.type !== qbFilters.type) return false;
+        return true;
+      });
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">Centralized Exam Question Bank</h2>
+            <p class="text-sm text-slate-300 mt-1">Filter by section, marks (2, 3, 5, 6, 8, 10), or question type.</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 flex flex-wrap gap-3">
+            <select id="qbPartFilter" class="px-3 py-2 rounded-xl bg-navy-950 border border-blue-500/25 text-sm text-slate-100">
+              <option value="all" ${qbFilters.part === 'all' ? 'selected' : ''}>All Parts</option>
+              <option value="partA" ${qbFilters.part === 'partA' ? 'selected' : ''}>Part A: Climate Change</option>
+              <option value="partB" ${qbFilters.part === 'partB' ? 'selected' : ''}>Part B: Dev & Env</option>
+              <option value="partC" ${qbFilters.part === 'partC' ? 'selected' : ''}>Part C: Political Power</option>
+            </select>
+            <select id="qbMarksFilter" class="px-3 py-2 rounded-xl bg-navy-950 border border-blue-500/25 text-sm text-slate-100">
+              <option value="all" ${qbFilters.marks === 'all' ? 'selected' : ''}>All Marks</option>
+              ${[5, 6, 8, 10].map(m => `<option value="${m}" ${qbFilters.marks === String(m) ? 'selected' : ''}>${m} Marks</option>`).join('')}
+            </select>
+            <select id="qbTypeFilter" class="px-3 py-2 rounded-xl bg-navy-950 border border-blue-500/25 text-sm text-slate-100">
+              <option value="all" ${qbFilters.type === 'all' ? 'selected' : ''}>All Types</option>
+              ${['Combined', 'Explanation', 'Comparison', 'Broad', 'Analytical', 'Case Study'].map(tp => `<option value="${tp}" ${qbFilters.type === tp ? 'selected' : ''}>${tp}</option>`).join('')}
+            </select>
+            <span class="ml-auto self-center text-xs text-slate-400">Showing ${filtered.length} questions</span>
+          </div>
+
+          <div class="space-y-4">
+            ${filtered.map(q => `
+              <div class="glass-card rounded-2xl p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-violet-500/25 text-violet-200">${q.marks} Marks</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-navy-950 text-blue-300 border border-blue-500/20">${q.type}</span>
+                    <span class="text-[11px] text-slate-400">${q.topicTitle}</span>
+                  </div>
+                  ${starsHtml(q.stars)}
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-white whitespace-pre-line mb-3">${q.q}</h4>
+                <button onclick="document.getElementById('qb-ans-${q.id}').classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 border border-blue-400/35 text-blue-200 text-xs font-semibold transition">
+                  Show / Hide Answer
+                </button>
+                <div id="qb-ans-${q.id}" class="hidden mt-3 pt-3 border-t border-slate-700/70 text-sm text-slate-200 leading-relaxed">
+                  ${q.a}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindQuestionBankEvents() {
+      ['qbPartFilter', 'qbMarksFilter', 'qbTypeFilter'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', () => {
+          qbFilters.part = document.getElementById('qbPartFilter').value;
+          qbFilters.marks = document.getElementById('qbMarksFilter').value;
+          qbFilters.type = document.getElementById('qbTypeFilter').value;
+          render();
+        });
+      });
+    }
+
+    // =========================================================================
+    // ACTIVE RECALL / PRACTICE MODE
+    // =========================================================================
+    let practiceIndex = 0;
+
+    function renderPracticeMode() {
+      const q = ALL_QUESTIONS[practiceIndex % ALL_QUESTIONS.length];
+      const status = state.practiceStatus[q.id];
+
+      return `
+        <div class="space-y-5 fade-in max-w-3xl">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl font-extrabold text-white">Active Recall Practice</h2>
+              <p class="text-sm text-slate-300 mt-1">Write your answer mentally or below, then reveal the model answer.</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-navy-900 border border-blue-500/25 text-blue-300">
+              ${(practiceIndex % ALL_QUESTIONS.length) + 1} / ${ALL_QUESTIONS.length}
+            </span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-violet-500/25 text-violet-200">${q.marks} Marks</span>
+                <span class="text-xs text-slate-400">${q.topicTitle}</span>
+              </div>
+              ${status ? `<span class="text-xs px-2.5 py-0.5 rounded-full ${status === 'understood' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${status === 'understood' ? '✓ Understood' : '↻ Need Revision'}</span>` : ''}
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-white whitespace-pre-line">${q.q}</h3>
+
+            <textarea rows="4" placeholder="Practice writing key bullet points here..." class="w-full p-3.5 rounded-xl bg-navy-950/90 border border-blue-500/20 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-400"></textarea>
+
+            <div class="flex flex-wrap gap-3">
+              <button id="revealPracticeBtn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition">
+                Reveal Model Answer
+              </button>
+              <button id="prevPracticeBtn" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-sm font-medium transition">← Previous</button>
+              <button id="nextPracticeBtn" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-sm font-medium transition">Next →</button>
+            </div>
+
+            <div id="practiceAnswerBox" class="hidden pt-4 border-t border-slate-700/70 space-y-4">
+              <div class="text-sm text-slate-200 leading-relaxed">${q.a}</div>
+              <div class="flex flex-wrap items-center gap-2 pt-2">
+                <span class="text-xs text-slate-400 mr-1">Self-Assessment:</span>
+                <button data-assess="understood" data-qid="${q.id}" class="assess-btn px-3.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-300 text-xs font-bold transition">✓ Understood</button>
+                <button data-assess="revision" data-qid="${q.id}" class="assess-btn px-3.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-amber-300 text-xs font-bold transition">↻ Need Revision</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindPracticeEvents() {
+      const revealBtn = document.getElementById('revealPracticeBtn');
+      const box = document.getElementById('practiceAnswerBox');
+      if (revealBtn && box) revealBtn.addEventListener('click', () => box.classList.toggle('hidden'));
+
+      document.getElementById('nextPracticeBtn')?.addEventListener('click', () => {
+        practiceIndex++;
+        render();
+      });
+      document.getElementById('prevPracticeBtn')?.addEventListener('click', () => {
+        practiceIndex = (practiceIndex - 1 + ALL_QUESTIONS.length) % ALL_QUESTIONS.length;
+        render();
+      });
+      document.querySelectorAll('.assess-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.practiceStatus[btn.dataset.qid] = btn.dataset.assess;
+          saveState();
+          showToast(btn.dataset.assess === 'understood' ? 'Great! Marked as understood.' : 'Added to your revision list.');
+          render();
+        });
+      });
+    }
+
+    function bindCommonEvents() {}
+
+    // =========================================================================
+    // SEARCH & GLOBAL LISTENERS
+    // =========================================================================
+    function init() {
+      loadState();
+      updateSidebarProgress();
+
+      // Sidebar Nav Buttons
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTopicId = null;
+          setSection(btn.dataset.section);
+        });
+      });
+
+      // Mobile menu toggle
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('hidden');
+      });
+
+      // Continue learning button
+      document.getElementById('continueLearningBtn').addEventListener('click', () => {
+        const last = TOPICS.find(t => t.id === state.lastTopicId) || TOPICS[0];
+        setSection(last.part, last.id);
+      });
+
+      // Reset modal
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('resetProgressBtn').addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('cancelResetBtn').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = { completedTopics: [], lastTopicId: 'a1', practiceStatus: {}, currentSection: 'dashboard', activeTopicId: null, activeTopicTab: 'bangla' };
+        modal.classList.add('hidden');
+        updateSidebarProgress();
+        render();
+        showToast('All study progress reset.');
+      });
+
+      // Live Search
+      const searchInput = document.getElementById('globalSearchInput');
+      const resultsBox = document.getElementById('searchResultsBox');
+      searchInput.addEventListener('input', () => {
+        const term = searchInput.value.trim().toLowerCase();
+        if (!term) {
+          resultsBox.classList.add('hidden');
+          resultsBox.innerHTML = '';
+          return;
+        }
+        const hits = TOPICS.filter(t =>
+          t.title.toLowerCase().includes(term) ||
+          t.bangla.toLowerCase().includes(term) ||
+          t.quickRev.toLowerCase().includes(term) ||
+          t.terms.some(v => v.term.toLowerCase().includes(term))
+        );
+        const chapterHits = Object.values(FULL_CHAPTERS).filter(ch =>
+          ch.title.toLowerCase().includes(term) ||
+          ch.sections.some(s => s.heading.toLowerCase().includes(term) || s.content.toLowerCase().includes(term))
+        );
+        const combinedHtml = [
+          ...chapterHits.map(ch => `
+            <button onclick="document.getElementById('searchResultsBox').classList.add('hidden'); document.getElementById('globalSearchInput').value=''; setSection('${ch.id}');" class="w-full text-left px-3 py-2 hover:bg-navy-800 transition">
+              <p class="text-xs font-bold text-sky-300">${ch.title}</p>
+              <p class="text-[11px] text-slate-400">Full Chapter Overview</p>
+            </button>
+          `),
+          ...hits.map(h => `
+            <button onclick="document.getElementById('searchResultsBox').classList.add('hidden'); document.getElementById('globalSearchInput').value=''; setSection('${h.part}','${h.id}');" class="w-full text-left px-3 py-2 hover:bg-navy-800 transition">
+              <p class="text-xs font-bold text-blue-300">${h.title}</p>
+              <p class="text-[11px] text-slate-400">${h.partLabel}</p>
+            </button>
+          `)
+        ].join('');
+        resultsBox.innerHTML = combinedHtml || `<p class="px-3 py-2 text-xs text-slate-400">No topics matched "${term}".</p>`;
+        resultsBox.classList.remove('hidden');
+      });
+
+      render();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
