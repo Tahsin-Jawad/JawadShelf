@@ -352,6 +352,15 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 41850
       },
       {
+        "id": "CH 8 9 10 exam_question_bank_answer_preparation.html",
+        "title": "CH 8 9 10 Exam Question Bank Answer Preparation",
+        "filename": "CH 8 9 10 exam_question_bank_answer_preparation.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/CSE%20345/Others/CH%208%209%2010%20exam_question_bank_answer_preparation.html",
+        "sizeInBytes": 248690
+      },
+      {
         "id": "CH-9.html",
         "title": "CH 9",
         "filename": "CH-9.html",
