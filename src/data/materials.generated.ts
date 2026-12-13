@@ -441,13 +441,13 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 300448
       },
       {
-        "id": "development_and_environment_study_notes.html",
-        "title": "Development And Environment Study Notes",
-        "filename": "development_and_environment_study_notes.html",
+        "id": "Development.html",
+        "title": "Development",
+        "filename": "Development.html",
         "type": "HTML",
         "extension": "html",
-        "url": "/materials/GEN%20203/Others/development_and_environment_study_notes.html",
-        "sizeInBytes": 137563
+        "url": "/materials/GEN%20203/Others/Development.html",
+        "sizeInBytes": 164020
       },
       {
         "id": "Final prep by Claude.html",
