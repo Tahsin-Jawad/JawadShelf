@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Normalization (1NF, 2NF, 3NF) — Complete Exam Study Notes</title>
+    <!-- MathJax for crisp mathematical & functional dependency notation -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                macros: {
+                    fd: '\\rightarrow',
+                    cl: '^{+}'
+                }
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: #eff6ff;
+            --border: #e2e8f0;
+            --success-bg: #ecfdf5;
+            --success-border: #10b981;
+            --success-text: #065f46;
+            --warn-bg: #fffbeb;
+            --warn-border: #f59e0b;
+            --warn-text: #92400e;
+            --danger-bg: #fef2f2;
+            --danger-border: #ef4444;
+            --danger-text: #991b1b;
+            --bangla-bg: #f5f3ff;
+            --bangla-border: #8b5cf6;
+            --bangla-text: #4c1d95;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --sidebar-width: 290px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0b1120;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #0f172a;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent: #60a5fa;
+            --accent-hover: #93c5fd;
+            --accent-soft: #1e3a8a;
+            --border: #334155;
+            --success-bg: #064e3b;
+            --success-border: #34d399;
+            --success-text: #a7f3d0;
+            --warn-bg: #451a03;
+            --warn-border: #fbbf24;
+            --warn-text: #fde68a;
+            --danger-bg: #450a0a;
+            --danger-border: #f87171;
+            --danger-text: #fecaca;
+            --bangla-bg: #2e1065;
+            --bangla-border: #a78bfa;
+            --bangla-text: #ddd6fe;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            display: flex;
+            min-height: 100vh;
+            transition: background-color 0.25s, color 0.25s;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 1.5rem 1.25rem;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar-header p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .nav-group-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin: 1.25rem 0 0.5rem 0.5rem;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 0.42rem 0.65rem;
+            border-radius: 6px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Top Mobile Bar & Controls */
+        .top-controls {
+            position: fixed;
+            top: 1rem;
+            right: 1.5rem;
+            z-index: 1100;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-control {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+        }
+
+        .btn-control:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1100;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 2.5rem 3rem 5rem 3rem;
+            max-width: 1100px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            padding: 2.25rem;
+            border-radius: 14px;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-banner .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-banner h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-banner p {
+            font-size: 0.98rem;
+            opacity: 0.92;
+        }
+
+        /* Cards & Sections */
+        section.topic-section {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        h2.section-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.65rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-num {
+            background-color: var(--accent);
+            color: #ffffff;
+            font-size: 0.85rem;
+            padding: 0.15rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        h3 {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 1.5rem 0 0.65rem 0;
+        }
+
+        h4 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 1.15rem 0 0.45rem 0;
+        }
+
+        p {
+            margin-bottom: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        ul, ol {
+            margin: 0.5rem 0 1rem 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Callout Boxes */
+        .callout {
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            border-left: 4px solid;
+            margin: 1.15rem 0;
+            font-size: 0.95rem;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .callout-def {
+            background-color: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .callout-bangla {
+            background-color: var(--bangla-bg);
+            border-color: var(--bangla-border);
+            color: var(--bangla-text);
+        }
+
+        .callout-mistake {
+            background-color: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: var(--danger-text);
+        }
+
+        .callout-tip {
+            background-color: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text);
+        }
+
+        .callout-syllabus {
+            background-color: var(--warn-bg);
+            border-color: var(--warn-border);
+            color: var(--warn-text);
+        }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0 1.35rem 0;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-weight: 700;
+            padding: 0.7rem 0.9rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 0.6rem 0.9rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pk {
+            text-decoration: underline;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.15rem 0.55rem;
+            border-radius: 5px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .tag-pdf { background: #dbeafe; color: #1e40af; }
+        .tag-extra { background: #fce7f3; color: #9d174d; }
+        .tag-easy { background: #dcfce7; color: #166534; }
+        .tag-med { background: #fef3c7; color: #92400e; }
+        .tag-hard { background: #fee2e2; color: #991b1b; }
+        .tag-valid { background: #dcfce7; color: #166534; }
+        .tag-invalid { background: #fee2e2; color: #991b1b; }
+
+        /* Decomposition Diagrams */
+        .decomp-box {
+            background-color: var(--bg-tertiary);
+            border: 1px dashed var(--accent);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            text-align: center;
+        }
+
+        .decomp-root {
+            display: inline-block;
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--accent);
+            padding: 0.55rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .decomp-arrows {
+            font-size: 1.25rem;
+            color: var(--accent);
+            margin: 0.45rem 0;
+            font-weight: 800;
+        }
+
+        .decomp-children {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 0.35rem;
+        }
+
+        .decomp-child {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--success-border);
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            min-width: 190px;
+            text-align: left;
+            font-size: 0.88rem;
+        }
+
+        .decomp-child strong {
+            color: var(--success-text);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Step boxes for math calculations */
+        .calc-box {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin: 0.85rem 0;
+            font-size: 0.94rem;
+        }
+
+        /* Collapsible Practice Solutions */
+        .practice-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.35rem;
+            margin-bottom: 1.25rem;
+            background-color: var(--bg-tertiary);
+        }
+
+        .btn-solution {
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 0.55rem 1.1rem;
+            border-radius: 7px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.65rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn-solution:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .solution-panel {
+            display: none;
+            margin-top: 1rem;
+            padding: 1.25rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .solution-panel.open {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 4.25rem 1.25rem 3rem 1.25rem;
+            }
+        }
+
+        /* Print Friendly */
+        @media print {
+            .sidebar, .top-controls, .mobile-menu-btn, .btn-solution {
+                display: none !important;
+            }
+            .main-content {
+                margin-left: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            section.topic-section {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                break-inside: avoid-page;
+            }
+            .solution-panel {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="btn-control mobile-menu-btn" onclick="toggleSidebar()">☰ Contents</button>
+
+    <div class="top-controls">
+        <button class="btn-control" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+        <button class="btn-control" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>Database Normalization</h1>
+            <p>Syllabus: 1NF, 2NF &amp; 3NF (Exam Edition)</p>
+        </div>
+
+        <div class="nav-group-title">Part I: Chapter Concepts</div>
+        <ul class="nav-links">
+            <li><a href="#sec-intro">1. What is Normalization?</a></li>
+            <li><a href="#sec-why">2. Why Normalization is Needed</a></li>
+            <li><a href="#sec-anomalies">3. Data Anomalies</a></li>
+            <li><a href="#sec-fd">4. Functional Dependency (FD)</a></li>
+            <li><a href="#sec-fd-types">5. Types of FD</a></li>
+            <li><a href="#sec-keys">6. Super Key &amp; Candidate Key</a></li>
+            <li><a href="#sec-prime">7. Prime &amp; Non-Prime Attributes</a></li>
+            <li><a href="#sec-closure">8. Attribute Closure ($X^+$)</a></li>
+            <li><a href="#sec-1nf">9. First Normal Form (1NF)</a></li>
+            <li><a href="#sec-2nf">10. Second Normal Form (2NF)</a></li>
+            <li><a href="#sec-3nf">11. Third Normal Form (3NF)</a></li>
+        </ul>
+
+        <div class="nav-group-title">Part II: Worked Examples</div>
+        <ul class="nav-links">
+            <li><a href="#pdf-ex-1">PDF Ex A: Student-Subjects-Results</a></li>
+            <li><a href="#pdf-ex-2">PDF Ex B: $R(ABCDEF)$ Decomposition</a></li>
+            <li><a href="#extra-examples">Extra Original Examples (6 Cases)</a></li>
+        </ul>
+
+        <div class="nav-group-title">Part III: Exam &amp; Previous Qs</div>
+        <ul class="nav-links">
+            <li><a href="#exam-solved">Exam-Style Solved Qs (5 Qs)</a></li>
+            <li><a href="#prev-q-main">★ Previous Questions (Complete)</a></li>
+            <li><a href="#practice-sec">Practice Questions (Interactive)</a></li>
+            <li><a href="#exam-prep">Quick Revision &amp; Exam Cheat Sheet</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="hero-banner">
+            <span class="badge">Chapter 7: Normalization • Complete Exam Preparation Guide</span>
+            <h1>Database Normalization (1NF, 2NF &amp; 3NF)</h1>
+            <p>Based strictly on your lecture slides (<em>9. Normalization.pdf</em> — Silberschatz, Korth &amp; Sudarshan) with step-by-step derivations, Bangla conceptual intuition, extra examples, and complete solutions to all Previous Questions.</p>
+        </div>
+
+        <div class="callout callout-syllabus">
+            <span class="callout-title">📌 Syllabus Scope Notice (Strictly Followed)</span>
+            Your syllabus covers <strong>1NF, 2NF, and 3NF only</strong>. Although <em>BCNF (Boyce-Codd Normal Form)</em> appears on slides 5, 9, 43–45, and 56 of your PDF, <strong>BCNF is outside your syllabus</strong> and is intentionally excluded from chapter teaching and normal-form targets so you stay 100% focused on what will be tested in your exam.
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1: WHAT IS NORMALIZATION -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="sec-intro">
+            <h2 class="section-title"><span class="section-num">01</span> What is Database Normalization?</h2>
+
+            <div class="callout callout-def">
+                <span class="callout-title">Exam Definition (From PDF Slide 2)</span>
+                <strong>Database Normalization</strong> is the systematic process of organizing data in a relational database to <strong>minimize data redundancy</strong> (duplicate data) and <strong>undesirable dependencies</strong> by decomposing a large, poorly structured table into smaller, well-structured, related tables.
+            </div>
+
+            <div class="callout callout-bangla">
+                <span class="callout-title">সহজ বাংলায় বুঝুন (Easy Intuition)</span>
+                একটি বড় টেবিলে সব তথ্য (যেমন: ছাত্রের নাম, ঠিকানা, কোর্সের নাম, কোর্সের ফি, গ্রেড) একসাথে রাখলে একই তথ্য বারবার লিখতে হয় এবং ডাটা আপডেট বা ডিলিট করতে গেলে নানা সমস্যা তৈরি হয়। Normalization হলো সেই বড় টেবিলটিকে নিয়ম মেনে ছোট ছোট যুক্তিসঙ্গত টেবিলে ভাগ করার পদ্ধতি, যাতে তথ্যের পুনরাবৃত্তি (redundancy) কমে এবং ডাটা নির্ভুল থাকে।
+            </div>
+
+            <h3>Key Advantages of Normalization (PDF Slide 2)</h3>
+            <ul>
+                <li><strong>Improving Data Integrity:</strong> Prevents contradictory or inconsistent data across rows because each fact is stored in only one place.</li>
+                <li><strong>Reducing Data Redundancy:</strong> Eliminates unnecessary repetition of identical values (e.g., repeating a student's address or department budget in every row).</li>
+                <li><strong>More Efficient Storage &amp; Maintenance:</strong> Saves disk space and makes Insert, Update, and Delete operations safe and clean.</li>
+                <li><strong>Important Caution (Over-Normalization):</strong> Splitting tables too aggressively (over-normalization) requires too many <code>JOIN</code> operations during queries, which can slow down retrieval performance.</li>
+            </ul>
+
+            <div class="callout callout-mistake">
+                <span class="callout-title">⚠️ Common Exam Mistake</span>
+                Writing "Normalization deletes duplicate rows" is inaccurate. Normalization <strong>eliminates redundant storage of attributes</strong> by splitting tables based on functional dependencies while preserving all original data via lossless joins.
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: WHY IS NORMALIZATION NEEDED -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="sec-why">
+            <h2 class="section-title"><span class="section-num">02</span> Why is Normalization Needed? (PDF Slide 4 Example)</h2>
+
+            <p>In Slide 4 of your PDF, suppose we combine two relations—<code>instructor</code> and <code>department</code>—into a single large table named <code>in_dep(ID, name, salary, dept_name, building, budget)</code>:</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>name</th>
+                            <th>salary</th>
+                            <th>dept_name</th>
+                            <th>building</th>
+                            <th>budget</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>22222</td><td>Einstein</td><td>95000</td><td>Physics</td><td>Watson</td><td>70000</td></tr>
+                        <tr><td>12121</td><td>Wu</td><td>90000</td><td>Finance</td><td>Painter</td><td>120000</td></tr>
+                        <tr><td>32343</td><td>El Said</td><td>60000</td><td>History</td><td>Painter</td><td>50000</td></tr>
+                        <tr><td>45565</td><td>Katz</td><td>75000</td><td>Comp. Sci.</td><td>Taylor</td><td>100000</td></tr>
+                        <tr><td>98345</td><td>Kim</td><td>80000</td><td>Elec. Eng.</td><td>Taylor</td><td>85000</td></tr>
+                        <tr><td>76766</td><td>Crick</td><td>72000</td><td>Biology</td><td>Watson</td><td>90000</td></tr>
+                        <tr><td>10101</td><td>Srinivasan</td><td>65000</td><td>Comp. Sci.</td><td>Taylor</td><td>100000</td></tr>
+                        <tr><td>83821</td><td>Brandt</td><td>92000</td><td>Comp. Sci.</td><td>Taylor</td><td>100000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Two Major Problems in This Unnormalized Design</h3>
+            <ol>
+                <li><strong>Repetition of Information (Redundancy):</strong> Notice <code>Comp. Sci.</code> appears 3 times (for Katz, Srinivasan, Brandt). Every time, <code>Taylor</code> and <code>100000</code> are repeated. If Comp. Sci. has 200 instructors, its building and budget are duplicated 200 times!</li>
+                <li><strong>Need to Use NULL Values:</strong> Suppose the university creates a brand-new department called <code>Robotics</code> in building <code>Newton</code> with budget <code>150000</code>, but no instructor has been hired yet. In <code>in_dep</code>, we cannot insert this department unless we put <code>NULL</code> in <code>ID</code> (which violates Primary Key rules!).</li>
+            </ol>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: DATA ANOMALIES -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="sec-anomalies">
+            <h2 class="section-title"><span class="section-num">03</span> Data Anomalies (PDF Slide 3 &amp; Previous Qs)</h2>
+
+            <div class="callout callout-def">
+                <span class="callout-title">Definition (From PDF Slide 3)</span>
+                <strong>Data Anomalies</strong> are unexpected, undesirable, or inconsistent outcomes that occur when inserting, updating, or deleting data in a poorly structured (unnormalized) database table.
+            </div>
+
+            <div class="callout callout-bangla">
+                <span class="callout-title">সহজ বাংলায় বুঝুন</span>
+                টেবিল ঠিকমতো ভাগ না করলে ডাটা যোগ (Insert), পরিবর্তন (Update), বা মুছে ফেলার (Delete) সময় যে অসঙ্গতি বা তথ্য হারানোর সমস্যা দেখা দেয়, তাকেই <strong>Data Anomaly</strong> বলে।
+            </div>
+
+            <h3>1. Insertion Anomaly (যোগ করার সমস্যা)</h3>
+            <ul>
+                <li><strong>Definition:</strong> An insertion anomaly occurs when we cannot insert certain valid data into a table because other unrelated data is missing.</li>
+                <li><strong>Practical Example (from PDF Slide 4):</strong> In <code>in_dep</code>, we cannot record a newly opened department (e.g., <code>dept_name = "AI"</code>, <code>building = "Turing"</code>, <code>budget = 95000</code>) until at least one instructor joins that department, because <code>ID</code> is the primary key and cannot be <code>NULL</code>.</li>
+            </ul>
+
+            <h3>2. Update Anomaly (পরিবর্তন করার সমস্যা)</h3>
+            <ul>
+                <li><strong>Definition:</strong> An update anomaly occurs when the same piece of information is stored in multiple rows, so updating it requires modifying every single copy; if even one row is missed, the database becomes inconsistent.</li>
+                <li><strong>Practical Example:</strong> In <code>in_dep</code>, if the <code>Comp. Sci.</code> department budget increases from <code>100000</code> to <code>120000</code>, we must update it in Katz's row, Srinivasan's row, and Brandt's row. If we forget Brandt's row, Comp. Sci. will show two different budgets in the same table!</li>
+            </ul>
+
+            <h3>3. Deletion Anomaly (মুছে ফেলার সমস্যা)</h3>
+            <ul>
+                <li><strong>Definition:</strong> A deletion anomaly occurs when deleting a record causes the unintentional loss of other valuable, unrelated information stored in the same row.</li>
+                <li><strong>Practical Example:</strong> In <code>in_dep</code>, <code>Kim (98345)</code> is the only instructor in the <code>Elec. Eng.</code> department. If Kim resigns and we delete Kim's row, we automatically lose all information about the <code>Elec. Eng.</code> department (its building <code>Taylor</code> and budget <code>85000</code>).</li>
+            </ul>
+
+            <div class="callout callout-mistake">
+                <span class="callout-title">⚠️ Common Exam Mistake</span>
+                Students often mix up <strong>Deletion Anomaly</strong> and <strong>Update Anomaly</strong>. Always mention <em>unintended loss of secondary facts</em> for Deletion Anomaly, and <em>data inconsistency caused by partial updates of repeated facts</em> for Update Anomaly.
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: FUNCTIONAL DEPENDENCY -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="sec-fd">
+            <h2 class="section-title"><span class="section-num">04</span> Functional Dependency (FD)</h2>
+
+            <div class="callout callout-def">
+                <span class="callout-title">Definition</span>
+                A <strong>Functional Dependency</strong>, denoted by $X \rightarrow Y$, is a constraint between two sets of attributes $X$ and $Y$ in a relation $R$. It states that if two tuples (rows) have the same value for attribute(s) $X$, they <strong>must</strong> also have the same value for attribute(s) $Y$. We say "$X$ functionally determines $Y$" or "$Y$ is functionally dependent on $X$".
+            </div>
+
+            <div class="callout callout-bangla">
+                <span class="callout-title">সহজ বাংলায় বুঝুন</span>
+                $X \rightarrow Y$ মানে হলো: তুমি যদি $X$-এর মান জানো, তবে $Y$-এর একটি নির্দিষ্ট মান নিশ্চিতভাবে বের করতে পারবে। যেমন: তোমার <code>Student_ID</code> জানা থাকলে তোমার <code>Student_Name</code> নিশ্চিতভাবে জানা যায়, তাই $\text{Student\_ID} \rightarrow \text{Student\_Name}$। কিন্তু একই নামের দুইজন ছাত্র থাকতে পারে, তাই $\text{Student\_Name} \rightarrow \text{Student\_ID}$ সত্য নয়।
+            </div>
+
+            <h3>Terminology</h3>
+            <ul>
+                <li><strong>Determinant (L.H.S.):</strong> The attribute(s) on the left-hand side of the arrow ($X$).</li>
+                <li><strong>Dependent (R.H.S.):</strong> The attribute(s) on the right-hand side of the arrow ($Y$).</li>
+                <li><strong>Trivial FD:</strong> $X \rightarrow Y$ is trivial if $Y \subseteq X$ (e.g., $AB \rightarrow A$). Trivial FDs are always true and never violate any normal form.</li>
+                <li><strong>Non-Trivial FD:</strong> $X \rightarrow Y$ is non-trivial if $Y \not\subseteq X$ (e.g., $A \rightarrow B$).</li>
+            </ul>
+
+            <h3>Practical Table Check (How to Identify Valid FDs from Data)</h3>
+            <p>Consider this sample table (similar to PDF Slide 58):</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>A</th><th>B</th><th>C</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>10</td><td>100</td></tr>
+                        <tr><td>2</td><td>20</td><td>100</td></tr>
+                        <tr><td>1</td><td>10</td><td>200</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul>
+                <li><strong>Is $A \rightarrow B$ valid?</strong> Look at rows where $A = 1$ (Row 1 and Row 3). In both rows, $B = 10$. For $A = 2$, $B = 20$. No same $A$ has two different $B$'s. So $A \rightarrow B$ is <strong>Valid</strong>.</li>
+                <li><strong>Is $A \rightarrow C$ valid?</strong> Look at $A = 1$: Row 1 has $C = 100$, while Row 3 has $C = 200$. Same $A$ gives different $C$'s! So $A \rightarrow C$ is <strong>Invalid</strong>.</li>
+                <li><strong>Is $C \rightarrow A$ valid?</strong> Look at $C = 100$: Row 1 has $A = 1$, while Row 2 has $A = 2$. Same $C$ gives different $A$'s! So $C \rightarrow A$ is <strong>Invalid</strong>.</li>
+            </ul>
+
+            <div class="callout callout-mistake">
+                <span class="callout-title">⚠️ Common Exam Mistake</span>
+                Never assume $X \rightarrow Y$ implies $Y \rightarrow X$. Functional dependency is <strong>one-directional</strong>!
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 5: TYPES OF FUNCTIONAL DEPENDENCY -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="sec-fd-types">
+            <h2 class="section-title"><span class="section-num">05</span> Types of Functional Dependency</h2>
+
+            <h3>1. Full Functional Dependency</h3>
+            <div class="callout callout-def">
+                <span class="callout-title">Definition</span>
+                In a relation $R$, an attribute $Y$ is <strong>fully functionally dependent</strong> on a composite determinant $X$ (written $X \rightarrow Y$) if $Y$ depends on the <strong>entire</strong> set $X$, and does <strong>not</strong> depend on any proper subset of $X$.
+            </div>
+            <p><strong>Example:</strong> In <code>Results(StudentID, Subject, Grade)</code> (PDF Slide 30), the key is $(\text{StudentID}, \text{Subject})$. You need <em>both</em> StudentID and Subject to know the Grade. Neither StudentID alone nor Subject alone can determine Grade. Thus, $(\text{StudentID}, \text{Subject}) \rightarrow \text{Grade}$ is a <strong>Full Functional Dependency</strong>.</p>
+
+            <h3>2. Partial Functional Dependency (Causes 2NF Violation)</h3>
+            <div class="callout callout-def">
+                <span class="callout-title">Definition</span>
+                A <strong>Partial Dependency</strong> exists when a <strong>non-prime attribute</strong> is functionally dependent on only a <strong>proper subset (part) of a Candidate Key</strong> rather than the whole Candidate Key.
+            </div>
+            <div class="callout callout-bangla">
+                <span class="callout-title">সহজ বাংলায় বুঝুন</span>
+                যদি Candidate Key একাধিক অ্যাট্রিবিউট মিলে তৈরি হয় (Composite Key), এবং কোনো Non-prime অ্যাট্রিবিউট পুরো Key-এর ওপর নির্ভর না করে Key-এর <strong>একটি অংশের</strong> ওপর নির্ভর করে, তবে তাকে <strong>Partial Dependency</strong> বলে।
+            </div>
+            <p><strong>Example (PDF Slide 7):</strong> Given $R(ABCDEF)$, Candidate Key $= EC$, and FD $E \rightarrow A$. Here, $A$ is a non-prime attribute, and $E$ is only <em>part</em> of the candidate key $EC$. Hence, $E \rightarrow A$ is a <strong>Partial Dependency</strong>.</p>
+
+            <h3>3. Transitive Functional Dependency (Causes 3NF Violation)</h3>
+            <div class="callout callout-def">
+                <span class="callout-title">Definition</span>
+                A <strong>Transitive Dependency</strong> occurs when a non-prime attribute depends on another non-prime attribute (i.e., $X \rightarrow Y$ and $Y \rightarrow Z$, where $X$ is a candidate key, and both $Y$ and $Z$ are non-prime attributes, so $X \rightarrow Z$ holds indirectly through $Y$).
+            </div>
+            <div class="callout callout-bangla">
+                <span class="callout-title">সহজ বাংলায় বুঝুন</span>
+                যদি একটি Non-prime অ্যাট্রিবিউট আরেকটি Non-prime অ্যাট্রিবিউটকে নির্ধারণ করে ($Y \rightarrow Z$, যেখানে $Y$ ও $Z$ কেউই Candidate Key-এর অংশ নয়), তবে তাকে <strong>Transitive Dependency</strong> বলে। যেমন: $\text{StudentID} \rightarrow \text{HouseName}$ এবং $\text{HouseName} \rightarrow \text{HouseColor}$। এখানে <code>HouseColor</code> পরোক্ষভাবে <code>StudentID</code>-এর ওপর নির্ভরশীল।
+            </div>
+            <p><strong>Example (PDF Slide 8):</strong> Given $R(ABCD)$, Candidate Key $= AB$, and FDs $AB \rightarrow C$ and $C \rightarrow D$. Both $C$ and $D$ are non-prime attributes. Since non-prime $C$ determines non-prime $D$ ($C \rightarrow D$), $AB \rightarrow D$ is a <strong>Transitive Dependency</strong>.</p>
+
+            <div class="callout callout-mistake">
+                <span class="callout-title">⚠️ Common Exam Mistake</span>
+                If $Y \rightarrow Z$ has a <strong>Prime Attribute</strong> on the R.H.S. (e.g., $Z$ is part of a candidate key), it is <strong>NOT</strong> a 3NF-violating transitive dependency! Both $Y$ (not a superkey) and $Z$ (non-prime) must fail the 3NF rule.
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 6: SUPER KEY AND CANDIDATE KEY -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="sec-keys">
+            <h2 class="section-title"><span class="section-num">06</span> Super Key and Candidate Key</h2>
+
+            <div class="callout callout-def">
+                <span class="callout-title">Definitions</span>
+                <ul>
+                    <li><strong>Super Key (SK):</strong> Any set of one or more attributes whose attribute closure ($X^+$) contains <strong>all attributes</strong> of the relation $R$. A super key uniquely identifies every tuple, even if it contains extra (unnecessary) attributes.</li>
+                    <li><strong>Candidate Key (CK):</strong> A <strong>minimal Super Key</strong>—meaning a Super Key from which <strong>no attribute can be removed</strong> without losing the property of uniquely identifying all attributes of $R$.</li>
+                </ul>
+            </div>
+
+            <h3>How to Find ALL Candidate Keys in Exams (Foolproof 4-Step Method)</h3>
+            <div class="calc-box">
+                <ol>
+                    <li><strong>Classify all attributes of $R$ into 3 buckets:</strong>
+                        <ul>
+                            <li><strong>Left-Only / Never on R.H.S. (Essential Attributes):</strong> Attributes that <em>never appear on the right-hand side</em> of any FD. <strong>Golden Rule:</strong> Every Candidate Key <em>must</em> contain all of these attributes!</li>
+                            <li><strong>Right-Only (Non-Essential):</strong> Attributes that appear <em>only on the R.H.S.</em> and never on the L.H.S. They will <strong>never</strong> be part of any Candidate Key (unless the relation has no FDs).</li>
+                            <li><strong>Both Sides (Middle Attributes):</strong> Attributes appearing on both L.H.S. and R.H.S. We test combinations of Essential + Middle attributes.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Compute Closure of Essential Attributes:</strong> If $(\text{Essential})^+ = R$, then that single set is the <strong>only</strong> Candidate Key!</li>
+                    <li><strong>Expand by adding 1 Middle Attribute at a time:</strong> Test $(\text{Essential} \cup \{X\})^+$. Whenever a set reaches all attributes of $R$, record it as a Candidate Key.</li>
+                    <li><strong>Check Minimality:</strong> Ensure no Candidate Key is a proper subset of another Candidate Key.</li>
+                </ol>
+            </div>
+
+            <div class="callout callout-mistake">
+                <span class="callout-title">⚠️ Common Exam Mistake</span>
+                Stopping after finding just <strong>one</strong> Candidate Key! In your PDF (Slide 48), $R(ABCDEF)$ has <strong>four</strong> candidate keys: $AB, FB, EB, CB$. If you miss even one candidate key, your list of Prime and Non-Prime attributes will be wrong, ruining your 2NF and 3NF checks!
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 7: PRIME AND NON-PRIME ATTRIBUTES -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="sec-prime">
+            <h2 class="section-title"><span class="section-num">07</span> Prime and Non-Prime Attributes</h2>
+
+            <div class="callout callout-def">
+                <span class="callout-title">Definitions (PDF Slides 7, 8, 49)</span>
+                <ul>
+                    <li><strong>Prime Attribute:</strong> Any attribute that belongs to <strong>at least one Candidate Key</strong> of the relation $R$. (Prime Attributes = Union of all Candidate Keys).</li>
+                    <li><strong>Non-Prime Attribute:</strong> Any attribute of $R$ that does <strong>not</strong> belong to any Candidate Key.</li>
+                </ul>
+            </div>
+
+            <h3>Example (From PDF Slide 49)</h3>
+            <p>Suppose $R = \{A, B, C, D, E, F\}$ and the Candidate Keys are $\text{CK} = \{AB, FB, EB, CB\}$.</p>
+            <ul>
+                <li><strong>Prime Attributes:</strong> Take all unique letters present in $\{AB, FB, EB, CB\} \implies \{A, B, C, E, F\}$.</li>
+                <li><strong>Non-Prime Attributes:</strong> All remaining attributes in $R \implies \{D\}$.</li>
+            </ul>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 8: ATTRIBUTE CLOSURE -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="sec-closure">
+            <h2 class="section-title"><span class="section-num">08</span> Attribute Closure ($X^+$)</h2>
+
+            <div class="callout callout-def">
+                <span class="callout-title">Definition</span>
+                The <strong>Attribute Closure</strong> of a set of attributes $X$ under a set of functional dependencies $F$, denoted by $X^+$, is the set of all attributes that can be functionally determined by $X$ using the FDs in $F$.
+            </div>
+
+            <h3>Step-by-Step Algorithm to Compute $X^+$</h3>
+            <div class="calc-box">
+                <ol>
+                    <li>Start with $\text{result} = X$ (every attribute determines itself by Reflexivity).</li>
+                    <li>Scan every FD $A \rightarrow B$ in $F$. If $A \subseteq \text{result}$ (all attributes on the L.H.S. are already inside $\text{result}$), add $B$ to $\text{result}$ ($\text{result} = \text{result} \cup B$).</li>
+                    <li>Repeat Step 2 until a full pass adds <strong>no new attributes</strong> to $\text{result}$.</li>
+                    <li>Return $\text{result}$ as $X^+$.</li>
+                </ol>
+            </div>
+
+            <h3>Practical Example (From PDF Slide 48)</h3>
+            <p>Given $R(ABCDEF)$ and $F = \{AB \rightarrow C,\; C \rightarrow D,\; C \rightarrow E,\; E \rightarrow F,\; F \rightarrow A\}$. Let's compute $(FB)^+$:</p>
+            <div class="calc-box">
+                <ul>
+                    <li><strong>Initial:</strong> $(FB)^+ = \{F, B\}$</li>
+                    <li>Using $F \rightarrow A$ (since $F \in \{F, B\}$): $(FB)^+ = \{F, B, A\}$</li>
+                    <li>Using $AB \rightarrow C$ (since $A, B \in \{F, B, A\}$): $(FB)^+ = \{F, B, A, C\}$</li>
+                    <li>Using $C \rightarrow D$ (since $C \in \{F, B, A, C\}$): $(FB)^+ = \{F, B, A, C, D\}$</li>
+                    <li>Using $C \rightarrow E$ (since $C \in \{F, B, A, C, D\}$): $(FB)^+ = \{F, B, A, C, D, E\} = R$</li>
+                </ul>
+                Since $(FB)^+$ contains all attributes of $R$, and neither $F^+$ nor $B^+$ equals $R$, <strong>$FB$ is a Candidate Key</strong>.
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 9: FIRST NORMAL FORM (1NF) -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="sec-1nf">
+            <h2 class="section-title"><span class="section-num">09</span> First Normal Form (1NF)</h2>
+
+            <div class="callout callout-def">
+                <span class="callout-title">Definition (From PDF Slide 6)</span>
+                A relation is in <strong>First Normal Form (1NF)</strong> if the domain of every attribute contains only <strong>atomic (indivisible) values</strong>, and the value of every attribute in a tuple is a single value from that domain.
+            </div>
+
+            <h3>Four Rules of 1NF (PDF Slide 6)</h3>
+            <ol>
+                <li><strong>Atomic Values:</strong> Each cell (attribute) must contain only one single value—no sets, arrays, lists, or repeating groups.</li>
+                <li><strong>Unique Rows:</strong> Each row must be unique (no duplicate rows; a valid Primary Key must exist).</li>
+                <li><strong>Same Data Type in Columns:</strong> All values within a single column must belong to the same data type/domain.</li>
+                <li><strong>Order Doesn't Matter:</strong> The left-to-right order of columns and top-to-bottom order of rows does not affect the table's meaning.</li>
+            </ol>
+
+            <h3>How to Convert a Non-1NF Table into 1NF</h3>
+            <p>Flatten multi-valued cells by creating separate rows so every cell holds a single atomic value, and update the Primary Key (usually forming a composite key) so every row remains uniquely identifiable.</p>
+
+            <div class="callout callout-mistake">
+                <span class="callout-title">⚠️ Common Exam Mistake</span>
+                When splitting multi-valued cells into separate rows (like PDF Slide 13), students forget to <strong>update the Primary Key</strong>. In the PDF example, <code>StudentID</code> was the key before 1NF, but after flattening subjects into 3 rows, <code>StudentID</code> repeats, so the new key must become <code>(StudentID, Subject)</code>.
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 10: SECOND NORMAL FORM (2NF) -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="sec-2nf">
+            <h2 class="section-title"><span class="section-num">10</span> Second Normal Form (2NF)</h2>
+
+            <div class="callout callout-def">
+                <span class="callout-title">Definition (From PDF Slide 7 &amp; Slide 52)</span>
+                A relation $R$ is in <strong>Second Normal Form (2NF)</strong> if:
+                <ol style="margin-bottom:0;">
+                    <li>It is already in <strong>1NF</strong>, AND</li>
+                    <li><strong>No Partial Dependency exists</strong>—that is, every non-prime attribute is <strong>fully functionally dependent</strong> on every candidate key (no non-prime attribute depends on a proper subset of any candidate key).</li>
+                </ol>
+            </div>
+
+            <h3>Exam Checking Rule for 2NF (PDF Slide 52)</h3>
+            <div class="calc-box">
+                For every non-trivial FD $X \rightarrow Y$:
+                <ul>
+                    <li>If $Y$ is a <strong>Prime Attribute</strong> $\implies$ Automatically satisfies 2NF! (2NF only restricts non-prime attributes on the R.H.S.)</li>
+                    <li>If $Y$ is a <strong>Non-Prime Attribute</strong> $\implies$ Check $X$:
+                        <ul>
+                            <li>If $X$ is a <strong>proper subset (part) of ANY Candidate Key</strong> $\implies$ <strong>VIOLATES 2NF (Partial Dependency)!</strong></li>
+                            <li>Otherwise (if $X$ is a superkey, or $X$ is not a proper subset of a candidate key, e.g., $X$ is non-prime) $\implies$ Does NOT violate 2NF.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <strong>Shortcut:</strong> If all Candidate Keys consist of a <strong>single attribute</strong> (no composite keys), a 1NF relation is <em>automatically in 2NF</em>!
+            </div>
+
+            <h3>How to Decompose into 2NF</h3>
+            <p>If $X \rightarrow Y$ violates 2NF (where $X$ is part of a key and $Y$ is non-prime):</p>
+            <ol>
+                <li>Create a new relation $R_2(X \cup X^+_{\text{partial}})$ containing the partial determinant $X$ and all non-prime attributes dependent on $X$. Make $X$ the Primary Key of $R_2$.</li>
+                <li>Remove those dependent non-prime attributes from the original relation, keeping $X$ inside $R_1$ so the tables remain linked ($R_1 = R - Y$).</li>
+            </ol>
+
+            <div class="callout callout-mistake">
+                <span class="callout-title">⚠️ Common Exam Mistake</span>
+                Thinking that $C \rightarrow D$ is allowed in 2NF just because $C$ is a prime attribute. Remember: $C$ is only <strong>part</strong> of candidate key $CB$! Because $D$ is non-prime and depends on part of a key ($C$), $C \rightarrow D$ is a <strong>Partial Dependency</strong> and violates 2NF!
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 11: THIRD NORMAL FORM (3NF) -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="sec-3nf">
+            <h2 class="section-title"><span class="section-num">11</span> Third Normal Form (3NF)</h2>
+
+            <div class="callout callout-def">
+                <span class="callout-title">Definition (From PDF Slide 8 &amp; Slide 51)</span>
+                A relation $R$ is in <strong>Third Normal Form (3NF)</strong> if:
+                <ol style="margin-bottom:0;">
+                    <li>It is already in <strong>2NF</strong>, AND</li>
+                    <li><strong>No Transitive Dependency exists</strong>—no non-prime attribute functionally determines another non-prime attribute.</li>
+                </ol>
+            </div>
+
+            <h3>Exam Golden Trick for Checking 3NF (PDF Slide 8 &amp; Slide 51)</h3>
+            <div class="calc-box">
+                A relation is in <strong>3NF</strong> if and only if for <strong>EVERY non-trivial FD $X \rightarrow Y$</strong>, at least one of the following two conditions holds:
+                <ol style="margin-bottom:0;">
+                    <li><strong>$X$ (L.H.S.) is a Super Key / Candidate Key</strong>, <strong>OR</strong></li>
+                    <li><strong>$Y$ (R.H.S.) is a Prime Attribute</strong> (every attribute in $Y$ is part of some candidate key).</li>
+                </ol>
+                If <strong>both</strong> fail (i.e., $X$ is NOT a superkey <strong>AND</strong> $Y$ is a non-prime attribute), then $X \rightarrow Y$ <strong>violates 3NF</strong>!
+            </div>
+
+            <h3>How to Decompose into 3NF</h3>
+            <p>Suppose $X \rightarrow Y$ violates 3NF (where $X$ is non-prime and $Y$ is non-prime):</p>
+            <ol>
+                <li>Create a new relation $R_2(X, Y)$ with Primary Key $X$.</li>
+                <li>Keep $X$ as a Foreign Key in the original relation $R_1$ and remove $Y$ from $R_1$ ($R_1 = R - Y$).</li>
+            </ol>
+
+            <div class="callout callout-mistake">
+                <span class="callout-title">⚠️ Common Exam Mistake</span>
+                In PDF Slide 8, look at $R(ABCD)$ with $AB \rightarrow C$ and $C \rightarrow D$. Students sometimes forget to state that 3NF requires checking <strong>every</strong> FD using the two-part rule ($X$ is superkey OR $Y$ is prime). Always explicitly state both conditions in your exam script!
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PDF EXAMPLE A: STUDENT, SUBJECTS AND RESULTS -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="pdf-ex-1">
+            <h2 class="section-title"><span class="tag tag-pdf">PDF Slides 10–42</span> Example A: Student, Subjects &amp; Results</h2>
+
+            <p>Let's trace the complete visual example from Slides 10 to 42 of your PDF step by step, translating the slide diagrams into formal database notation.</p>
+
+            <h3>Step 0: Original Unnormalized Table (PDF Slide 11)</h3>
+            <p>Initially, <code>StudentID</code> is given as the Primary Key, and one row holds multiple subjects, costs, and grades for Mary Watson:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><span class="pk">StudentID</span></th>
+                            <th>StudentName</th>
+                            <th>Address</th>
+                            <th>HouseName</th>
+                            <th>HouseColor</th>
+                            <th>Subject</th>
+                            <th>SubjectCost</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>19594332X</td>
+                            <td>Mary Watson</td>
+                            <td>10 Charles Street</td>
+                            <td>Bob</td>
+                            <td>Red</td>
+                            <td>English<br>Maths<br>Info Tech</td>
+                            <td>$50<br>$50<br>$100</td>
+                            <td>B<br>A<br>B+</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>1NF Check:</strong> <strong>Not in 1NF!</strong> Why? Because <code>Subject</code>, <code>SubjectCost</code>, and <code>Grade</code> contain repeating groups (multiple values in a single cell).</p>
+
+            <h3>Step 1: Converting to 1NF (PDF Slides 13–15)</h3>
+            <p>We split the multi-valued cells into separate rows so every cell is atomic. Now <code>StudentID</code> alone repeats across rows, so the new Candidate/Primary Key becomes the composite key <strong>$(\text{StudentID}, \text{Subject})$</strong>.</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><span class="pk">StudentID</span></th>
+                            <th>StudentName</th>
+                            <th>Address</th>
+                            <th>HouseName</th>
+                            <th>HouseColor</th>
+                            <th><span class="pk">Subject</span></th>
+                            <th>SubjectCost</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>19594332X</td><td>Mary Watson</td><td>10 Charles Street</td><td>Bob</td><td>Red</td><td>English</td><td>$50</td><td>B</td></tr>
+                        <tr><td>19594332X</td><td>Mary Watson</td><td>10 Charles Street</td><td>Bob</td><td>Red</td><td>Maths</td><td>$50</td><td>A</td></tr>
+                        <tr><td>19594332X</td><td>Mary Watson</td><td>10 Charles Street</td><td>Bob</td><td>Red</td><td>Info Tech</td><td>$100</td><td>B+</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Step 2: Identifying Functional Dependencies &amp; Checking 2NF (PDF Slides 16–18)</h3>
+            <ul>
+                <li><strong>Candidate Key:</strong> $\{\text{StudentID}, \text{Subject}\}$</li>
+                <li><strong>Prime Attributes:</strong> $\text{StudentID}, \text{Subject}$</li>
+                <li><strong>Non-Prime Attributes:</strong> $\text{StudentName}, \text{Address}, \text{HouseName}, \text{HouseColor}, \text{SubjectCost}, \text{Grade}$</li>
+                <li><strong>Functional Dependencies:</strong>
+                    <ol>
+                        <li>$\text{StudentID} \rightarrow \text{StudentName}, \text{Address}, \text{HouseName}, \text{HouseColor}$ &nbsp;<strong>(Partial Dependency!)</strong></li>
+                        <li>$\text{Subject} \rightarrow \text{SubjectCost}$ &nbsp;<strong>(Partial Dependency!)</strong></li>
+                        <li>$(\text{StudentID}, \text{Subject}) \rightarrow \text{Grade}$ &nbsp;(Full Functional Dependency — OK)</li>
+                        <li>$\text{HouseName} \rightarrow \text{HouseColor}$ &nbsp;(Transitive Dependency — will be handled in 3NF)</li>
+                    </ol>
+                </li>
+            </ul>
+            <p><strong>Why it is NOT in 2NF:</strong> Non-prime attributes <code>StudentName, Address, HouseName, HouseColor</code> depend only on <code>StudentID</code> (part of the key), and <code>SubjectCost</code> depends only on <code>Subject</code> (the other part of the key).</p>
+
+            <h3>Step 3: Decomposing into 2NF (PDF Slides 19–32)</h3>
+            <p>We carve off the partial dependencies into their own tables:</p>
+            <div class="decomp-box">
+                <div class="decomp-root">1NF Table: Student_Enrollment(<u>StudentID</u>, <u>Subject</u>, StudentName, Address, HouseName, HouseColor, SubjectCost, Grade)</div>
+                <div class="decomp-arrows">↙ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↘</div>
+                <div class="decomp-children">
+                    <div class="decomp-child">
+                        <strong>STUDENT (PK: StudentID)</strong>
+                        StudentID, StudentName, Address, HouseName, HouseColor
+                    </div>
+                    <div class="decomp-child">
+                        <strong>RESULTS (PK: StudentID, Subject)</strong>
+                        StudentID, Subject, Grade
+                    </div>
+                    <div class="decomp-child">
+                        <strong>SUBJECTS (PK: Subject)</strong>
+                        Subject, SubjectCost
+                    </div>
+                </div>
+            </div>
+            <p><strong>2NF Verification (Slides 29–32):</strong> Now in <code>SUBJECTS</code>, <code>SubjectCost</code> depends fully on <code>Subject</code>; in <code>RESULTS</code>, <code>Grade</code> depends fully on <code>(StudentID, Subject)</code>; in <code>STUDENT</code>, all attributes depend fully on <code>StudentID</code>. Thus, all three tables are in <strong>2NF</strong>!</p>
+
+            <h3>Step 4: Checking 3NF &amp; Decomposing to Final 3NF Tables (PDF Slides 33–42)</h3>
+            <ul>
+                <li>Look closely at the <code>STUDENT</code> table: <code>STUDENT(<u>StudentID</u>, StudentName, Address, HouseName, HouseColor)</code>.</li>
+                <li>Here, <code>StudentID</code> is the Candidate Key. Both <code>HouseName</code> and <code>HouseColor</code> are <strong>non-prime attributes</strong>.</li>
+                <li>However, a school house determines its color: $\text{HouseName} \rightarrow \text{HouseColor}$ (Slide 34–36 notes that HouseColor depends on HouseName, a non-key attribute!).</li>
+                <li>This is a <strong>Transitive Dependency</strong> ($\text{StudentID} \rightarrow \text{HouseName} \rightarrow \text{HouseColor}$), which violates <strong>3NF</strong>!</li>
+                <li><strong>Fix (Slides 39–42):</strong> Carve off <code>HouseColor</code> into a new <code>HouseTable</code> with primary key <code>HouseName</code>, leaving <code>HouseName</code> as a foreign key in <code>StudentTable</code>.</li>
+            </ul>
+
+            <h4>Final 4 Tables in 3NF (PDF Slide 42):</h4>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Relation Name</th><th>Attributes &amp; Primary Key (Underlined)</th><th>Satisfied Normal Form</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>StudentTable</strong></td><td><code>StudentTable(<u>StudentID</u>, StudentName, Address, HouseName)</code></td><td>3NF (No transitive dependency)</td></tr>
+                        <tr><td><strong>HouseTable</strong></td><td><code>HouseTable(<u>HouseName</u>, HouseColor)</code></td><td>3NF (Single key determines HouseColor)</td></tr>
+                        <tr><td><strong>SubjectsTable</strong></td><td><code>SubjectsTable(<u>Subject</u>, SubjectCost)</code></td><td>3NF (Single key determines SubjectCost)</td></tr>
+                        <tr><td><strong>ResultsTable</strong></td><td><code>ResultsTable(<u>StudentID</u>, <u>Subject</u>, Grade)</code></td><td>3NF (Composite key determines Grade)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PDF EXAMPLE B: R(ABCDEF) -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="pdf-ex-2">
+            <h2 class="section-title"><span class="tag tag-pdf">PDF Slides 48–56</span> Example B: $R(ABCDEF)$ Normal Form Check &amp; Decomposition</h2>
+
+            <div class="calc-box">
+                <strong>Given Relation:</strong> $R(A, B, C, D, E, F)$<br>
+                <strong>Functional Dependencies ($F$):</strong>
+                $$AB \rightarrow C, \quad C \rightarrow D, \quad C \rightarrow E, \quad E \rightarrow F, \quad F \rightarrow A$$
+            </div>
+
+            <h3>Step 1: Find ALL Candidate Keys Using Attribute Closure (PDF Slide 48)</h3>
+            <p>First, observe which attributes appear on the R.H.S. of $F$: $\{C, D, E, F, A\}$. Notice that <strong>$B$ never appears on the R.H.S.</strong> of any FD! Therefore, <strong>$B$ must be present in every Candidate Key</strong>.</p>
+            <p>Let's check $B^+$ first: $B^+ = \{B\} \neq R$ (so $B$ alone is not a key). Now let's test pairs containing $B$:</p>
+            <div class="calc-box">
+                <ol>
+                    <li><strong>Test $AB$:</strong>
+                        $(AB)^+ = \{A, B\} \xrightarrow{AB \rightarrow C} \{A, B, C\} \xrightarrow{C \rightarrow D} \{A, B, C, D\} \xrightarrow{C \rightarrow E} \{A, B, C, D, E\} \xrightarrow{E \rightarrow F} \{A, B, C, D, E, F\} = R$.
+                        <br>Since neither $A^+$ nor $B^+$ is $R$, <strong>$AB$ is a Candidate Key</strong>.
+                    </li>
+                    <li><strong>Test $FB$:</strong>
+                        $(FB)^+ = \{F, B\} \xrightarrow{F \rightarrow A} \{F, B, A\} \xrightarrow{AB \rightarrow C} \{F, B, A, C\} \xrightarrow{C \rightarrow D, E} \{F, B, A, C, D, E\} = R$.
+                        <br><strong>$FB$ is a Candidate Key</strong>.
+                    </li>
+                    <li><strong>Test $EB$:</strong>
+                        $(EB)^+ = \{E, B\} \xrightarrow{E \rightarrow F} \{E, B, F\} \xrightarrow{F \rightarrow A} \{E, B, F, A\} \xrightarrow{AB \rightarrow C} \{E, B, F, A, C\} \xrightarrow{C \rightarrow D} \{E, B, F, A, C, D\} = R$.
+                        <br><strong>$EB$ is a Candidate Key</strong>.
+                    </li>
+                    <li><strong>Test $CB$:</strong>
+                        $(CB)^+ = \{C, B\} \xrightarrow{C \rightarrow D, E} \{C, B, D, E\} \xrightarrow{E \rightarrow F} \{C, B, D, E, F\} \xrightarrow{F \rightarrow A} \{C, B, D, E, F, A\} = R$.
+                        <br><strong>$CB$ is a Candidate Key</strong>.
+                    </li>
+                    <li><strong>Test $DB$:</strong>
+                        $(DB)^+ = \{D, B\} \neq R$ (no FD starts with $D$ or $DB$). So $DB$ is NOT a key.
+                    </li>
+                </ol>
+                <strong>All Candidate Keys:</strong> $\text{CK} = \{AB,\; FB,\; EB,\; CB\}$
+            </div>
+
+            <h3>Step 2: Identify Prime and Non-Prime Attributes (PDF Slide 49)</h3>
+            <ul>
+                <li><strong>Prime Attributes</strong> (attributes in at least one CK): $\{A, B, C, E, F\}$</li>
+                <li><strong>Non-Prime Attributes</strong> (attributes in NO CK): $\{D\}$</li>
+            </ul>
+
+            <h3>Step 3: Check 2NF &amp; 3NF (PDF Slides 51–52)</h3>
+            <p><em>(Note: Slides 47 &amp; 50 check from BCNF downward, which is outside our syllabus. Within our 1NF–3NF syllabus, we check 1NF $\rightarrow$ 2NF $\rightarrow$ 3NF.)</em></p>
+            <ul>
+                <li><strong>1NF:</strong> Assumed satisfied (all attributes are atomic).</li>
+                <li><strong>2NF Check (No Partial Dependency):</strong>
+                    <ul>
+                        <li>$AB \rightarrow C$: L.H.S. ($AB$) is a Candidate Key $\implies$ <strong>Valid for 2NF</strong>.</li>
+                        <li>$C \rightarrow D$: R.H.S. ($D$) is a <strong>Non-Prime Attribute</strong>, and L.H.S. ($C$) is a <strong>proper subset of Candidate Key $CB$</strong>! Therefore, $C \rightarrow D$ is a <strong>Partial Dependency $\implies$ VIOLATES 2NF!</strong></li>
+                        <li>$C \rightarrow E$: R.H.S. ($E$) is a <strong>Prime Attribute</strong> $\implies$ Does NOT violate 2NF or 3NF.</li>
+                        <li>$E \rightarrow F$: R.H.S. ($F$) is a <strong>Prime Attribute</strong> $\implies$ Does NOT violate 2NF or 3NF.</li>
+                        <li>$F \rightarrow A$: R.H.S. ($A$) is a <strong>Prime Attribute</strong> $\implies$ Does NOT violate 2NF or 3NF.</li>
+                    </ul>
+                </li>
+                <li><strong>Conclusion for $R(ABCDEF)$:</strong> Since $C \rightarrow D$ violates 2NF, $R$ is currently in <strong>1NF only</strong> (not in 2NF, and hence not in 3NF).</li>
+            </ul>
+
+            <h3>Step 4: Decompose into 2NF (and Verify 3NF!) (PDF Slides 54–56)</h3>
+            <p>Since $C \rightarrow D$ is the only violating FD, we decompose $R(ABCDEF)$ around $C \rightarrow D$:</p>
+
+            <div class="decomp-box">
+                <div class="decomp-root">R(A, B, C, D, E, F) — [1NF only]</div>
+                <div class="decomp-arrows">↙ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↘</div>
+                <div class="decomp-children">
+                    <div class="decomp-child">
+                        <strong>R1(A, B, C, E, F)</strong>
+                        FDs: $AB \rightarrow C,\; C \rightarrow E,\; E \rightarrow F,\; F \rightarrow A$<br>
+                        CKs: $\{AB, FB, EB, CB\}$<br>
+                        All attributes are Prime! $\implies$ <strong>In 2NF &amp; 3NF!</strong>
+                    </div>
+                    <div class="decomp-child">
+                        <strong>R2(C, D)</strong>
+                        FDs: $C \rightarrow D$<br>
+                        CK: $\{C\}$ (Superkey on L.H.S.)<br>
+                        No partial/transitive FD $\implies$ <strong>In 2NF &amp; 3NF!</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout callout-tip">
+                <span class="callout-title">✅ Why $R_1(ABCEF)$ and $R_2(CD)$ Are Both in 3NF (Slide 56 Confirmation!)</span>
+                Look at the bottom of PDF Slide 56: <em>"So, R1 and R2 is in 3NF."</em> Why?
+                <br>• In <strong>$R_1(ABCEF)$</strong>, every single attribute ($A, B, C, E, F$) belongs to a candidate key ($AB, FB, EB, CB$), so there are <strong>zero non-prime attributes</strong>! Since there are no non-prime attributes, neither partial nor transitive dependency can exist—every FD has a Prime Attribute on the R.H.S., satisfying both 2NF and 3NF!
+                <br>• In <strong>$R_2(CD)$</strong>, the candidate key is $C$, so in $C \rightarrow D$, the L.H.S. ($C$) is a candidate key, satisfying both 2NF and 3NF!
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4 OF PROMPT: EXTRA ORIGINAL EXAMPLES -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="extra-examples">
+            <h2 class="section-title"><span class="tag tag-extra">Extra Examples</span> Additional Original Worked Examples</h2>
+            <p>These 6 original examples are clearly separated from the PDF examples to strengthen your exam readiness across every scenario.</p>
+
+            <!-- EXTRA EXAMPLE 1 -->
+            <h3><span class="tag tag-extra">Extra Example 1</span> Simple 1NF Example (Multi-Valued Phone Numbers)</h3>
+            <p><strong>Original Table:</strong> <code>Employee(<u>EmpID</u>, EmpName, PhoneNumbers)</code></p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th><span class="pk">EmpID</span></th><th>EmpName</th><th>PhoneNumbers</th></tr></thead>
+                    <tbody>
+                        <tr><td>E01</td><td>Rahim</td><td>01711-000111, 01811-222333</td></tr>
+                        <tr><td>E02</td><td>Karim</td><td>01911-444555</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul>
+                <li><strong>FD &amp; Key Check:</strong> $\text{EmpID} \rightarrow \text{EmpName}$, but $\text{EmpID} \not\rightarrow \text{PhoneNumber}$ (one employee has multiple phones). Not in 1NF because <code>PhoneNumbers</code> holds non-atomic (comma-separated) values.</li>
+                <li><strong>1NF Decomposition:</strong> Create atomic rows. Now <code>EmpID</code> repeats for Rahim, so the new Candidate Key is <strong>$(\text{EmpID}, \text{PhoneNumber})$</strong>.</li>
+            </ul>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th><span class="pk">EmpID</span></th><th>EmpName</th><th><span class="pk">PhoneNumber</span></th></tr></thead>
+                    <tbody>
+                        <tr><td>E01</td><td>Rahim</td><td>01711-000111</td></tr>
+                        <tr><td>E01</td><td>Rahim</td><td>01811-222333</td></tr>
+                        <tr><td>E02</td><td>Karim</td><td>01911-444555</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- EXTRA EXAMPLE 2 -->
+            <h3><span class="tag tag-extra">Extra Example 2</span> 2NF Example with a Composite Candidate Key</h3>
+            <div class="calc-box">
+                <strong>Relation:</strong> <code>OrderItem(OrderID, ProductID, Quantity, UnitPrice)</code><br>
+                <strong>FDs:</strong> $(\text{OrderID}, \text{ProductID}) \rightarrow \text{Quantity}$, &nbsp; $\text{ProductID} \rightarrow \text{UnitPrice}$
+            </div>
+            <ul>
+                <li><strong>Candidate Key:</strong> $(\text{OrderID}, \text{ProductID})^+ = \{\text{OrderID}, \text{ProductID}, \text{Quantity}, \text{UnitPrice}\}$. Only 1 CK: $\{\text{OrderID}, \text{ProductID}\}$.</li>
+                <li><strong>Prime Attributes:</strong> $\{\text{OrderID}, \text{ProductID}\}$ &nbsp;|&nbsp; <strong>Non-Prime Attributes:</strong> $\{\text{Quantity}, \text{UnitPrice}\}$.</li>
+                <li><strong>Normal Form Check:</strong> 1NF holds. In $\text{ProductID} \rightarrow \text{UnitPrice}$, non-prime <code>UnitPrice</code> depends on <code>ProductID</code> (part of the composite CK). This is a <strong>Partial Dependency $\implies$ Violates 2NF</strong>.</li>
+                <li><strong>2NF Decomposition:</strong>
+                    <br>1. <code>Order_Details(<u>OrderID</u>, <u>ProductID</u>, Quantity)</code> — Key: $(\text{OrderID}, \text{ProductID})$
+                    <br>2. <code>Product_Info(<u>ProductID</u>, UnitPrice)</code> — Key: $\text{ProductID}$
+                </li>
+            </ul>
+
+            <!-- EXTRA EXAMPLE 3 -->
+            <h3><span class="tag tag-extra">Extra Example 3</span> Partial Dependency Example</h3>
+            <div class="calc-box">
+                <strong>Relation:</strong> $R(P, Q, R, S)$ &nbsp;|&nbsp; <strong>FDs:</strong> $PQ \rightarrow R,\; Q \rightarrow S$
+            </div>
+            <ul>
+                <li><strong>Candidate Key Calculation:</strong> $P$ and $Q$ never appear on R.H.S. $(PQ)^+ = \{P, Q, R, S\} = R$. So $\text{CK} = \{PQ\}$.</li>
+                <li><strong>Prime Attributes:</strong> $\{P, Q\}$ &nbsp;|&nbsp; <strong>Non-Prime Attributes:</strong> $\{R, S\}$.</li>
+                <li><strong>Violation:</strong> $Q \rightarrow S$ has non-prime $S$ on R.H.S. and proper subset $Q \subset PQ$ on L.H.S. $\implies$ <strong>Partial Dependency (Fails 2NF)</strong>.</li>
+                <li><strong>Final 2NF (and 3NF) Relations:</strong> $R_1(\underline{P}, \underline{Q}, R)$ with CK $\{PQ\}$, and $R_2(\underline{Q}, S)$ with CK $\{Q\}$.</li>
+            </ul>
+
+            <!-- EXTRA EXAMPLE 4 -->
+            <h3><span class="tag tag-extra">Extra Example 4</span> Transitive Dependency Example</h3>
+            <div class="calc-box">
+                <strong>Relation:</strong> <code>Book(BookID, Title, PublisherID, PublisherCity)</code><br>
+                <strong>FDs:</strong> $\text{BookID} \rightarrow \text{Title}, \text{PublisherID}$ &nbsp;and&nbsp; $\text{PublisherID} \rightarrow \text{PublisherCity}$
+            </div>
+            <ul>
+                <li><strong>Candidate Key:</strong> $(\text{BookID})^+ = \{\text{BookID}, \text{Title}, \text{PublisherID}, \text{PublisherCity}\}$. Single CK: $\{\text{BookID}\}$.</li>
+                <li><strong>Prime Attributes:</strong> $\{\text{BookID}\}$ &nbsp;|&nbsp; <strong>Non-Prime Attributes:</strong> $\{\text{Title}, \text{PublisherID}, \text{PublisherCity}\}$.</li>
+                <li><strong>Normal Form Check:</strong> Since CK is a single attribute, it is automatically in <strong>2NF</strong>. However, in $\text{PublisherID} \rightarrow \text{PublisherCity}$, non-prime <code>PublisherID</code> determines non-prime <code>PublisherCity</code> $\implies$ <strong>Transitive Dependency (Violates 3NF)</strong>.</li>
+                <li><strong>Final 3NF Relations:</strong>
+                    <br>1. <code>Book_Info(<u>BookID</u>, Title, PublisherID)</code> — Key: $\text{BookID}$
+                    <br>2. <code>Publisher_Info(<u>PublisherID</u>, PublisherCity)</code> — Key: $\text{PublisherID}$
+                </li>
+            </ul>
+
+            <!-- EXTRA EXAMPLE 5 -->
+            <h3><span class="tag tag-extra">Extra Example 5</span> Complete End-to-End Walkthrough: Unnormalized $\rightarrow$ 1NF $\rightarrow$ 2NF $\rightarrow$ 3NF</h3>
+            <p><strong>Original Unnormalized Table:</strong> <code>Project_Assign(EmpID, EmpName, DeptID, DeptName, {ProjID, Hours})</code></p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>EmpID</th><th>EmpName</th><th>DeptID</th><th>DeptName</th><th>ProjID</th><th>Hours</th></tr></thead>
+                    <tbody>
+                        <tr><td>101</td><td>Nadia</td><td>D1</td><td>IT</td><td>P1, P2</td><td>10, 15</td></tr>
+                        <tr><td>102</td><td>Tariq</td><td>D2</td><td>HR</td><td>P1</td><td>20</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ol>
+                <li><strong>Step 1 (To 1NF):</strong> Split repeating groups <code>(P1, 10)</code> and <code>(P2, 15)</code> into separate atomic rows. New composite Candidate Key: <strong>$(\text{EmpID}, \text{ProjID})$</strong>.
+                    <br><code>R_1NF(<u>EmpID</u>, <u>ProjID</u>, EmpName, DeptID, DeptName, Hours)</code>
+                </li>
+                <li><strong>Step 2 (FDs &amp; Prime/Non-Prime):</strong>
+                    <br>FDs: $(\text{EmpID}, \text{ProjID}) \rightarrow \text{Hours}$, &nbsp; $\text{EmpID} \rightarrow \text{EmpName}, \text{DeptID}$, &nbsp; $\text{DeptID} \rightarrow \text{DeptName}$.
+                    <br>Prime: $\{\text{EmpID}, \text{ProjID}\}$ | Non-Prime: $\{\text{EmpName}, \text{DeptID}, \text{DeptName}, \text{Hours}\}$.
+                </li>
+                <li><strong>Step 3 (To 2NF):</strong> $\text{EmpID} \rightarrow \text{EmpName}, \text{DeptID}, \text{DeptName}$ is a <strong>Partial Dependency</strong> (depends only on $\text{EmpID}$). Decompose into:
+                    <br>• <code>Emp_Dept(<u>EmpID</u>, EmpName, DeptID, DeptName)</code> — Key: $\text{EmpID}$
+                    <br>• <code>Work_Hours(<u>EmpID</u>, <u>ProjID</u>, Hours)</code> — Key: $(\text{EmpID}, \text{ProjID})$
+                </li>
+                <li><strong>Step 4 (To 3NF):</strong> In <code>Emp_Dept</code>, $\text{DeptID} \rightarrow \text{DeptName}$ is a <strong>Transitive Dependency</strong> (non-prime $\rightarrow$ non-prime). Decompose <code>Emp_Dept</code> into:
+                    <br>• <code>Employee(<u>EmpID</u>, EmpName, DeptID)</code> — Key: $\text{EmpID}$
+                    <br>• <code>Department(<u>DeptID</u>, DeptName)</code> — Key: $\text{DeptID}$
+                    <br>• <code>Work_Hours(<u>EmpID</u>, <u>ProjID</u>, Hours)</code> — Key: $(\text{EmpID}, \text{ProjID})$
+                    <br>All 3 final tables are now in <strong>3NF</strong>!
+                </li>
+            </ol>
+
+            <!-- EXTRA EXAMPLE 6 -->
+            <h3><span class="tag tag-extra">Extra Example 6</span> Relation with Multiple Candidate Keys</h3>
+            <div class="calc-box">
+                <strong>Relation:</strong> $R(A, B, C, D, E)$ &nbsp;|&nbsp; <strong>FDs:</strong> $A \rightarrow BC,\; CD \rightarrow E,\; B \rightarrow D,\; E \rightarrow A$
+            </div>
+            <ul>
+                <li><strong>Candidate Key Calculation:</strong> Every attribute appears on at least one R.H.S., so we test single attributes:
+                    <br>• $A^+ = \{A, B, C, D, E\} = R \implies \mathbf{A}$ is a CK!
+                    <br>• $E^+ = \{E, A, B, C, D\} = R \implies \mathbf{E}$ is a CK!
+                    <br>• $B^+ = \{B, D\} \neq R$, &nbsp; $C^+ = \{C\} \neq R$, &nbsp; $D^+ = \{D\} \neq R$.
+                    <br>• Test pairs without $A$ or $E$: $(CD)^+ = \{C, D, E, A, B\} = R \implies \mathbf{CD}$ is a CK!
+                    <br>• $(BC)^+ = \{B, C, D, E, A\} = R \implies \mathbf{BC}$ is a CK!
+                    <br><strong>All 4 Candidate Keys:</strong> $\text{CK} = \{A,\; E,\; CD,\; BC\}$.
+                </li>
+                <li><strong>Prime &amp; Non-Prime Attributes:</strong> Prime $= \{A, B, C, D, E\}$ (ALL attributes are prime!). Non-Prime $= \emptyset$ (None).</li>
+                <li><strong>Normal Form Check:</strong> Since every attribute in $R$ is a Prime Attribute, the R.H.S. of <em>every</em> FD is automatically a Prime Attribute! Therefore, there are zero partial dependencies and zero transitive dependencies. $R$ is already in <strong>3NF</strong>!</li>
+            </ul>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 5 OF PROMPT: 5 EXAM-STYLE QUESTIONS WITH SOLUTIONS -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="exam-solved">
+            <h2 class="section-title"><span class="section-num">12</span> Exam-Style Questions with Complete Step-by-Step Solutions</h2>
+
+            <!-- SOLVED Q1: EASY -->
+            <h3>Question 1 <span class="tag tag-easy">Easy</span> — Conceptual &amp; Basic 2NF/3NF Check</h3>
+            <p><strong>Problem:</strong> Consider the relation $R(A, B, C, D)$ with functional dependencies $F = \{A \rightarrow B,\; B \rightarrow C,\; A \rightarrow D\}$. Find the candidate key, prime/non-prime attributes, check the highest normal form (up to 3NF), and decompose into 3NF.</p>
+            <div class="calc-box">
+                <ol>
+                    <li><strong>Given Information:</strong> $R(A, B, C, D)$, $F = \{A \rightarrow B,\; B \rightarrow C,\; A \rightarrow D\}$.</li>
+                    <li><strong>Candidate Key Calculation:</strong> $A$ never appears on the R.H.S., so $A$ is essential.
+                        $$A^+ = \{A\} \xrightarrow{A \rightarrow B} \{A, B\} \xrightarrow{B \rightarrow C} \{A, B, C\} \xrightarrow{A \rightarrow D} \{A, B, C, D\} = R$$
+                        Since $A^+ = R$, <strong>$\text{CK} = \{A\}$</strong> (unique single-attribute candidate key).
+                    </li>
+                    <li><strong>Prime &amp; Non-Prime Attributes:</strong> Prime $= \{A\}$; &nbsp; Non-Prime $= \{B, C, D\}$.</li>
+                    <li><strong>Normal Form Check:</strong>
+                        <ul>
+                            <li><strong>1NF:</strong> Satisfied (atomic values assumed).</li>
+                            <li><strong>2NF:</strong> Since the Candidate Key $\{A\}$ has only a single attribute, no proper subset of a CK exists. Thus, no partial dependency is possible $\implies$ <strong>In 2NF</strong>.</li>
+                            <li><strong>3NF:</strong> Check $B \rightarrow C$: L.H.S. ($B$) is NOT a superkey, and R.H.S. ($C$) is a Non-Prime attribute. Thus, $B \rightarrow C$ is a <strong>Transitive Dependency ($A \rightarrow B \rightarrow C$) $\implies$ Violates 3NF</strong>.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Violating FD:</strong> $B \rightarrow C$.</li>
+                    <li><strong>Step-by-Step Decomposition:</strong> Split off $B \rightarrow C$ into $R_2(B, C)$ and remove $C$ from $R$.</li>
+                    <li><strong>Final Relations &amp; Keys:</strong>
+                        <br>• $R_1(\underline{A}, B, D)$ with Candidate Key $\{A\}$
+                        <br>• $R_2(\underline{B}, C)$ with Candidate Key $\{B\}$
+                    </li>
+                    <li><strong>Why Final Result is Correct:</strong> In $R_1$, $A$ is the superkey for $A \rightarrow B$ and $A \rightarrow D$. In $R_2$, $B$ is the superkey for $B \rightarrow C$. Both satisfy 3NF, and $R_1 \cap R_2 = \{B\}$ is a key of $R_2$, guaranteeing a lossless join.</li>
+                </ol>
+            </div>
+
+            <!-- SOLVED Q2: MEDIUM -->
+            <h3>Question 2 <span class="tag tag-med">Medium</span> — Composite Key, Partial &amp; Transitive Dependency</h3>
+            <p><strong>Problem:</strong> Given $R(A, B, C, D, E)$ with $F = \{AB \rightarrow C,\; B \rightarrow D,\; C \rightarrow E\}$. Determine the normal form of $R$ and normalize it up to 3NF.</p>
+            <div class="calc-box">
+                <ol>
+                    <li><strong>Given Information:</strong> $R(A, B, C, D, E)$, $F = \{AB \rightarrow C,\; B \rightarrow D,\; C \rightarrow E\}$.</li>
+                    <li><strong>Candidate Key Calculation:</strong> Neither $A$ nor $B$ appears on any R.H.S. So both $A$ and $B$ must be in every CK.
+                        $$(AB)^+ = \{A, B\} \xrightarrow{AB \rightarrow C} \{A, B, C\} \xrightarrow{B \rightarrow D} \{A, B, C, D\} \xrightarrow{C \rightarrow E} \{A, B, C, D, E\} = R$$
+                        Since neither $A^+ = \{A\}$ nor $B^+ = \{B, D\}$ equals $R$, <strong>$\text{CK} = \{AB\}$</strong>.
+                    </li>
+                    <li><strong>Prime &amp; Non-Prime Attributes:</strong> Prime $= \{A, B\}$; &nbsp; Non-Prime $= \{C, D, E\}$.</li>
+                    <li><strong>Normal Form Check:</strong>
+                        <ul>
+                            <li><strong>1NF:</strong> Satisfied.</li>
+                            <li><strong>2NF:</strong> Check $B \rightarrow D$: Non-prime $D$ depends on $B$, which is a proper subset of CK $AB$. This is a <strong>Partial Dependency $\implies$ Violates 2NF</strong>. (Highest normal form is <strong>1NF</strong>).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Violating FDs:</strong> $B \rightarrow D$ (violates 2NF), and $C \rightarrow E$ (will violate 3NF as a transitive dependency $AB \rightarrow C \rightarrow E$).</li>
+                    <li><strong>Step-by-Step Decomposition:</strong>
+                        <ul>
+                            <li><em>Step A (To 2NF):</em> Remove partial dependency $B \rightarrow D$:
+                                <br>$R_1(A, B, C, E)$ [CK: $AB$] &nbsp;and&nbsp; $R_2(B, D)$ [CK: $B$].
+                            </li>
+                            <li><em>Step B (To 3NF):</em> In $R_1(A, B, C, E)$, $C \rightarrow E$ has non-prime $C$ determining non-prime $E$ (violates 3NF). Split $R_1$ around $C \rightarrow E$:
+                                <br>$R_{1a}(A, B, C)$ [CK: $AB$] &nbsp;and&nbsp; $R_{1b}(C, E)$ [CK: $C$].
+                            </li>
+                        </ul>
+                    </li>
+                    <li><strong>Final Relations &amp; Keys:</strong>
+                        <br>• $R_{1a}(\underline{A}, \underline{B}, C)$ — CK: $\{AB\}$
+                        <br>• $R_{1b}(\underline{C}, E)$ — CK: $\{C\}$
+                        <br>• $R_2(\underline{B}, D)$ — CK: $\{B\}$
+                    </li>
+                    <li><strong>Why Final Result is Correct:</strong> Every FD ($AB \rightarrow C$, $C \rightarrow E$, $B \rightarrow D$) is preserved inside its own table where its L.H.S. is the primary/candidate key. Hence all three tables are in 3NF.</li>
+                </ol>
+            </div>
+
+            <!-- SOLVED Q3: MEDIUM -->
+            <h3>Question 3 <span class="tag tag-med">Medium</span> — Multiple Candidate Keys &amp; Prime Attribute R.H.S.</h3>
+            <p><strong>Problem:</strong> Given $R(A, B, C, D)$ with $F = \{AB \rightarrow CD,\; C \rightarrow A,\; D \rightarrow B\}$. Find all candidate keys and check whether $R$ is in 2NF and 3NF.</p>
+            <div class="calc-box">
+                <ol>
+                    <li><strong>Given Information:</strong> $R(A, B, C, D)$, $F = \{AB \rightarrow CD,\; C \rightarrow A,\; D \rightarrow B\}$.</li>
+                    <li><strong>Candidate Key Calculation:</strong>
+                        <ul>
+                            <li>$(AB)^+ = \{A, B, C, D\} = R \implies \mathbf{AB}$ is a CK.</li>
+                            <li>$(CB)^+ = \{C, B\} \xrightarrow{C \rightarrow A} \{C, B, A\} \xrightarrow{AB \rightarrow CD} \{A, B, C, D\} = R \implies \mathbf{CB}$ is a CK.</li>
+                            <li>$(AD)^+ = \{A, D\} \xrightarrow{D \rightarrow B} \{A, D, B\} \xrightarrow{AB \rightarrow CD} \{A, B, C, D\} = R \implies \mathbf{AD}$ is a CK.</li>
+                            <li>$(CD)^+ = \{C, D\} \xrightarrow{C \rightarrow A, D \rightarrow B} \{C, D, A, B\} = R \implies \mathbf{CD}$ is a CK.</li>
+                        </ul>
+                        <strong>All Candidate Keys:</strong> $\text{CK} = \{AB,\; CB,\; AD,\; CD\}$.
+                    </li>
+                    <li><strong>Prime &amp; Non-Prime Attributes:</strong> Prime $= \{A, B, C, D\}$; &nbsp; Non-Prime $= \emptyset$.</li>
+                    <li><strong>Normal Form Check:</strong>
+                        <ul>
+                            <li><strong>1NF:</strong> Satisfied.</li>
+                            <li><strong>2NF:</strong> Since there are NO non-prime attributes, no partial dependency can exist $\implies$ <strong>In 2NF</strong>.</li>
+                            <li><strong>3NF:</strong> Check each FD:
+                                <br>• $AB \rightarrow CD$: L.H.S. ($AB$) is a CK $\implies$ Satisfies 3NF.
+                                <br>• $C \rightarrow A$: R.H.S. ($A$) is a Prime Attribute $\implies$ Satisfies 3NF.
+                                <br>• $D \rightarrow B$: R.H.S. ($B$) is a Prime Attribute $\implies$ Satisfies 3NF.
+                                <br>Therefore, $R$ is in <strong>3NF</strong>!
+                            </li>
+                        </ul>
+                    </li>
+                    <li><strong>Violating FD:</strong> None.</li>
+                    <li><strong>Decomposition:</strong> No decomposition needed; $R(\underline{A}, \underline{B}, C, D)$ is already in 3NF.</li>
+                    <li><strong>Why Final Result is Correct:</strong> Every FD satisfies the 3NF condition (either L.H.S. is a superkey or R.H.S. is a prime attribute).</li>
+                </ol>
+            </div>
+
+            <!-- SOLVED Q4: CHALLENGING -->
+            <h3>Question 4 <span class="tag tag-hard">Challenging</span> — Multi-Attribute Schema with Partial &amp; Transitive Chain</h3>
+            <p><strong>Problem:</strong> Consider $R(A, B, C, D, E, G)$ with $F = \{AB \rightarrow C,\; AC \rightarrow B,\; AD \rightarrow E,\; B \rightarrow D,\; BC \rightarrow A,\; E \rightarrow G\}$. Find all candidate keys, check the normal form, and decompose into 3NF.</p>
+            <div class="calc-box">
+                <ol>
+                    <li><strong>Given Information:</strong> $R(A, B, C, D, E, G)$, $F = \{AB \rightarrow C,\; AC \rightarrow B,\; AD \rightarrow E,\; B \rightarrow D,\; BC \rightarrow A,\; E \rightarrow G\}$.</li>
+                    <li><strong>Candidate Key Calculation:</strong>
+                        <ul>
+                            <li>Notice $A, B, C$ can generate each other when paired ($AB \rightarrow C$, $AC \rightarrow B$, $BC \rightarrow A$). Let's test $(AB)^+$:
+                                $$(AB)^+ = \{A, B\} \xrightarrow{AB \rightarrow C} \{A, B, C\} \xrightarrow{B \rightarrow D} \{A, B, C, D\} \xrightarrow{AD \rightarrow E} \{A, B, C, D, E\} \xrightarrow{E \rightarrow G} \{A, B, C, D, E, G\} = R$$
+                                Neither $A^+ = \{A\}$ nor $B^+ = \{B, D\}$ is $R$, so <strong>$AB$ is a CK</strong>.
+                            </li>
+                            <li>Since $AC \rightarrow B$, test $(AC)^+$: $(AC)^+ = \{A, C, B, D, E, G\} = R \implies \mathbf{AC}$ is a CK.</li>
+                            <li>Since $BC \rightarrow A$, test $(BC)^+$: $(BC)^+ = \{B, C, A, D, E, G\} = R \implies \mathbf{BC}$ is a CK.</li>
+                            <li>Check any other pairs: $(AD)^+ = \{A, D, E, G\} \neq R$; $(BD)^+ = \{B, D\} \neq R$; $(CD)^+ = \{C, D\} \neq R$.</li>
+                        </ul>
+                        <strong>All Candidate Keys:</strong> $\text{CK} = \{AB,\; AC,\; BC\}$.
+                    </li>
+                    <li><strong>Prime &amp; Non-Prime Attributes:</strong> Prime $= \{A, B, C\}$; &nbsp; Non-Prime $= \{D, E, G\}$.</li>
+                    <li><strong>Normal Form Check:</strong>
+                        <ul>
+                            <li><strong>1NF:</strong> Satisfied.</li>
+                            <li><strong>2NF:</strong> Check $B \rightarrow D$: Non-prime $D$ depends on $B$ (a proper subset of CKs $AB$ and $BC$). This is a <strong>Partial Dependency $\implies$ Violates 2NF</strong>! (Highest normal form is <strong>1NF</strong>).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Violating FDs:</strong> $B \rightarrow D$ (violates 2NF); $AD \rightarrow E$ and $E \rightarrow G$ (violate 3NF because their L.H.S. are not superkeys and R.H.S. $E, G$ are non-prime).</li>
+                    <li><strong>Step-by-Step Decomposition into 3NF:</strong>
+                        <ul>
+                            <li><em>Step 1 (Eliminate 2NF violation $B \rightarrow D$):</em>
+                                <br>Decompose $R(ABCDEG)$ into $R_1(A, B, C, E, G)$ and $R_2(\underline{B}, D)$.
+                                <br><em>Wait!</em> Notice in $R_1(A, B, C, E, G)$, $D$ was removed, so how is $E$ determined? In $R$, $(AB)^+ \rightarrow D \rightarrow E$, so $AB \rightarrow E$ holds in $R_1$!
+                            </li>
+                            <li><em>Step 2 (Eliminate 3NF violation $E \rightarrow G$ in $R_1$):</em>
+                                <br>In $R_1(A, B, C, E, G)$, $E \rightarrow G$ has non-prime $E$ determining non-prime $G$. Split off $R_3(\underline{E}, G)$, leaving $R_4(A, B, C, E)$.
+                            </li>
+                            <li><em>Step 3 (Verify $R_4(A, B, C, E)$):</em>
+                                <br>In $R_4$, CKs are $\{AB, AC, BC\}$, and FDs are $AB \rightarrow C, AC \rightarrow B, BC \rightarrow A, AB \rightarrow E$. Every L.H.S. ($AB, AC, BC$) is a Candidate Key! Thus $R_4$ is in 3NF.
+                            </li>
+                        </ul>
+                    </li>
+                    <li><strong>Final Relations &amp; Keys:</strong>
+                        <br>• $R_4(\underline{A}, \underline{B}, C, E)$ — CKs: $\{AB, AC, BC\}$
+                        <br>• $R_2(\underline{B}, D)$ — CK: $\{B\}$
+                        <br>• $R_3(\underline{E}, G)$ — CK: $\{E\}$
+                    </li>
+                    <li><strong>Why Final Result is Correct:</strong> Every resulting relation has only candidate keys as determinants of non-prime attributes, eliminating all partial and transitive dependencies.</li>
+                </ol>
+            </div>
+
+            <!-- SOLVED Q5: CHALLENGING -->
+            <h3>Question 5 <span class="tag tag-hard">Challenging</span> — Decomposing a Relation with Hidden Transitive Dependencies</h3>
+            <p><strong>Problem:</strong> Consider $R(P, Q, R, S, T)$ with $F = \{PQ \rightarrow R,\; R \rightarrow S,\; S \rightarrow T,\; Q \rightarrow T\}$. Find the candidate key, check 1NF/2NF/3NF, and normalize into 3NF.</p>
+            <div class="calc-box">
+                <ol>
+                    <li><strong>Given Information:</strong> $R(P, Q, R, S, T)$, $F = \{PQ \rightarrow R,\; R \rightarrow S,\; S \rightarrow T,\; Q \rightarrow T\}$.</li>
+                    <li><strong>Candidate Key Calculation:</strong> $P$ and $Q$ never appear on any R.H.S.
+                        $$(PQ)^+ = \{P, Q\} \xrightarrow{PQ \rightarrow R} \{P, Q, R\} \xrightarrow{R \rightarrow S} \{P, Q, R, S\} \xrightarrow{S \rightarrow T} \{P, Q, R, S, T\} = R$$
+                        So <strong>$\text{CK} = \{PQ\}$</strong>.
+                    </li>
+                    <li><strong>Prime &amp; Non-Prime Attributes:</strong> Prime $= \{P, Q\}$; &nbsp; Non-Prime $= \{R, S, T\}$.</li>
+                    <li><strong>Normal Form Check:</strong>
+                        <ul>
+                            <li><strong>1NF:</strong> Satisfied.</li>
+                            <li><strong>2NF:</strong> Look at $Q \rightarrow T$: Non-prime $T$ depends on $Q \subset PQ$ (proper subset of CK). This is a <strong>Partial Dependency $\implies$ Violates 2NF</strong>! (Highest normal form is <strong>1NF</strong>).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Violating FDs:</strong> $Q \rightarrow T$ (violates 2NF); $R \rightarrow S$ and $S \rightarrow T$ (violate 3NF).</li>
+                    <li><strong>Step-by-Step Decomposition:</strong>
+                        <ul>
+                            <li><em>Step 1 (To 2NF):</em> Split off $Q \rightarrow T$ into $R_2(\underline{Q}, T)$, leaving $R_1(P, Q, R, S)$ with CK $\{PQ\}$.</li>
+                            <li><em>Step 2 (To 3NF on $R_1$):</em> In $R_1(P, Q, R, S)$, $R \rightarrow S$ has non-prime $R$ determining non-prime $S$ (transitive dependency $PQ \rightarrow R \rightarrow S$). Split off $R_3(\underline{R}, S)$, leaving $R_{1a}(\underline{P}, \underline{Q}, R)$ with CK $\{PQ\}$.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Final Relations &amp; Keys:</strong>
+                        <br>• $R_{1a}(\underline{P}, \underline{Q}, R)$ — CK: $\{PQ\}$
+                        <br>• $R_2(\underline{Q}, T)$ — CK: $\{Q\}$
+                        <br>• $R_3(\underline{R}, S)$ — CK: $\{R\}$
+                    </li>
+                    <li><strong>Why Final Result is Correct:</strong> No partial or transitive dependencies remain in $R_{1a}$, $R_2$, or $R_3$. Note also that $S \rightarrow T$ is redundant because $PQ \rightarrow R \rightarrow S$ and $Q \rightarrow T$ already hold, or if $S \rightarrow T$ is kept, $R_4(\underline{S}, T)$ can be included for full dependency preservation.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 6 OF PROMPT: ALL PREVIOUS QUESTIONS FROM PDF -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="prev-q-main">
+            <h2 class="section-title"><span class="section-num">13</span> ★ Complete Solutions to ALL Previous Questions (PDF Pages 57–63)</h2>
+            <p>Below are the exact transcriptions and complete, verified solutions to <strong>every single question and sub-question</strong> appearing in the <em>Previous Questions</em> section at the end of your PDF (Slides 57 to 63).</p>
+
+            <!-- ===================================================== -->
+            <!-- PREVIOUS QUESTION 1 (PAGE 57) - PRIMARY REQUIRED Q    -->
+            <!-- ===================================================== -->
+            <div style="border: 2px solid var(--accent); border-radius: 12px; padding: 1.5rem; margin-bottom: 2.25rem; background-color: var(--bg-tertiary);">
+                <h3 style="margin-top:0; color: var(--accent);">Previous Question 1 (PDF Page 57 — Primary Compulsory Question)</h3>
+                <div class="callout callout-def">
+                    <span class="callout-title">Exact Problem Transcription (Page 57)</span>
+                    <strong>a) Consider the following relation:</strong> $R1(A, B, C, D, E, F)$<br>
+                    <strong>FD:</strong> $\{ AB \rightarrow CD,\; BC \rightarrow DE,\; EF \rightarrow A,\; D \rightarrow E,\; E \rightarrow F \}$<br>
+                    <strong>i)</strong> Find out all candidate keys for the given relation.<br>
+                    <strong>ii)</strong> Check whether $BE \rightarrow CD$, $AB \rightarrow F$ and $DE \rightarrow AC$ is a valid functional dependency for the relation or not. Justify your answer using Armstrong's Axioms.<br>
+                    <strong>iii)</strong> Find out the canonical cover for the given functional dependencies.<br>
+                    <strong>iv)</strong> Check and justify in which normal form the relation is.
+                </div>
+
+                <!-- SUB-QUESTION (i) -->
+                <h4>(i) Find out all candidate keys for $R1(A, B, C, D, E, F)$</h4>
+                <div class="calc-box">
+                    <p><strong>Step 1: Why $B$ MUST be included in every Candidate Key</strong><br>
+                    Inspect the right-hand side (R.H.S.) of every given functional dependency:
+                    $$AB \rightarrow \mathbf{CD}, \quad BC \rightarrow \mathbf{DE}, \quad EF \rightarrow \mathbf{A}, \quad D \rightarrow \mathbf{E}, \quad E \rightarrow \mathbf{F}$$
+                    The set of all attributes appearing on the R.H.S. is $\{A, C, D, E, F\}$. Notice that <strong>attribute $B$ NEVER appears on the R.H.S.</strong> of any functional dependency. Therefore, $B$ cannot be derived from any other attribute(s); $B$ can only be obtained if it is already present in the starting set. Hence, <strong>$B$ must be part of every Candidate Key</strong>.</p>
+
+                    <p><strong>Step 2: Test $B$ alone (Size 1)</strong><br>
+                    $B^+ = \{B\} \neq \{A, B, C, D, E, F\}$. Thus, $B$ alone is NOT a candidate key.</p>
+
+                    <p><strong>Step 3: Test all 2-attribute combinations containing $B$ ($AB, BC, BD, BE, BF$)</strong></p>
+                    <ol>
+                        <li><strong>Closure of $AB$:</strong>
+                            <ul>
+                                <li>Start: $(AB)^+ = \{A, B\}$</li>
+                                <li>Apply $AB \rightarrow CD$: $(AB)^+ = \{A, B, C, D\}$</li>
+                                <li>Apply $D \rightarrow E$ (or $BC \rightarrow DE$): $(AB)^+ = \{A, B, C, D, E\}$</li>
+                                <li>Apply $E \rightarrow F$: $(AB)^+ = \{A, B, C, D, E, F\} = R1$</li>
+                            </ul>
+                            <strong>Minimality Proof for $AB$:</strong> Proper subsets are $\{A\}$ and $\{B\}$. $A^+ = \{A\} \neq R1$ and $B^+ = \{B\} \neq R1$. No proper subset is a superkey, so <strong>$AB$ is a Candidate Key</strong>.
+                        </li>
+                        <li><strong>Closure of $BC$:</strong>
+                            <ul>
+                                <li>Start: $(BC)^+ = \{B, C\}$</li>
+                                <li>Apply $BC \rightarrow DE$: $(BC)^+ = \{B, C, D, E\}$</li>
+                                <li>Apply $E \rightarrow F$: $(BC)^+ = \{B, C, D, E, F\}$</li>
+                                <li>Apply $EF \rightarrow A$: $(BC)^+ = \{A, B, C, D, E, F\} = R1$</li>
+                            </ul>
+                            <strong>Minimality Proof for $BC$:</strong> Proper subsets are $\{B\}$ and $\{C\}$. $B^+ = \{B\} \neq R1$ and $C^+ = \{C\} \neq R1$. Thus, <strong>$BC$ is a Candidate Key</strong>.
+                        </li>
+                        <li><strong>Closure of $BD$:</strong>
+                            <ul>
+                                <li>Start: $(BD)^+ = \{B, D\}$</li>
+                                <li>Apply $D \rightarrow E$: $(BD)^+ = \{B, D, E\}$</li>
+                                <li>Apply $E \rightarrow F$: $(BD)^+ = \{B, D, E, F\}$</li>
+                                <li>Apply $EF \rightarrow A$: $(BD)^+ = \{A, B, D, E, F\}$</li>
+                                <li>Apply $AB \rightarrow CD$: $(BD)^+ = \{A, B, C, D, E, F\} = R1$</li>
+                            </ul>
+                            <strong>Minimality Proof for $BD$:</strong> Proper subsets are $\{B\}$ and $\{D\}$. $B^+ = \{B\} \neq R1$ and $D^+ = \{D, E, F\} \neq R1$. Thus, <strong>$BD$ is a Candidate Key</strong>.
+                        </li>
+                        <li><strong>Closure of $BE$:</strong>
+                            <ul>
+                                <li>Start: $(BE)^+ = \{B, E\}$</li>
+                                <li>Apply $E \rightarrow F$: $(BE)^+ = \{B, E, F\}$</li>
+                                <li>Apply $EF \rightarrow A$: $(BE)^+ = \{A, B, E, F\}$</li>
+                                <li>Apply $AB \rightarrow CD$: $(BE)^+ = \{A, B, C, D, E, F\} = R1$</li>
+                            </ul>
+                            <strong>Minimality Proof for $BE$:</strong> Proper subsets are $\{B\}$ and $\{E\}$. $B^+ = \{B\} \neq R1$ and $E^+ = \{E, F\} \neq R1$. Thus, <strong>$BE$ is a Candidate Key</strong>.
+                        </li>
+                        <li><strong>Closure of $BF$:</strong>
+                            <ul>
+                                <li>Start: $(BF)^+ = \{B, F\}$</li>
+                                <li>No FD has $B$, $F$, or $BF$ as its L.H.S. ($EF \rightarrow A$ requires both $E$ and $F$).</li>
+                                <li>So $(BF)^+ = \{B, F\} \neq R1$. Thus, <strong>$BF$ is NOT a Candidate Key</strong>.</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <p><strong>Step 4: Check 3-attribute combinations containing $B$</strong><br>
+                    Any 3-attribute set containing $B$ either contains $A, C, D,$ or $E$ (which makes it a non-minimal superset of $AB, BC, BD,$ or $BE$) or contains only $B$ and $F$ (already checked). Therefore, no 3-attribute candidate keys exist.</p>
+
+                    <p><strong>Final Answer for (i):</strong> The relation $R1$ has <strong>4 Candidate Keys</strong>:
+                    $$\text{Candidate Keys} = \{AB,\; BC,\; BD,\; BE\}$$</p>
+                </div>
+
+                <!-- SUB-QUESTION (ii) -->
+                <h4>(ii) Check validity of $BE \rightarrow CD$, $AB \rightarrow F$, and $DE \rightarrow AC$ using Armstrong's Axioms</h4>
+                <div class="calc-box">
+                    <p><strong>Recall Armstrong's Axioms &amp; Secondary Rules:</strong></p>
+                    <ul>
+                        <li><strong>Reflexivity:</strong> If $Y \subseteq X$, then $X \rightarrow Y$.</li>
+                        <li><strong>Augmentation:</strong> If $X \rightarrow Y$, then $XZ \rightarrow YZ$.</li>
+                        <li><strong>Transitivity:</strong> If $X \rightarrow Y$ and $Y \rightarrow Z$, then $X \rightarrow Z$.</li>
+                        <li><strong>Union:</strong> If $X \rightarrow Y$ and $X \rightarrow Z$, then $X \rightarrow YZ$.</li>
+                        <li><strong>Decomposition:</strong> If $X \rightarrow YZ$, then $X \rightarrow Y$ and $X \rightarrow Z$.</li>
+                        <li><strong>Pseudotransitivity:</strong> If $X \rightarrow Y$ and $WY \rightarrow Z$, then $WX \rightarrow Z$.</li>
+                    </ul>
+
+                    <hr style="border:0; border-top:1px solid var(--border); margin: 0.9rem 0;">
+
+                    <p><strong>1. Check $BE \rightarrow CD$: <span class="tag tag-valid">VALID</span></strong></p>
+                    <ul>
+                        <li><strong>Closure Check:</strong> $(BE)^+ = \{A, B, C, D, E, F\}$. Since $\{C, D\} \subseteq (BE)^+$, $BE \rightarrow CD$ is <strong>Valid</strong>.</li>
+                        <li><strong>Formal Proof via Armstrong's Axioms:</strong>
+                            <ol>
+                                <li>$E \rightarrow F$ &nbsp;[Given]</li>
+                                <li>$BE \rightarrow BF$ &nbsp;[Augmentation of (1) with $B$]</li>
+                                <li>$BF \rightarrow EF$? Better: Augment $E \rightarrow F$ with $E$: $EE \rightarrow EF \implies E \rightarrow EF$ &nbsp;[Augmentation]</li>
+                                <li>$EF \rightarrow A$ &nbsp;[Given]</li>
+                                <li>$E \rightarrow A$ &nbsp;[Transitivity on (3) and (4)]</li>
+                                <li>$BE \rightarrow AB$ &nbsp;[Augmentation of (5) with $B$]</li>
+                                <li>$AB \rightarrow CD$ &nbsp;[Given]</li>
+                                <li>$BE \rightarrow CD$ &nbsp;[Transitivity on (6) and (7)] — <strong>Proved!</strong></li>
+                            </ol>
+                        </li>
+                    </ul>
+
+                    <hr style="border:0; border-top:1px solid var(--border); margin: 0.9rem 0;">
+
+                    <p><strong>2. Check $AB \rightarrow F$: <span class="tag tag-valid">VALID</span></strong></p>
+                    <ul>
+                        <li><strong>Closure Check:</strong> $(AB)^+ = \{A, B, C, D, E, F\}$. Since $\{F\} \subseteq (AB)^+$, $AB \rightarrow F$ is <strong>Valid</strong>.</li>
+                        <li><strong>Formal Proof via Armstrong's Axioms:</strong>
+                            <ol>
+                                <li>$AB \rightarrow CD$ &nbsp;[Given]</li>
+                                <li>$AB \rightarrow D$ &nbsp;[Decomposition rule on (1)]</li>
+                                <li>$D \rightarrow E$ &nbsp;[Given]</li>
+                                <li>$AB \rightarrow E$ &nbsp;[Transitivity on (2) and (3)]</li>
+                                <li>$E \rightarrow F$ &nbsp;[Given]</li>
+                                <li>$AB \rightarrow F$ &nbsp;[Transitivity on (4) and (5)] — <strong>Proved!</strong></li>
+                            </ol>
+                        </li>
+                    </ul>
+
+                    <hr style="border:0; border-top:1px solid var(--border); margin: 0.9rem 0;">
+
+                    <p><strong>3. Check $DE \rightarrow AC$: <span class="tag tag-invalid">INVALID</span></strong></p>
+                    <ul>
+                        <li><strong>Closure Check:</strong> Let's compute $(DE)^+$:
+                            <ul>
+                                <li>Start: $(DE)^+ = \{D, E\}$</li>
+                                <li>Apply $D \rightarrow E$: $\{D, E\}$</li>
+                                <li>Apply $E \rightarrow F$: $\{D, E, F\}$</li>
+                                <li>Apply $EF \rightarrow A$: $\{A, D, E, F\}$</li>
+                                <li>No further FD can fire because $B$ is missing (cannot fire $AB \rightarrow CD$ or $BC \rightarrow DE$).</li>
+                                <li>Thus, $(DE)^+ = \{A, D, E, F\}$.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Justification:</strong> While $A \in (DE)^+$ (so $DE \rightarrow A$ holds), attribute $C \notin (DE)^+$. Using Armstrong's Axioms, there is no derivation path from $\{D, E\}$ to $B$ or $C$. Since $\{A, C\} \not\subseteq (DE)^+$, $DE \rightarrow AC$ is <strong>Invalid</strong>.</li>
+                    </ul>
+                </div>
+
+                <!-- SUB-QUESTION (iii) -->
+                <h4>(iii) Find out the Canonical Cover ($F_c$) for the given functional dependencies</h4>
+                <div class="calc-box">
+                    <p><strong>Step 1: Split R.H.S. into singleton attributes (Decomposition Rule)</strong><br>
+                    Original $F$: $\{AB \rightarrow CD,\; BC \rightarrow DE,\; EF \rightarrow A,\; D \rightarrow E,\; E \rightarrow F\}$.<br>
+                    Splitting composite right-hand sides gives $F_1$:
+                    $$F_1 = \{ AB \rightarrow C,\;\; AB \rightarrow D,\;\; BC \rightarrow D,\;\; BC \rightarrow E,\;\; EF \rightarrow A,\;\; D \rightarrow E,\;\; E \rightarrow F \}$$</p>
+
+                    <p><strong>Step 2: Eliminate Extraneous Attributes on the L.H.S.</strong><br>
+                    We check every FD with 2 attributes on the L.H.S. ($AB \rightarrow C$, $AB \rightarrow D$, $BC \rightarrow D$, $BC \rightarrow E$, $EF \rightarrow A$):</p>
+                    <ul>
+                        <li><strong>Check $AB \rightarrow C$:</strong>
+                            <ul>
+                                <li>Is $A$ extraneous? Check if $C \in B^+$. Under $F_1$, $B^+ = \{B\}$ ($C \notin B^+$). So $A$ is NOT extraneous.</li>
+                                <li>Is $B$ extraneous? Check if $C \in A^+$. Under $F_1$, $A^+ = \{A\}$ ($C \notin A^+$). So $B$ is NOT extraneous.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Check $AB \rightarrow D$:</strong>
+                            <ul>
+                                <li>Is $A$ extraneous? $B^+ = \{B\}$ ($D \notin B^+$). Not extraneous.</li>
+                                <li>Is $B$ extraneous? $A^+ = \{A\}$ ($D \notin A^+$). Not extraneous.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Check $BC \rightarrow D$:</strong>
+                            <ul>
+                                <li>Is $B$ extraneous? Check $C^+ = \{C\}$ ($D \notin C^+$). Not extraneous.</li>
+                                <li>Is $C$ extraneous? Check $B^+ = \{B\}$ ($D \notin B^+$). Not extraneous.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Check $BC \rightarrow E$:</strong>
+                            <ul>
+                                <li>Is $B$ extraneous? Check $C^+ = \{C\}$ ($E \notin C^+$). Not extraneous.</li>
+                                <li>Is $C$ extraneous? Check $B^+ = \{B\}$ ($E \notin B^+$). Not extraneous.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Check $EF \rightarrow A$:</strong>
+                            <ul>
+                                <li>Is $E$ extraneous? Check $F^+$ under $F_1$: $F^+ = \{F\}$ ($A \notin F^+$). So $E$ is NOT extraneous.</li>
+                                <li>Is $F$ extraneous? Check $E^+$ under $F_1$: $E^+ = \{E\} \xrightarrow{E \rightarrow F} \{E, F\} \xrightarrow{EF \rightarrow A} \{E, F, A\}$. Since <strong>$A \in E^+$</strong>, <strong>$F$ IS EXTRANEOUS!</strong></li>
+                                <li>Replace $EF \rightarrow A$ with $E \rightarrow A$.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p>Updated FD set $F_2$:
+                    $$F_2 = \{ AB \rightarrow C,\;\; AB \rightarrow D,\;\; BC \rightarrow D,\;\; BC \rightarrow E,\;\; E \rightarrow A,\;\; D \rightarrow E,\;\; E \rightarrow F \}$$</p>
+
+                    <p><strong>Step 3: Eliminate Redundant Functional Dependencies</strong><br>
+                    An FD $X \rightarrow Y$ is redundant if $Y \in X^+$ computed using $F_2 - \{X \rightarrow Y\}$:</p>
+                    <ol>
+                        <li><strong>Test $AB \rightarrow C$:</strong> Without it, $(AB)^+ = \{A, B, D, E, F\}$ ($C \notin (AB)^+$). <strong>Keep $AB \rightarrow C$</strong>.</li>
+                        <li><strong>Test $AB \rightarrow D$:</strong> Without $AB \rightarrow D$, compute $(AB)^+$ using $\{AB \rightarrow C,\; BC \rightarrow D,\; BC \rightarrow E,\; E \rightarrow A,\; D \rightarrow E,\; E \rightarrow F\}$:
+                            $$(AB)^+ = \{A, B\} \xrightarrow{AB \rightarrow C} \{A, B, C\} \xrightarrow{BC \rightarrow D} \{A, B, C, D\}$$
+                            Since <strong>$D \in (AB)^+$</strong>, <strong>$AB \rightarrow D$ is REDUNDANT! Remove it.</strong>
+                        </li>
+                        <li><strong>Test $BC \rightarrow D$:</strong> Without $BC \rightarrow D$ (and without $AB \rightarrow D$), $(BC)^+ = \{B, C, E, A, F\}$ ($D \notin (BC)^+$). <strong>Keep $BC \rightarrow D$</strong>.</li>
+                        <li><strong>Test $BC \rightarrow E$:</strong> Without $BC \rightarrow E$, compute $(BC)^+$ using $\{AB \rightarrow C,\; BC \rightarrow D,\; E \rightarrow A,\; D \rightarrow E,\; E \rightarrow F\}$:
+                            $$(BC)^+ = \{B, C\} \xrightarrow{BC \rightarrow D} \{B, C, D\} \xrightarrow{D \rightarrow E} \{B, C, D, E\}$$
+                            Since <strong>$E \in (BC)^+$</strong>, <strong>$BC \rightarrow E$ is REDUNDANT! Remove it.</strong>
+                        </li>
+                        <li><strong>Test $E \rightarrow A$:</strong> Without it, $E^+ = \{E, F\}$ ($A \notin E^+$). <strong>Keep $E \rightarrow A$</strong>.</li>
+                        <li><strong>Test $D \rightarrow E$:</strong> Without it, $D^+ = \{D\}$ ($E \notin D^+$). <strong>Keep $D \rightarrow E$</strong>.</li>
+                        <li><strong>Test $E \rightarrow F$:</strong> Without it, $E^+ = \{E, A\}$ ($F \notin E^+$). <strong>Keep $E \rightarrow F$</strong>.</li>
+                    </ol>
+
+                    <p><strong>Final Canonical Cover ($F_c$):</strong>
+                    $$F_c = \{ AB \rightarrow C,\;\; BC \rightarrow D,\;\; E \rightarrow A,\;\; D \rightarrow E,\;\; E \rightarrow F \}$$
+                    <em>(Optional Union form: $\{ AB \rightarrow C,\; BC \rightarrow D,\; D \rightarrow E,\; E \rightarrow AF \}$ — both are completely equivalent and accepted in exams!)</em></p>
+
+                    <p><strong>Equivalence Verification:</strong> Under $F_c$: $(AB)^+ = \{A, B, C, D, E, F\}$ (recovers $AB \rightarrow CD$), $(BC)^+ = \{B, C, D, E, F, A\}$ (recovers $BC \rightarrow DE$), $(EF)^+ = \{E, F, A, \dots\}$ (recovers $EF \rightarrow A$), and $D \rightarrow E, E \rightarrow F$ are directly present. Thus $F_c^+ = F^+$, confirming exact equivalence.</p>
+                </div>
+
+                <!-- SUB-QUESTION (iv) -->
+                <h4>(iv) Check and justify in which normal form the relation $R1(A, B, C, D, E, F)$ is</h4>
+                <div class="calc-box">
+                    <ul>
+                        <li><strong>1NF Assumption:</strong> Assuming every attribute domain in $R1$ contains only atomic (indivisible) single values and there are no repeating groups, $R1$ is in <strong>1NF</strong>.</li>
+                        <li><strong>Candidate Keys (from part i):</strong> $\text{CK} = \{AB,\; BC,\; BD,\; BE\}$.</li>
+                        <li><strong>Prime Attributes:</strong> $\{A, B, C, D, E\}$ (all attributes appearing in $\{AB, BC, BD, BE\}$).</li>
+                        <li><strong>Non-Prime Attributes:</strong> $\{F\}$ (the only attribute not belonging to any Candidate Key).</li>
+                        <li><strong>2NF Check (No Partial Dependency):</strong>
+                            <br>A relation is in 2NF if no non-prime attribute depends on a proper subset of any candidate key.
+                            <br>• Look at the given FD <strong>$E \rightarrow F$</strong>:
+                            <br>• R.H.S. ($F$) is a <strong>Non-Prime Attribute</strong>.
+                            <br>• L.H.S. ($E$) is a <strong>proper subset of Candidate Key $BE$</strong> ($E \subset BE$).
+                            <br>• Therefore, $E \rightarrow F$ is a <strong>Partial Dependency</strong>, which directly <strong>violates 2NF</strong>!
+                        </li>
+                        <li><strong>3NF Check:</strong> Since a relation must be in 2NF to be in 3NF, $R1$ is automatically <strong>NOT in 3NF</strong> (moreover, $E \rightarrow F$ also fails 3NF because $E$ is not a superkey and $F$ is non-prime).</li>
+                        <li><strong>Conclusion:</strong> The highest normal form satisfied by $R1(A, B, C, D, E, F)$ is <strong>First Normal Form (1NF)</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- PREVIOUS QUESTION 2 (PAGE 58)                         -->
+            <!-- ===================================================== -->
+            <div style="border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem; background-color: var(--bg-tertiary);">
+                <h3 style="margin-top:0; color: var(--accent);">Previous Question 2 (PDF Page 58)</h3>
+                <p><strong>Problem Transcription:</strong> Consider the following relation (<code>Publisher</code>) and find out 4 valid Functional Dependencies from the given relation:</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Name</th><th>ID</th><th>Rating</th><th>Number of Books Published</th></tr></thead>
+                        <tbody>
+                            <tr><td>Samin</td><td>1</td><td>4.5</td><td>30</td></tr>
+                            <tr><td>Tuhin</td><td>2</td><td>4.9</td><td>20</td></tr>
+                            <tr><td>Niloy</td><td>3</td><td>4.2</td><td>12</td></tr>
+                            <tr><td>Samin</td><td>4</td><td>4.5</td><td>5</td></tr>
+                            <tr><td>Shakil</td><td>5</td><td>4.6</td><td>20</td></tr>
+                            <tr><td>Niloy</td><td>6</td><td>4.1</td><td>13</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="calc-box">
+                    <p><strong>Solution &amp; Justification:</strong><br>
+                    Let $N = \text{Name}$, $I = \text{ID}$, $R = \text{Rating}$, $B = \text{Number of Books Published}$.</p>
+                    <ol>
+                        <li><strong>$I \rightarrow N$ ($\text{ID} \rightarrow \text{Name}$):</strong> Every <code>ID</code> value (1, 2, 3, 4, 5, 6) is unique, so each ID maps to a single Name. <strong>(Valid)</strong></li>
+                        <li><strong>$I \rightarrow R$ ($\text{ID} \rightarrow \text{Rating}$):</strong> Since <code>ID</code> is unique across all rows, each ID determines a unique Rating. <strong>(Valid)</strong></li>
+                        <li><strong>$I \rightarrow B$ ($\text{ID} \rightarrow \text{Number of Books Published}$):</strong> Each unique ID maps to a single book count. <strong>(Valid)</strong></li>
+                        <li><strong>$(N, B) \rightarrow I$ ($(\text{Name}, \text{Number of Books Published}) \rightarrow \text{ID}$):</strong> Check duplicate names: <code>Samin</code> has $(30 \rightarrow \text{ID } 1)$ and $(5 \rightarrow \text{ID } 4)$; <code>Niloy</code> has $(12 \rightarrow \text{ID } 3)$ and $(13 \rightarrow \text{ID } 6)$. Every $(\text{Name}, \text{Books})$ pair is unique and uniquely identifies the row's <code>ID</code> (and <code>Rating</code>)! <strong>(Valid)</strong></li>
+                    </ol>
+                    <p><em>(Note why $N \rightarrow R$ is INVALID: For <code>Niloy</code>, Row 3 has Rating $4.2$ while Row 6 has Rating $4.1$!)</em></p>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- PREVIOUS QUESTION 3 (PAGE 59)                         -->
+            <!-- ===================================================== -->
+            <div style="border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem; background-color: var(--bg-tertiary);">
+                <h3 style="margin-top:0; color: var(--accent);">Previous Question 3 (PDF Page 59)</h3>
+                <p><strong>Problem Transcription:</strong><br>
+                <strong>b)</strong> Consider the relation $R = \{A, B, C, D, E, I\}$ and $FD = \{A \rightarrow C,\; AB \rightarrow C,\; C \rightarrow DI,\; CD \rightarrow I,\; EC \rightarrow AB,\; EI \rightarrow C\}$.<br>
+                <strong>i.</strong> Find out all the Candidate keys from the given dependencies.<br>
+                <strong>ii.</strong> Check and justify in which Normal form the relation is.<br>
+                <strong>iii.</strong> Find the Minimal Cover of the relation, $R$.</p>
+
+                <div class="calc-box">
+                    <p><strong>(i) Candidate Keys:</strong><br>
+                    Look at the R.H.S. of all FDs: $\{C, D, I, A, B\}$. Attribute <strong>$E$ NEVER appears on the R.H.S.</strong>, so $E$ must be in every Candidate Key. $E^+ = \{E\} \neq R$. Test pairs with $E$:</p>
+                    <ul>
+                        <li>$(EC)^+ = \{E, C\} \xrightarrow{EC \rightarrow AB} \{E, C, A, B\} \xrightarrow{C \rightarrow DI} \{E, C, A, B, D, I\} = R \implies \mathbf{EC}$ is a CK.</li>
+                        <li>$(EI)^+ = \{E, I\} \xrightarrow{EI \rightarrow C} \{E, I, C\} \xrightarrow{EC \rightarrow AB} \{E, I, C, A, B\} \xrightarrow{C \rightarrow DI} \{E, I, C, A, B, D\} = R \implies \mathbf{EI}$ is a CK.</li>
+                        <li>$(EA)^+ = \{E, A\} \xrightarrow{A \rightarrow C} \{E, A, C\} \xrightarrow{EC \rightarrow AB} \{E, A, C, B\} \xrightarrow{C \rightarrow DI} \{E, A, C, B, D, I\} = R \implies \mathbf{EA}$ is a CK.</li>
+                        <li>$(EB)^+ = \{E, B\} \neq R$ (nothing fires from $E, B$).</li>
+                        <li>$(ED)^+ = \{E, D\} \neq R$ (nothing fires from $E, D$).</li>
+                    </ul>
+                    <p><strong>All Candidate Keys:</strong> $\text{CK} = \{EC,\; EI,\; EA\}$.</p>
+
+                    <p><strong>(ii) Normal Form Check:</strong></p>
+                    <ul>
+                        <li><strong>1NF:</strong> Assumed satisfied (atomic attributes).</li>
+                        <li><strong>Prime Attributes:</strong> $\{A, C, E, I\}$ &nbsp;|&nbsp; <strong>Non-Prime Attributes:</strong> $\{B, D\}$.</li>
+                        <li><strong>2NF Check:</strong> Look at <strong>$C \rightarrow DI$</strong> (specifically $C \rightarrow D$):
+                            <br>R.H.S. ($D$) is a <strong>Non-Prime Attribute</strong>, and L.H.S. ($C$) is a <strong>proper subset of Candidate Key $EC$</strong> ($C \subset EC$).
+                            <br>Therefore, $C \rightarrow D$ is a <strong>Partial Dependency $\implies$ Violates 2NF!</strong>
+                        </li>
+                        <li><strong>Conclusion:</strong> The relation $R$ is in <strong>1NF</strong> (not in 2NF or 3NF).</li>
+                    </ul>
+
+                    <p><strong>(iii) Minimal Cover ($F_c$):</strong></p>
+                    <ol>
+                        <li><strong>Split R.H.S.:</strong> $\{A \rightarrow C,\; AB \rightarrow C,\; C \rightarrow D,\; C \rightarrow I,\; CD \rightarrow I,\; EC \rightarrow A,\; EC \rightarrow B,\; EI \rightarrow C\}$.</li>
+                        <li><strong>Remove Extraneous L.H.S. Attributes:</strong>
+                            <ul>
+                                <li>In $AB \rightarrow C$: Since $A \rightarrow C$ is present, $C \in A^+$, so $B$ is extraneous $\implies$ becomes $A \rightarrow C$ (duplicate, merged).</li>
+                                <li>In $CD \rightarrow I$: Since $C \rightarrow I$ is present, $I \in C^+$, so $D$ is extraneous $\implies$ becomes $C \rightarrow I$ (duplicate, merged).</li>
+                                <li>In $EC \rightarrow A$: $E^+ = \{E\}$ ($A \notin E^+$), $C^+ = \{C, D, I\}$ ($A \notin C^+$). Neither is extraneous.</li>
+                                <li>In $EC \rightarrow B$: Neither $E$ nor $C$ is extraneous.</li>
+                                <li>In $EI \rightarrow C$: $E^+ = \{E\}$, $I^+ = \{I\}$. Neither is extraneous.</li>
+                            </ul>
+                            Remaining set: $\{A \rightarrow C,\; C \rightarrow D,\; C \rightarrow I,\; EC \rightarrow A,\; EC \rightarrow B,\; EI \rightarrow C\}$.
+                        </li>
+                        <li><strong>Remove Redundant FDs:</strong> Check each FD without itself:
+                            <br>• $A \rightarrow C$: $A^+ = \{A\}$ (Keep).
+                            <br>• $C \rightarrow D$: $C^+ = \{C, I\}$ (Keep).
+                            <br>• $C \rightarrow I$: $C^+ = \{C, D\}$ (Keep).
+                            <br>• $EC \rightarrow A$: $(EC)^+ = \{E, C, D, I, B\}$ (Keep).
+                            <br>• $EC \rightarrow B$: $(EC)^+ = \{E, C, D, I, A\}$ (Keep).
+                            <br>• $EI \rightarrow C$: $(EI)^+ = \{E, I\}$ (Keep).
+                        </li>
+                    </ol>
+                    <p><strong>Minimal Cover:</strong> $F_c = \{A \rightarrow C,\; C \rightarrow D,\; C \rightarrow I,\; EC \rightarrow A,\; EC \rightarrow B,\; EI \rightarrow C\}$.</p>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- PREVIOUS QUESTION 4 (PAGE 60)                         -->
+            <!-- ===================================================== -->
+            <div style="border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem; background-color: var(--bg-tertiary);">
+                <h3 style="margin-top:0; color: var(--accent);">Previous Question 4 (PDF Page 60)</h3>
+                <p><strong>Problem Transcription:</strong><br>
+                <strong>b)</strong> Write short description of the following topics: i) Transitive Dependency, ii) Insertion anomaly.<br>
+                <strong>c)</strong> Consider the relation $R1(A, B, C, D, E, F, G)$ with the following dependency:
+                $AB \rightarrow CD,\; BCD \rightarrow E,\; DG \rightarrow F,\; EF \rightarrow A,\; G \rightarrow B$. Find out all the candidate keys.</p>
+
+                <div class="calc-box">
+                    <p><strong>Part (b) Short Descriptions:</strong></p>
+                    <ul>
+                        <li><strong>i) Transitive Dependency:</strong> A functional dependency $X \rightarrow Z$ that arises indirectly through an intermediate non-prime attribute $Y$ (i.e., $X \rightarrow Y$ and $Y \rightarrow Z$, where $X$ is a candidate key and $Y, Z$ are non-prime attributes). It causes data redundancy and violates 3NF.</li>
+                        <li><strong>ii) Insertion Anomaly:</strong> An anomaly occurring in an unnormalized table where we are unable to insert valid data about one entity because information about another unrelated entity (required for the primary key) is not yet available.</li>
+                    </ul>
+
+                    <p><strong>Part (c) Candidate Keys for $R1(A, B, C, D, E, F, G)$:</strong><br>
+                    Look at the R.H.S. of all FDs: $\{C, D, E, F, A, B\}$. Attribute <strong>$G$ NEVER appears on the R.H.S.</strong>, so $G$ must be in every Candidate Key.<br>
+                    First compute $G^+$: $G^+ = \{G\} \xrightarrow{G \rightarrow B} \{G, B\} \neq R1$.<br>
+                    Now test 2-attribute sets containing $G$ ($AG, CG, DG, EG, FG$):</p>
+                    <ul>
+                        <li><strong>$(AG)^+$:</strong> $\{A, G\} \xrightarrow{G \rightarrow B} \{A, G, B\} \xrightarrow{AB \rightarrow CD} \{A, B, C, D, G\} \xrightarrow{BCD \rightarrow E} \{A, B, C, D, E, G\} \xrightarrow{DG \rightarrow F} \{A, B, C, D, E, F, G\} = R1 \implies \mathbf{AG}$ is a CK!</li>
+                        <li><strong>$(CG)^+$:</strong> $\{C, G\} \xrightarrow{G \rightarrow B} \{B, C, G\} \neq R1$ (cannot get $D$ or $A$).</li>
+                        <li><strong>$(DG)^+$:</strong> $\{D, G\} \xrightarrow{G \rightarrow B} \{B, D, G\} \xrightarrow{DG \rightarrow F} \{B, D, F, G\} \neq R1$ (cannot get $C$ or $A$).</li>
+                        <li><strong>$(EG)^+$:</strong> $\{E, G\} \xrightarrow{G \rightarrow B} \{B, E, G\} \neq R1$.</li>
+                        <li><strong>$(FG)^+$:</strong> $\{F, G\} \xrightarrow{G \rightarrow B} \{B, F, G\} \neq R1$.</li>
+                    </ul>
+                    <p>Now test 3-attribute sets containing $G$ (without $A$):<br>
+                    Notice that from $G$, we already get $B$, and with $C$ and $D$ we get $E$ ($BCD \rightarrow E$) and $F$ ($DG \rightarrow F$), and then $EF \rightarrow A$! Let's check <strong>$(CDG)^+$</strong>:
+                    $$(CDG)^+ = \{C, D, G\} \xrightarrow{G \rightarrow B} \{B, C, D, G\} \xrightarrow{BCD \rightarrow E} \{B, C, D, E, G\} \xrightarrow{DG \rightarrow F} \{B, C, D, E, F, G\} \xrightarrow{EF \rightarrow A} \{A, B, C, D, E, F, G\} = R1$$
+                    Proper subsets of $CDG$ are $CG, DG, CD$, none of which is a superkey. Thus <strong>$CDG$ is a CK</strong>!<br>
+                    Check remaining 3-attribute sets without $A$ or $CD$: $(CEG)^+ = \{B, C, E, G\} \neq R1$; $(CFG)^+ = \{B, C, F, G\} \neq R1$; $(DEG)^+ = \{B, D, E, F, G, A, C\}$? Wait—let's check <strong>$(DEG)^+$</strong>!
+                    $$(DEG)^+ = \{D, E, G\} \xrightarrow{G \rightarrow B} \{B, D, E, G\} \xrightarrow{DG \rightarrow F} \{B, D, E, F, G\} \xrightarrow{EF \rightarrow A} \{A, B, D, E, F, G\} \xrightarrow{AB \rightarrow CD} \{A, B, C, D, E, F, G\} = R1$$
+                    Aha! Good thing we checked! Proper subsets of $DEG$ are $DG, EG, DE$—none is a superkey. Thus <strong>$DEG$ is a CK</strong>!<br>
+                    Check $(DFG)^+$: $\{D, F, G\} \xrightarrow{G \rightarrow B} \{B, D, F, G\} \neq R1$. Check $(EFG)^+$: $\{E, F, G\} \xrightarrow{EF \rightarrow A} \{A, E, F, G\}$ (contains $AG$, not minimal).<br>
+                    <strong>All Candidate Keys for $R1$:</strong> $\text{CK} = \{AG,\; CDG,\; DEG\}$.</p>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- PREVIOUS QUESTION 5 (PAGE 61)                         -->
+            <!-- ===================================================== -->
+            <div style="border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem; background-color: var(--bg-tertiary);">
+                <h3 style="margin-top:0; color: var(--accent);">Previous Question 5 (PDF Page 61)</h3>
+                <p><strong>Problem Transcription:</strong> Consider the relation $R1(A, B, C, D, E, F, G)$ with the following dependency:<br>
+                $A \rightarrow B,\; AG \rightarrow C,\; B \rightarrow C,\; AC \rightarrow D,\; CD \rightarrow E,\; F \rightarrow G,\; E \rightarrow F,\; AE \rightarrow B$.<br>
+                <strong>i)</strong> Find minimal cover of the given relation.<br>
+                <strong>ii)</strong> Find the set of non-prime attributes of $R$.</p>
+
+                <div class="calc-box">
+                    <p><strong>(i) Minimal Cover ($F_c$):</strong></p>
+                    <ol>
+                        <li><strong>Singleton R.H.S.:</strong> All FDs already have a single attribute on the R.H.S.:
+                            $$F_1 = \{A \rightarrow B,\; AG \rightarrow C,\; B \rightarrow C,\; AC \rightarrow D,\; CD \rightarrow E,\; F \rightarrow G,\; E \rightarrow F,\; AE \rightarrow B\}$$
+                        </li>
+                        <li><strong>Eliminate Extraneous L.H.S. Attributes:</strong>
+                            <ul>
+                                <li>In $AG \rightarrow C$: Check $A^+ = \{A, B, C, D, E, F, G\}$. Since $C \in A^+$, <strong>$G$ is extraneous</strong>! Replace $AG \rightarrow C$ with $A \rightarrow C$.</li>
+                                <li>In $AC \rightarrow D$: Check $A^+ = \{A, B, C, D, E, F, G\}$. Since $D \in A^+$, <strong>$C$ is extraneous</strong>! Replace $AC \rightarrow D$ with $A \rightarrow D$.</li>
+                                <li>In $CD \rightarrow E$: Check $C^+ = \{C\}$ and $D^+ = \{D\}$. Neither is extraneous.</li>
+                                <li>In $AE \rightarrow B$: Check $A^+ = \{A, B, \dots\}$. Since $B \in A^+$, <strong>$E$ is extraneous</strong>! Replace $AE \rightarrow B$ with $A \rightarrow B$ (duplicate, merged).</li>
+                            </ul>
+                            Updated set $F_2$: $\{A \rightarrow B,\; A \rightarrow C,\; B \rightarrow C,\; A \rightarrow D,\; CD \rightarrow E,\; F \rightarrow G,\; E \rightarrow F\}$.
+                        </li>
+                        <li><strong>Eliminate Redundant FDs:</strong>
+                            <ul>
+                                <li><strong>Check $A \rightarrow C$:</strong> Without $A \rightarrow C$, $A^+ = \{A\} \xrightarrow{A \rightarrow B} \{A, B\} \xrightarrow{B \rightarrow C} \{A, B, C\}$. Since $C \in A^+$, <strong>$A \rightarrow C$ is REDUNDANT! Remove it.</strong></li>
+                                <li>Check remaining FDs ($A \rightarrow B$, $B \rightarrow C$, $A \rightarrow D$, $CD \rightarrow E$, $F \rightarrow G$, $E \rightarrow F$): Removing any one breaks its derivation path.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <p><strong>Minimal Cover:</strong> $F_c = \{A \rightarrow B,\; B \rightarrow C,\; A \rightarrow D,\; CD \rightarrow E,\; F \rightarrow G,\; E \rightarrow F\}$.</p>
+
+                    <p><strong>(ii) Set of Non-Prime Attributes of $R$:</strong><br>
+                    Notice that <strong>$A$ never appears on the R.H.S.</strong> of any FD, so $A$ must be in every Candidate Key.<br>
+                    Compute $A^+$: $A^+ = \{A, B, C, D, E, F, G\} = R1$.<br>
+                    Since $A$ alone determines all attributes of $R1$, <strong>$\text{CK} = \{A\}$</strong> (unique candidate key).<br>
+                    • <strong>Prime Attributes:</strong> $\{A\}$<br>
+                    • <strong>Non-Prime Attributes:</strong> $\{B, C, D, E, F, G\}$.</p>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- PREVIOUS QUESTION 6 (PAGE 62)                         -->
+            <!-- ===================================================== -->
+            <div style="border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem; background-color: var(--bg-tertiary);">
+                <h3 style="margin-top:0; color: var(--accent);">Previous Question 6 (PDF Page 62)</h3>
+                <p><strong>Problem Transcription:</strong><br>
+                <strong>a)</strong> Suppose we have a relation named $R$, having attributes $A, B, C, D, E$ and $F$. The relation $R$ is having the following functional dependencies:
+                $A \rightarrow C,\; B \rightarrow DF,\; AB \rightarrow E,\; D \rightarrow F$.<br>
+                Considering the relation with functional dependencies, find if $CD \rightarrow E$ and $AB \rightarrow CE$ is valid or not using Armstrong's axioms. [mention the axiom's rule applied in each state]</p>
+
+                <div class="calc-box">
+                    <p><strong>1. Check $CD \rightarrow E$: <span class="tag tag-invalid">INVALID</span></strong></p>
+                    <ul>
+                        <li><strong>Closure Computation:</strong> $(CD)^+ = \{C, D\} \xrightarrow{D \rightarrow F} \{C, D, F\}$. No other FD can fire because $A$ and $B$ are absent.</li>
+                        <li><strong>Justification:</strong> Since $E \notin (CD)^+$, $E$ cannot be derived from $\{C, D\}$ using Armstrong's Axioms. Hence, $CD \rightarrow E$ is <strong>Invalid</strong>.</li>
+                    </ul>
+
+                    <p><strong>2. Check $AB \rightarrow CE$: <span class="tag tag-valid">VALID</span></strong></p>
+                    <ul>
+                        <li><strong>Step-by-Step Proof Using Armstrong's Axioms:</strong>
+                            <ol>
+                                <li>$A \rightarrow C$ &nbsp;[Given]</li>
+                                <li>$AB \rightarrow BC$ &nbsp;[<strong>Augmentation Rule</strong>: augmenting (1) with $B$]</li>
+                                <li>$BC \rightarrow C$ &nbsp;[<strong>Reflexivity Rule</strong>: since $C \subseteq BC$]</li>
+                                <li>$AB \rightarrow C$ &nbsp;[<strong>Transitivity Rule</strong>: applied to (2) and (3)]</li>
+                                <li>$AB \rightarrow E$ &nbsp;[Given]</li>
+                                <li>$AB \rightarrow CE$ &nbsp;[<strong>Union Rule</strong>: combining (4) $AB \rightarrow C$ and (5) $AB \rightarrow E$]</li>
+                            </ol>
+                        </li>
+                        <li><strong>Conclusion:</strong> Therefore, $AB \rightarrow CE$ is <strong>Valid</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- PREVIOUS QUESTION 7 (PAGE 63)                         -->
+            <!-- ===================================================== -->
+            <div style="border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 0.5rem; background-color: var(--bg-tertiary);">
+                <h3 style="margin-top:0; color: var(--accent);">Previous Question 7 (PDF Page 63)</h3>
+                <p><strong>Problem Transcription:</strong><br>
+                <strong>b)</strong> Consider the functional dependencies of the relation $R(P, Q, R, S, T, U)$,<br>
+                $FD: \{ P \rightarrow SQR,\; Q \rightarrow T,\; R \rightarrow U,\; PR \rightarrow U,\; S \rightarrow Q \}$.<br>
+                <strong>i)</strong> Find out all the candidate keys.<br>
+                <strong>ii)</strong> Find out the minimal cover.<br>
+                <strong>iii)</strong> Explain in which normal form the relation is with proper justification.</p>
+
+                <div class="calc-box">
+                    <p><strong>(i) Find out all Candidate Keys:</strong><br>
+                    Inspect the R.H.S. of all FDs: $\{S, Q, R, T, U\}$. Attribute <strong>$P$ NEVER appears on the R.H.S.</strong>, so $P$ must be in every Candidate Key.<br>
+                    Compute $P^+$:
+                    $$P^+ = \{P\} \xrightarrow{P \rightarrow SQR} \{P, S, Q, R\} \xrightarrow{Q \rightarrow T} \{P, S, Q, R, T\} \xrightarrow{R \rightarrow U} \{P, S, Q, R, T, U\} = R$$
+                    Since $P^+$ contains all 6 attributes of $R$, $P$ is a superkey of size 1 (guaranteed minimal). No superset of $P$ can be minimal.<br>
+                    <strong>Candidate Key:</strong> $\text{CK} = \{P\}$ (unique candidate key).</p>
+
+                    <p><strong>(ii) Find out the Minimal Cover ($F_c$):</strong></p>
+                    <ol>
+                        <li><strong>Split R.H.S. into singleton attributes:</strong>
+                            $$F_1 = \{P \rightarrow S,\; P \rightarrow Q,\; P \rightarrow R,\; Q \rightarrow T,\; R \rightarrow U,\; PR \rightarrow U,\; S \rightarrow Q\}$$
+                        </li>
+                        <li><strong>Remove Extraneous L.H.S. Attributes:</strong>
+                            <ul>
+                                <li>Only $PR \rightarrow U$ has 2 attributes on the L.H.S.</li>
+                                <li>Is $P$ extraneous? Check $R^+$ under $F_1$: $R^+ = \{R, U\}$. Since <strong>$U \in R^+$</strong>, <strong>$P$ is extraneous</strong>! Replace $PR \rightarrow U$ with $R \rightarrow U$ (duplicate of existing $R \rightarrow U$, so merged).</li>
+                            </ul>
+                            Updated set $F_2 = \{P \rightarrow S,\; P \rightarrow Q,\; P \rightarrow R,\; Q \rightarrow T,\; R \rightarrow U,\; S \rightarrow Q\}$.
+                        </li>
+                        <li><strong>Remove Redundant FDs:</strong>
+                            <ul>
+                                <li><strong>Test $P \rightarrow Q$:</strong> Without $P \rightarrow Q$, compute $P^+$ using $\{P \rightarrow S,\; P \rightarrow R,\; Q \rightarrow T,\; R \rightarrow U,\; S \rightarrow Q\}$:
+                                    $$P^+ = \{P\} \xrightarrow{P \rightarrow S} \{P, S\} \xrightarrow{S \rightarrow Q} \{P, S, Q\}$$
+                                    Since <strong>$Q \in P^+$</strong>, <strong>$P \rightarrow Q$ is REDUNDANT! Remove it.</strong>
+                                </li>
+                                <li>Test remaining 5 FDs ($P \rightarrow S$, $P \rightarrow R$, $Q \rightarrow T$, $R \rightarrow U$, $S \rightarrow Q$): None can be derived without itself.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <p><strong>Minimal Cover:</strong> $F_c = \{P \rightarrow S,\; P \rightarrow R,\; Q \rightarrow T,\; R \rightarrow U,\; S \rightarrow Q\}$.</p>
+
+                    <p><strong>(iii) Explain in which Normal Form the relation is (with proper justification):</strong></p>
+                    <ul>
+                        <li><strong>1NF:</strong> Assumed satisfied (all attribute values are atomic).</li>
+                        <li><strong>Candidate Key &amp; Attributes:</strong> $\text{CK} = \{P\}$. Prime Attribute $= \{P\}$; Non-Prime Attributes $= \{Q, R, S, T, U\}$.</li>
+                        <li><strong>2NF Check:</strong> Since the Candidate Key $\{P\}$ consists of a <strong>single attribute</strong>, no proper subset of a candidate key exists. Therefore, no partial dependency can occur, and $R$ is in <strong>2NF</strong>.</li>
+                        <li><strong>3NF Check:</strong> A relation is in 3NF if for every non-trivial FD $X \rightarrow Y$, either $X$ is a superkey or $Y$ is a prime attribute.
+                            <br>• Look at <strong>$Q \rightarrow T$</strong> (as well as $R \rightarrow U$ and $S \rightarrow Q$):
+                            <br>• L.H.S. ($Q$) is <strong>NOT a superkey</strong> ($Q^+ = \{Q, T\} \neq R$), AND
+                            <br>• R.H.S. ($T$) is a <strong>Non-Prime Attribute</strong> ($T \notin \{P\}$).
+                            <br>• This creates a <strong>Transitive Dependency ($P \rightarrow Q \rightarrow T$)</strong>, which <strong>violates 3NF</strong>!
+                        </li>
+                        <li><strong>Conclusion:</strong> The highest normal form achieved by $R(P, Q, R, S, T, U)$ is <strong>Second Normal Form (2NF)</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 7 OF PROMPT: INTERACTIVE PRACTICE SECTION         -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="practice-sec">
+            <h2 class="section-title"><span class="section-num">14</span> Practice Section (Self-Test with Toggle Solutions)</h2>
+            <p>Attempt each question on paper first, then click <strong>Show Solution</strong> to verify your work.</p>
+
+            <!-- PRACTICE 1 -->
+            <div class="practice-card">
+                <h4>Practice Question 1 <span class="tag tag-easy">Level 1 — Basic</span></h4>
+                <p>Given $R(X, Y, Z)$ with $F = \{X \rightarrow Y,\; Y \rightarrow Z\}$. Find the Candidate Key, Prime/Non-Prime attributes, and check whether $R$ is in 2NF and 3NF.</p>
+                <button class="btn-solution" onclick="toggleSolution('sol-1', this)">Show Solution</button>
+                <div class="solution-panel" id="sol-1">
+                    <ol>
+                        <li><strong>Candidate Key:</strong> $X$ never appears on R.H.S. $X^+ = \{X, Y, Z\} = R \implies \text{CK} = \{X\}$.</li>
+                        <li><strong>Attributes:</strong> Prime $= \{X\}$; Non-Prime $= \{Y, Z\}$.</li>
+                        <li><strong>Normal Form:</strong> Single-attribute CK $\implies$ automatically in <strong>2NF</strong>. However, $Y \rightarrow Z$ has non-prime $Y$ determining non-prime $Z$ (Transitive Dependency $X \rightarrow Y \rightarrow Z$) $\implies$ <strong>Violates 3NF</strong>. Highest normal form: <strong>2NF</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- PRACTICE 2 -->
+            <div class="practice-card">
+                <h4>Practice Question 2 <span class="tag tag-med">Level 2 — Composite Key</span></h4>
+                <p>Given $R(A, B, C, D)$ with $F = \{AB \rightarrow C,\; A \rightarrow D\}$. Check the highest normal form and decompose $R$ into 3NF.</p>
+                <button class="btn-solution" onclick="toggleSolution('sol-2', this)">Show Solution</button>
+                <div class="solution-panel" id="sol-2">
+                    <ol>
+                        <li><strong>Candidate Key:</strong> $A$ and $B$ never appear on R.H.S. $(AB)^+ = \{A, B, C, D\} = R \implies \text{CK} = \{AB\}$.</li>
+                        <li><strong>Attributes:</strong> Prime $= \{A, B\}$; Non-Prime $= \{C, D\}$.</li>
+                        <li><strong>Normal Form:</strong> In $A \rightarrow D$, non-prime $D$ depends on proper subset $A \subset AB$ (Partial Dependency) $\implies$ <strong>Violates 2NF</strong>. Highest normal form: <strong>1NF</strong>.</li>
+                        <li><strong>3NF Decomposition:</strong> $R_1(\underline{A}, \underline{B}, C)$ [CK: $AB$] and $R_2(\underline{A}, D)$ [CK: $A$]. Both satisfy 2NF and 3NF.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- PRACTICE 3 -->
+            <div class="practice-card">
+                <h4>Practice Question 3 <span class="tag tag-med">Level 3 — Multiple Candidate Keys</span></h4>
+                <p>Given $R(A, B, C, D, E)$ with $F = \{A \rightarrow B,\; B \rightarrow A,\; BC \rightarrow D,\; D \rightarrow E\}$. Find all Candidate Keys, identify Prime and Non-Prime attributes, and find the highest normal form.</p>
+                <button class="btn-solution" onclick="toggleSolution('sol-3', this)">Show Solution</button>
+                <div class="solution-panel" id="sol-3">
+                    <ol>
+                        <li><strong>Candidate Keys:</strong> $C$ never appears on R.H.S., so $C$ is in every CK.
+                            <br>• $(AC)^+ = \{A, C, B, D, E\} = R \implies \mathbf{AC}$ is a CK.
+                            <br>• $(BC)^+ = \{B, C, A, D, E\} = R \implies \mathbf{BC}$ is a CK.
+                            <br><strong>CKs:</strong> $\{AC,\; BC\}$.
+                        </li>
+                        <li><strong>Attributes:</strong> Prime $= \{A, B, C\}$; Non-Prime $= \{D, E\}$.</li>
+                        <li><strong>Normal Form:</strong>
+                            <br>• $A \rightarrow B$ &amp; $B \rightarrow A$: R.H.S. is Prime (satisfies 2NF &amp; 3NF).
+                            <br>• $BC \rightarrow D$: L.H.S. is CK (satisfies 2NF &amp; 3NF).
+                            <br>• $D \rightarrow E$: L.H.S. ($D$) is NOT a superkey (and not part of any CK, so it does not violate 2NF!), and R.H.S. ($E$) is Non-Prime $\implies$ Transitive dependency ($BC \rightarrow D \rightarrow E$) <strong>violates 3NF</strong>!
+                            <br><strong>Highest Normal Form:</strong> <strong>2NF</strong>.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- PRACTICE 4 -->
+            <div class="practice-card">
+                <h4>Practice Question 4 <span class="tag tag-hard">Level 4 — Armstrong's Axioms</span></h4>
+                <p>Given $R(A, B, C, D, E)$ with $F = \{A \rightarrow BC,\; CD \rightarrow E,\; B \rightarrow D,\; E \rightarrow A\}$. Prove whether $A \rightarrow E$ is valid using Armstrong's Axioms.</p>
+                <button class="btn-solution" onclick="toggleSolution('sol-4', this)">Show Solution</button>
+                <div class="solution-panel" id="sol-4">
+                    <p><strong>Proof that $A \rightarrow E$ is VALID:</strong></p>
+                    <ol>
+                        <li>$A \rightarrow BC$ &nbsp;[Given]</li>
+                        <li>$A \rightarrow B$ and $A \rightarrow C$ &nbsp;[Decomposition Rule on (1)]</li>
+                        <li>$B \rightarrow D$ &nbsp;[Given]</li>
+                        <li>$A \rightarrow D$ &nbsp;[Transitivity Rule on $A \rightarrow B$ and $B \rightarrow D$]</li>
+                        <li>$A \rightarrow CD$ &nbsp;[Union Rule on $A \rightarrow C$ and $A \rightarrow D$]</li>
+                        <li>$CD \rightarrow E$ &nbsp;[Given]</li>
+                        <li>$A \rightarrow E$ &nbsp;[Transitivity Rule on (5) and (6)] — <strong>Proved!</strong></li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- PRACTICE 5 -->
+            <div class="practice-card">
+                <h4>Practice Question 5 <span class="tag tag-hard">Level 5 — Canonical Cover &amp; Full Normalization</span></h4>
+                <p>Given $R(A, B, C, D, E)$ with $F = \{AB \rightarrow C,\; C \rightarrow D,\; B \rightarrow E,\; E \rightarrow B\}$. Find the Minimal Cover, all Candidate Keys, and decompose $R$ into 3NF.</p>
+                <button class="btn-solution" onclick="toggleSolution('sol-5', this)">Show Solution</button>
+                <div class="solution-panel" id="sol-5">
+                    <ol>
+                        <li><strong>Minimal Cover:</strong> All R.H.S. are singletons. In $AB \rightarrow C$, $A^+ = \{A\}$ and $B^+ = \{B, E\}$, so neither $A$ nor $B$ is extraneous. None of the 4 FDs is redundant. So $F_c = \{AB \rightarrow C,\; C \rightarrow D,\; B \rightarrow E,\; E \rightarrow B\}$.</li>
+                        <li><strong>Candidate Keys:</strong> $A$ never appears on R.H.S.
+                            <br>• $(AB)^+ = \{A, B, C, D, E\} = R \implies \mathbf{AB}$ is a CK.
+                            <br>• $(AE)^+ = \{A, E, B, C, D\} = R \implies \mathbf{AE}$ is a CK.
+                            <br><strong>CKs:</strong> $\{AB,\; AE\}$. Prime $= \{A, B, E\}$; Non-Prime $= \{C, D\}$.
+                        </li>
+                        <li><strong>Normal Form &amp; Decomposition:</strong> $R$ is currently in <strong>2NF</strong> (no non-prime attribute $C$ or $D$ depends on a single attribute $A, B,$ or $E$). However, $C \rightarrow D$ is a Transitive Dependency ($AB \rightarrow C \rightarrow D$), violating 3NF.
+                            <br><strong>Final 3NF Tables:</strong> $R_1(\underline{A}, \underline{B}, C, E)$ [CKs: $AB, AE$] and $R_2(\underline{C}, D)$ [CK: $C$].
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 8 OF PROMPT: EXAM PREPARATION & REVISION SHEET    -->
+        <!-- ========================================================= -->
+        <section class="topic-section" id="exam-prep">
+            <h2 class="section-title"><span class="section-num">15</span> Exam Preparation &amp; Quick Revision Sheet</h2>
+
+            <h3>1. Comparison Table: 1NF vs. 2NF vs. 3NF</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Normal Form</th>
+                            <th>Core Requirement</th>
+                            <th>What It Eliminates</th>
+                            <th>Quick Exam Test</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1NF</strong></td>
+                            <td>Every cell contains an atomic (single, indivisible) value; unique rows.</td>
+                            <td>Multi-valued attributes &amp; repeating groups.</td>
+                            <td>Check if any cell has lists/sets or missing PK.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2NF</strong></td>
+                            <td>Must be in 1NF + No non-prime attribute depends on a proper subset of any CK.</td>
+                            <td><strong>Partial Functional Dependencies</strong>.</td>
+                            <td>If R.H.S. is Non-Prime, L.H.S. cannot be part of a CK.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3NF</strong></td>
+                            <td>Must be in 2NF + No non-prime attribute depends on another non-prime attribute.</td>
+                            <td><strong>Transitive Functional Dependencies</strong>.</td>
+                            <td>For every FD $X \rightarrow Y$: $X$ is Superkey <strong>OR</strong> $Y$ is Prime.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>2. How to Spot Partial &amp; Transitive Dependencies in 10 Seconds</h3>
+            <div class="callout callout-tip">
+                <span class="callout-title">⚡ Fast Exam Decision Tree (For Every Non-Trivial FD $X \rightarrow Y$)</span>
+                <ol style="margin-bottom:0;">
+                    <li><strong>Is $Y$ (R.H.S.) a Prime Attribute?</strong>
+                        <br>$\implies$ <strong>YES:</strong> It NEVER violates 2NF or 3NF! Move to the next FD.
+                        <br>$\implies$ <strong>NO ($Y$ is Non-Prime):</strong> Go to Step 2.
+                    </li>
+                    <li><strong>Is $X$ (L.H.S.) a Superkey / Candidate Key?</strong>
+                        <br>$\implies$ <strong>YES:</strong> Satisfies both 2NF and 3NF! Move to the next FD.
+                        <br>$\implies$ <strong>NO:</strong> It violates 3NF! Go to Step 3 to see if it also violates 2NF:
+                    </li>
+                    <li><strong>Is $X$ a proper subset (part) of ANY Candidate Key?</strong>
+                        <br>$\implies$ <strong>YES:</strong> It is a <strong>Partial Dependency</strong> (Fails 2NF, so table is in <strong>1NF</strong>).
+                        <br>$\implies$ <strong>NO:</strong> It is a <strong>Transitive Dependency</strong> (Passes 2NF, fails 3NF, so table is in <strong>2NF</strong>).
+                    </li>
+                </ol>
+            </div>
+
+            <h3>3. 5-Step Exam Solving Blueprint</h3>
+            <ol>
+                <li><strong>Find Missing R.H.S. Attributes:</strong> Any attribute never on an R.H.S. <em>must</em> be in every Candidate Key.</li>
+                <li><strong>Compute Closures ($X^+$):</strong> Find <em>all</em> minimal sets whose closure equals $R$. Double-check that you didn't miss a second or third candidate key!</li>
+                <li><strong>Separate Prime vs. Non-Prime:</strong> Prime = union of all CKs; Non-Prime = $R - \text{Prime}$.</li>
+                <li><strong>Test Every FD:</strong> Apply the 3-step decision tree above to every FD and clearly name any violating FD.</li>
+                <li><strong>Decompose Cleanly:</strong> Split off violating FDs $X \rightarrow Y$ into $R_{\text{new}}(\underline{X}, Y)$ and remove $Y$ from the parent table while keeping $X$ as a Foreign Key.</li>
+            </ol>
+
+            <h3>4. Top 5 Common Mistakes to Avoid in the Exam</h3>
+            <div class="callout callout-mistake">
+                <ul style="margin-bottom:0;">
+                    <li><strong>Mistake 1:</strong> Stopping after finding only one Candidate Key when multiple keys exist.</li>
+                    <li><strong>Mistake 2:</strong> Forgetting that if all Candidate Keys have 1 attribute, 2NF is <em>automatically</em> satisfied.</li>
+                    <li><strong>Mistake 3:</strong> Marking an FD as violating 2NF or 3NF when its R.H.S. is a <strong>Prime Attribute</strong>.</li>
+                    <li><strong>Mistake 4:</strong> During Minimal Cover, checking extraneous L.H.S. attributes <em>after</em> removing redundant FDs instead of <strong>before</strong> (always follow: 1. Split R.H.S. $\rightarrow$ 2. Remove extraneous L.H.S. $\rightarrow$ 3. Remove redundant FDs).</li>
+                    <li><strong>Mistake 5:</strong> Writing BCNF rules when the question asks for 3NF (in 3NF, R.H.S. being a Prime Attribute is allowed!).</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Light / Dark Mode Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btn = document.getElementById('themeBtn');
+            if (html.getAttribute('data-theme') === 'light') {
+                html.setAttribute('data-theme', 'dark');
+                btn.textContent = '☀️ Light Mode';
+            } else {
+                html.setAttribute('data-theme', 'light');
+                btn.textContent = '🌙 Dark Mode';
+            }
+        }
+
+        // Mobile Sidebar Toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Close sidebar on mobile link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 960) {
+                    document.getElementById('sidebar').classList.remove('open');
+                }
+            });
+        });
+
+        // Toggle Practice Solutions
+        function toggleSolution(id, btn) {
+            const panel = document.getElementById(id);
+            panel.classList.toggle('open');
+            btn.textContent = panel.classList.contains('open') ? 'Hide Solution' : 'Show Solution';
+        }
+
+        // Active Sidebar Highlight on Scroll
+        const sections = document.querySelectorAll('section.topic-section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 120;
+                if (window.scrollY >= top) {
+                    current = sec.getAttribute('id');
+                }
+            });
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

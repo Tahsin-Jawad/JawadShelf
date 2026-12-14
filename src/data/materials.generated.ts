@@ -190,6 +190,15 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 126168
       },
       {
+        "id": "database_normalization_study_guide_1nf_2nf_3nf.html",
+        "title": "Database Normalization Study Guide 1nf 2nf 3nf",
+        "filename": "database_normalization_study_guide_1nf_2nf_3nf.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/CSE%20302/Others/database_normalization_study_guide_1nf_2nf_3nf.html",
+        "sizeInBytes": 160078
+      },
+      {
         "id": "final_exam_preparation.html",
         "title": "Final Exam Preparation",
         "filename": "final_exam_preparation.html",
