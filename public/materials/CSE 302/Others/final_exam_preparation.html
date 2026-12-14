@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE302 – DBMS Final Exam Preparation (Complete Study Dashboard)</title>
+<style>
+  :root {
+    --bg-deep: #0b0d1a;
+    --bg-surface: #13162b;
+    --bg-card: #191d36;
+    --bg-card-hover: #1f2442;
+    --border-color: #2c325a;
+    --accent-blue: #38bdf8;
+    --accent-indigo: #818cf8;
+    --accent-purple: #c084fc;
+    --accent-emerald: #34d399;
+    --accent-amber: #fbbf24;
+    --accent-rose: #fb7185;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Bengali", sans-serif;
+    line-height: 1.65;
+  }
+
+  body {
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 30%, rgba(192, 132, 252, 0.08), transparent 40%),
+                var(--bg-deep);
+  }
+
+  /* Sidebar Navigation */
+  .sidebar {
+    width: 290px;
+    background: rgba(19, 22, 43, 0.96);
+    border-right: 1px solid var(--border-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 50;
+    padding: 1.5rem 1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-header {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1.25rem;
+  }
+
+  .course-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    color: #0b0d1a;
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .sidebar-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .sidebar-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  .progress-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .progress-bar-bg {
+    height: 8px;
+    background: var(--bg-deep);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    transition: width 0.3s ease;
+  }
+
+  .nav-group-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-blue);
+    font-weight: 700;
+    margin: 1rem 0 0.4rem 0.5rem;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    margin-bottom: 0.2rem;
+    transition: all 0.2s;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    background: rgba(56, 189, 248, 0.14);
+    color: #fff;
+  }
+
+  .nav-marks {
+    font-size: 0.72rem;
+    background: rgba(192, 132, 252, 0.18);
+    color: var(--accent-purple);
+    padding: 0.1rem 0.45rem;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  /* Main Content */
+  .main-content {
+    margin-left: 290px;
+    flex: 1;
+    padding: 2rem 2.5rem 5rem 2.5rem;
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  .mobile-header {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(19, 22, 43, 0.95);
+    backdrop-filter: blur(8px);
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .menu-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: #fff;
+    padding: 0.45rem 0.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  /* Hero & Exam Blueprint */
+  .hero-banner {
+    background: linear-gradient(135deg, rgba(30, 41, 82, 0.9), rgba(49, 27, 84, 0.85));
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    border-radius: 18px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero-banner h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #fff, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+
+  .blueprint-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .blueprint-card {
+    background: rgba(11, 13, 26, 0.65);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  .blueprint-card h4 {
+    color: var(--accent-blue);
+    font-size: 0.92rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .blueprint-card .marks {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-purple);
+  }
+
+  /* Part & Chapter Headers */
+  .part-divider {
+    margin: 3rem 0 1.5rem 0;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(192, 132, 252, 0.12));
+    border-left: 4px solid var(--accent-blue);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .part-divider h2 {
+    font-size: 1.45rem;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+
+  .chapter-section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.75rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  .chapter-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+  }
+
+  .chapter-header h3 {
+    font-size: 1.4rem;
+    color: var(--accent-blue);
+  }
+
+  .topic-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-card);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    font-size: 0.82rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .topic-check input {
+    accent-color: var(--accent-emerald);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  /* Cards & Callouts */
+  .theory-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .theory-card h4 {
+    color: var(--accent-purple);
+    font-size: 1.1rem;
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pdf-ref {
+    font-size: 0.75rem;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent-blue);
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .def-box {
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--accent-blue);
+    padding: 0.85rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 0.75rem 0;
+  }
+
+  .rule-box {
+    background: rgba(192, 132, 252, 0.09);
+    border-left: 3px solid var(--accent-purple);
+    padding: 0.85rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 0.75rem 0;
+  }
+
+  .mistake-box {
+    background: rgba(251, 113, 133, 0.09);
+    border-left: 3px solid var(--accent-rose);
+    padding: 0.85rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 0.75rem 0;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  th {
+    background: rgba(56, 189, 248, 0.16);
+    color: #fff;
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  td {
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid rgba(44, 50, 90, 0.6);
+    color: var(--text-main);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Diagrams Container */
+  .diagram-box {
+    background: #0e1122;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin: 1rem 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+
+  .diagram-caption {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 0.6rem;
+    text-align: left;
+  }
+
+  /* Collapsible Q&A */
+  details.qa-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+
+  details.qa-item summary {
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: #fff;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(25, 29, 54, 0.9);
+  }
+
+  details.qa-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.qa-item summary:hover {
+    background: var(--bg-card-hover);
+  }
+
+  .q-marks {
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--accent-emerald);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .qa-body {
+    padding: 1.25rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .bangla-exp {
+    background: rgba(251, 191, 36, 0.07);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .bangla-exp h5 {
+    color: var(--accent-amber);
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .english-ans {
+    background: rgba(52, 211, 153, 0.07);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+
+  .english-ans h5 {
+    color: var(--accent-emerald);
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  /* Model Papers */
+  .paper-card {
+    background: var(--bg-surface);
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    border-radius: 16px;
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .paper-header {
+    text-align: center;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .set-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .set-title {
+    color: var(--accent-blue);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  ul, ol {
+    padding-left: 1.4rem;
+    margin: 0.5rem 0;
+  }
+
+  li {
+    margin-bottom: 0.35rem;
+  }
+
+  code, .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: rgba(11, 13, 26, 0.8);
+    padding: 0.12rem 0.38rem;
+    border-radius: 4px;
+    color: var(--accent-blue);
+    font-size: 0.88em;
+  }
+
+  .pk {
+    text-decoration: underline;
+    font-weight: 700;
+    color: var(--accent-amber);
+  }
+
+  .partial-k {
+    border-bottom: 2px dashed var(--accent-purple);
+    font-weight: 700;
+    color: var(--accent-purple);
+  }
+
+  /* Controls & Back to Top */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: #fff;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn:hover {
+    border-color: var(--accent-blue);
+    background: var(--bg-card-hover);
+  }
+
+  #backToTop {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    color: #0b0d1a;
+    border: none;
+    border-radius: 999px;
+    padding: 0.7rem 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    display: none;
+    z-index: 60;
+  }
+
+  @media (max-width: 960px) {
+    body {
+      flex-direction: column;
+    }
+    .sidebar {
+      transform: translateX(-100%);
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+    .main-content {
+      margin-left: 0;
+      padding: 1.25rem 1rem 4rem 1rem;
+    }
+    .mobile-header {
+      display: flex;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Mobile Top Header -->
+  <div class="mobile-header">
+    <div>
+      <strong style="color:#fff;">CSE302 DBMS</strong>
+      <span style="font-size:0.78rem; color:var(--accent-blue); margin-left:6px;">Final Prep</span>
+    </div>
+    <button class="menu-btn" onclick="toggleSidebar()">☰ Chapters &amp; Papers</button>
+  </div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="course-badge">CSE302 • FINAL EXAM</span>
+      <div class="sidebar-title">DBMS Master Study Hub</div>
+      <div class="sidebar-sub">60 Marks • 6 Sets • Complete PDF Guide</div>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-label">
+        <span>Study Progress</span>
+        <span id="progress-text">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="nav-group-title">Part 1: Chapters (Theory + Q&amp;A)</div>
+    <a href="#ch1" class="nav-link" onclick="closeSidebar()"><span>1. ER Diagram (Lec 6)</span><span class="nav-marks">15M</span></a>
+    <a href="#ch2" class="nav-link" onclick="closeSidebar()"><span>2. Schema Diagram (Lec 7)</span><span class="nav-marks">Comb.</span></a>
+    <a href="#ch3" class="nav-link" onclick="closeSidebar()"><span>3. Functional Dep. (Lec 8)</span><span class="nav-marks">20M</span></a>
+    <a href="#ch4" class="nav-link" onclick="closeSidebar()"><span>4. Normalization (Lec 9)</span><span class="nav-marks">12M+</span></a>
+    <a href="#ch5" class="nav-link" onclick="closeSidebar()"><span>5. Transaction (Lec 11)</span><span class="nav-marks">15M</span></a>
+    <a href="#ch6" class="nav-link" onclick="closeSidebar()"><span>6. Indexing &amp; B+ Tree (Lec 10)</span><span class="nav-marks">10M</span></a>
+
+    <div class="nav-group-title">Part 2: 4 Model Question Papers</div>
+    <a href="#paper1" class="nav-link" onclick="closeSidebar()"><span>Model Paper 1 (Set 1–6)</span><span class="nav-marks">60M</span></a>
+    <a href="#paper2" class="nav-link" onclick="closeSidebar()"><span>Model Paper 2 (Set 1–6)</span><span class="nav-marks">60M</span></a>
+    <a href="#paper3" class="nav-link" onclick="closeSidebar()"><span>Model Paper 3 (Set 1–6)</span><span class="nav-marks">60M</span></a>
+    <a href="#paper4" class="nav-link" onclick="closeSidebar()"><span>Model Paper 4 (Set 1–6)</span><span class="nav-marks">60M</span></a>
+
+    <div class="nav-group-title">Part 3: Model Paper Solutions</div>
+    <a href="#sol1" class="nav-link" onclick="closeSidebar()"><span>Solutions: Model Paper 1</span></a>
+    <a href="#sol2" class="nav-link" onclick="closeSidebar()"><span>Solutions: Model Paper 2</span></a>
+    <a href="#sol3" class="nav-link" onclick="closeSidebar()"><span>Solutions: Model Paper 3</span></a>
+    <a href="#sol4" class="nav-link" onclick="closeSidebar()"><span>Solutions: Model Paper 4</span></a>
+
+    <div class="nav-group-title">Part 4: Final Revision</div>
+    <a href="#revision" class="nav-link" onclick="closeSidebar()"><span>Last-Minute Cheat Sheet</span><span class="nav-marks">★</span></a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Hero & Exam Suggestion Map -->
+    <section class="hero-banner">
+      <h1>CSE302 – Database Management Systems Final Preparation</h1>
+      <p style="color:var(--text-muted); font-size:0.95rem;">
+        Authoritative page-by-page study notes strictly based on your teacher's 6 lecture PDFs (Lectures 6–11) and the 60-mark Final Exam Suggestion. Every topic includes <strong>Bangla-English mixed explanations</strong>, step-by-step SVG diagrams, and <strong>Exam-Style English Answers</strong>.
+      </p>
+
+      <div class="blueprint-grid">
+        <div class="blueprint-card">
+          <h4>Set 1: ER + Schema Diagram</h4>
+          <div class="marks">15 Marks (1 Set)</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Lec 6 &amp; Lec 7: Scenario to ERD &amp; Relational Schema with PK/FK.</p>
+        </div>
+        <div class="blueprint-card">
+          <h4>Set 2 &amp; 3: FD + Normalization</h4>
+          <div class="marks">20 Marks (2 Sets)</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Lec 8 &amp; Lec 9: Normalization (12M), Table decomposition up to 3NF, FD, CK.</p>
+        </div>
+        <div class="blueprint-card">
+          <h4>Set 4: Transaction</h4>
+          <div class="marks">15 Marks (1 Set)</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Lec 11: Precedence Graph (Serial Order only), ACID, Consistent vs Inconsistent states.</p>
+        </div>
+        <div class="blueprint-card">
+          <h4>Set 5 &amp; 6: Indexing</h4>
+          <div class="marks">10 Marks (2 Sets)</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Lec 10: B+ Tree construction &amp; properties, Short theory (2–3 marks).</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <button class="btn" onclick="toggleAllDetails(true)">Expand All Q&amp;A Solutions</button>
+      <button class="btn" onclick="toggleAllDetails(false)">Collapse All Q&amp;A Solutions</button>
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PART 1: CHAPTER-WISE LEARNING                                         -->
+    <!-- ===================================================================== -->
+    <div class="part-divider">
+      <h2>PART 1: Chapter-Wise Complete Learning (Theory, Diagrams &amp; Q&amp;A)</h2>
+    </div>
+
+    <!-- ==================== CHAPTER 1: ER DIAGRAM (LEC 6) ==================== -->
+    <section id="ch1" class="chapter-section">
+      <div class="chapter-header">
+        <div>
+          <h3>Chapter 1: Entity-Relationship (ER) Diagram — Lecture 6</h3>
+          <span style="font-size:0.85rem; color:var(--text-muted);">Source: <code>6.Entity Relationship Diagram.pdf</code> (Pages 1–39) • Exam Weight: Combined 15 Marks with Lec 7</span>
+        </div>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="ch1"> Mark Chapter Complete</label>
+      </div>
+
+      <!-- Theory 1.1 -->
+      <div class="theory-card">
+        <h4>1.1 Database Design Phases &amp; Core E-R Concepts <span class="pdf-ref">Lec 6, Pages 2–5</span></h4>
+        <p>যেকোনো সফটওয়্যার বা সিস্টেমের ডেটাবেজ তৈরি করার আগে ৩টি ধাপ পার হতে হয় (Page 2):</p>
+        <ol>
+          <li><strong>User Requirements Specification:</strong> ক্লায়েন্ট বা ইউজারের কী কী ডেটা প্রয়োজন তা লিখে নেওয়া।</li>
+          <li><strong>Conceptual-design Phase (ER Diagram):</strong> বাস্তব জগতের অবজেক্টগুলোকে ছবির মাধ্যমে (ER Diagram) সাজানো। আমাদের স্যার <strong>Chen Model Notations</strong> অনুসরণ করেন (Page 3)।</li>
+          <li><strong>Logical-design Phase (Relational Schema):</strong> ER Diagram-কে টেবিল বা রিলেশনাল স্কিমাতে রূপান্তর করা।</li>
+          <li><strong>Physical-design Phase (Relational Database):</strong> SQL দিয়ে আসল ডেটাবেজ তৈরি করা।</li>
+        </ol>
+        <div class="def-box">
+          <strong>Key Definitions (Lec 6, Page 4):</strong><br>
+          • <strong>Entity:</strong> বাস্তব জগতের যেকোনো বস্তু বা ব্যক্তি যার সম্পর্কে আমরা ডেটা রাখি (যেমন: একটি নির্দিষ্ট Student বা একটি Loan <code>L-17</code>)।<br>
+          • <strong>Entity Set:</strong> একই ধরনের বা একই বৈশিষ্ট্যসম্পন্ন অনেকগুলো Entity-র সমষ্টি (যেমন: সব <code>customer</code> বা সব <code>loan</code> মিলে একটি Entity Set)। চিহ্ন: <strong>Single Rectangle</strong>।<br>
+          • <strong>Attributes:</strong> Entity-র বৈশিষ্ট্য বা প্রপার্টি (যেমন: <code>customer-id</code>, <code>name</code>)। চিহ্ন: <strong>Oval / Ellipse</strong>।<br>
+          • <strong>Relationship:</strong> একাধিক Entity-র মধ্যকার সম্পর্ক।<br>
+          • <strong>Relationship Set:</strong> একই ধরনের সম্পর্কের সমষ্টি (যেমন: <code>borrower</code> বা <code>depositor</code>)। চিহ্ন: <strong>Single Diamond</strong>।
+        </div>
+      </div>
+
+      <!-- Theory 1.2 -->
+      <div class="theory-card">
+        <h4>1.2 Types of Attributes (অ্যাট্রিবিউটের প্রকারভেদ) <span class="pdf-ref">Lec 6, Pages 6, 15</span></h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Attribute Type</th>
+                <th>Bangla-English Explanation</th>
+                <th>ER Symbol (Chen Notation)</th>
+                <th>PDF Example (Page 6 &amp; 15)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Simple Attribute</strong></td>
+                <td>যে মানকে আর ছোট অংশে ভাগ করা যায় না (Atomic value)।</td>
+                <td>Single Oval</td>
+                <td><code>customer-id</code>, <code>age</code></td>
+              </tr>
+              <tr>
+                <td><strong>Composite Attribute</strong></td>
+                <td>যে অ্যাট্রিবিউটকে আরও ছোট সাব-অ্যাট্রিবিউটে ভাগ করা যায়।</td>
+                <td>Oval connected to sub-ovals</td>
+                <td><code>name</code> (first-name, middle-initial, last-name), <code>address</code> (street, city, state, zip-code)</td>
+              </tr>
+              <tr>
+                <td><strong>Derived Attribute</strong></td>
+                <td>অন্য কোনো অ্যাট্রিবিউট থেকে হিসাব করে বের করা যায়। ডেটাবেজে আলাদাভাবে সেভ করার দরকার হয় না।</td>
+                <td><strong>Dashed Oval</strong> (ডট-ডট ওভাল)</td>
+                <td><code>age</code> (derived from <code>date-of-birth</code>), <code>length of employment</code> (from join date)</td>
+              </tr>
+              <tr>
+                <td><strong>Multivalued Attribute</strong></td>
+                <td>একটি Entity-র জন্য একাধিক মান থাকতে পারে।</td>
+                <td><strong>Double Oval</strong> (ডাবল ওভাল)</td>
+                <td><code>phone-number</code> / <code>ContactNo</code>, <code>category</code> of a blog</td>
+              </tr>
+              <tr>
+                <td><strong>Key Attribute</strong></td>
+                <td>যা দিয়ে প্রতিটি Entity-কে ইউনিকভাবে চেনা যায়।</td>
+                <td>Oval with <strong>Solid Underline</strong></td>
+                <td><span class="pk">customer-id</span>, <span class="pk">account-number</span></td>
+              </tr>
+              <tr>
+                <td><strong>Partial Key (Discriminator)</strong></td>
+                <td>Weak Entity-র অ্যাট্রিবিউট যা Strong Entity-র PK-এর সাথে মিলে ইউনিকলি শনাক্ত করে।</td>
+                <td>Oval with <strong>Dashed Underline</strong></td>
+                <td><span class="partial-k">payment-number</span> (Page 11 &amp; 13)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Theory 1.3 -->
+      <div class="theory-card">
+        <h4>1.3 Relationship Attributes, Keys, Strong vs Weak &amp; Associative Entities <span class="pdf-ref">Lec 6, Pages 7–14, 16–21</span></h4>
+        <ul>
+          <li><strong>Descriptive (Relationship) Attributes (Pages 7–10):</strong> এমন কিছু অ্যাট্রিবিউট থাকে যা কোনো একক Entity-র নয়, বরং দুটি Entity-র সম্পর্কের ওপর নির্ভর করে। যেমন: <code>customer</code> ও <code>account</code>-এর মাঝে <code>depositor</code> রিলেশনশিপের অ্যাট্রিবিউট হলো <code>access-date</code> (Page 10), অথবা <code>WorksOn</code> রিলেশনশিপের <code>hours_worked</code> (Page 9)।</li>
+          <li><strong>Keys Hierarchy (Pages 11–12):</strong>
+            <ul>
+              <li><strong>Superkey:</strong> এক বা একাধিক অ্যাট্রিবিউটের সেট যা দিয়ে ইউনিকভাবে একটি রো/এনটিটি চেনা যায়।</li>
+              <li><strong>Candidate Key:</strong> ন্যূনতম (Minimal) Superkey, যেখান থেকে কোনো অ্যাট্রিবিউট বাদ দিলে সেটি আর Superkey থাকে না।</li>
+              <li><strong>Primary Key:</strong> Candidate Key-গুলোর মধ্য থেকে যেটিকে ডিজাইনার প্রধান শনাক্তকারী হিসেবে বেছে নেন।</li>
+              <li><strong>Foreign Key:</strong> এক টেবিলের অ্যাট্রিবিউট যা অন্য টেবিলের Primary Key-কে রেফার করে (Referential Integrity বজায় রাখে)।</li>
+            </ul>
+          </li>
+          <li><strong>Strong Entity Set vs Weak Entity Set (Page 13):</strong>
+            <ul>
+              <li><strong>Strong Entity:</strong> যার নিজস্ব Primary Key আছে এবং অন্য কারো ওপর নির্ভরশীল নয়। চিহ্ন: <strong>Single Rectangle</strong> (যেমন: <code>loan</code>)।</li>
+              <li><strong>Weak Entity:</strong> যার নিজস্ব কোনো পূর্ণ Primary Key নেই; এটি একটি Strong (Identifying) Entity-র ওপর অস্তিত্বের জন্য নির্ভরশীল। এর নিজস্ব <strong>Partial Key (Discriminator)</strong> থাকে (Dashed underline)। চিহ্ন: <strong>Double Rectangle</strong> (যেমন: <code>payment</code>, যার Partial Key হলো <code>payment-number</code>)।</li>
+            </ul>
+          </li>
+          <li><strong>Identifying vs Non-Identifying Relationship (Pages 16–19):</strong>
+            <ul>
+              <li><strong>Identifying Relationship:</strong> Strong ও Weak Entity-র মধ্যকার সম্পর্ক (যেমন: <code>loan-payment</code> বা <code>Borrowed</code>)। চিহ্ন: <strong>Double Diamond</strong>। মনে রাখবে (Page 16): <em>Identifying relationship-এ কোনো descriptive attribute থাকা উচিত নয়, থাকলে তা weak entity-তে দিতে হয়।</em></li>
+              <li><strong>Non-Identifying Relationship:</strong> যেখানে চাইল্ড এনটিটির নিজস্ব PK আছে। চিহ্ন: <strong>Single Diamond</strong>।</li>
+            </ul>
+          </li>
+          <li><strong>Associative Entity Set (Page 14):</strong> Many-to-Many (M:N) রিলেশনশিপকে যখন অন্য কোনো রিলেশনশিপের সাথে যুক্ত করার প্রয়োজন হয়, তখন ওই M:N রিলেশনশিপটিকে Rectangle দিয়ে ঘিরে Associative Entity বানানো হয় (যেমন: <code>student</code> ও <code>course</code>-এর মাঝের <code>enrollment</code> রিলেশনশিপকে <code>teacher</code>-এর <code>teach</code> রিলেশনশিপের সাথে যুক্ত করা)।</li>
+          <li><strong>Recursive (Unary) &amp; Parallel Relationship (Pages 20–21):</strong>
+            <ul>
+              <li><strong>Recursive Relationship:</strong> একই Entity Set নিজের সাথেই আলাদা আলাদা Role নিয়ে যুক্ত থাকলে (যেমন: <code>employee</code> নিজের সাথে <code>works-for</code> রিলেশনশিপে <code>manager</code> ও <code>worker</code> রোলে যুক্ত)।</li>
+              <li><strong>Parallel Relationship:</strong> একই দুটি Entity Set-এর মাঝে একাধিক রিলেশনশিপ থাকলে (যেমন: <code>Students</code> ও <code>Courses</code>-এর মাঝে <code>Take</code> এবং <code>TA</code> দুটি আলাদা রিলেশনশিপ)।</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Theory 1.4 -->
+      <div class="theory-card">
+        <h4>1.4 Mapping Cardinalities, Participation Constraints &amp; Extended ER Features <span class="pdf-ref">Lec 6, Pages 22–29</span></h4>
+        <ul>
+          <li><strong>Mapping Cardinalities (Pages 22–25):</strong>
+            <ul>
+              <li><strong>One-to-One (1:1):</strong> A-এর ১টি এনটিটি B-এর সর্বোচ্চ ১টির সাথে যুক্ত (যেমন: <code>Surgeon</code> — <code>Headed by</code> — <code>HOD</code>)।</li>
+              <li><strong>One-to-Many (1:N):</strong> A-এর ১টি এনটিটি B-এর অনেকের সাথে যুক্ত, কিন্তু B-এর ১টি A-এর সর্বোচ্চ ১টির সাথে যুক্ত (যেমন: <code>Department (1)</code> — <code>Has</code> — <code>Faculty (M)</code>)।</li>
+              <li><strong>Many-to-One (M:1):</strong> <code>Faculty (M)</code> — <code>Works in</code> — <code>Department (1)</code>।</li>
+              <li><strong>Many-to-Many (M:N):</strong> উভয় পাশেই একাধিক সম্পর্ক (যেমন: <code>Employee (M)</code> — <code>Works on</code> — <code>Project (M)</code>)।</li>
+            </ul>
+          </li>
+          <li><strong>Participation Constraints (Page 26):</strong>
+            <ul>
+              <li><strong>Total Participation (Double Line):</strong> Entity Set-এর প্রতিটি সদস্যকেই অবশ্যই রিলেশনশিপে অংশ নিতে হবে (যেমন: প্রতিটি Weak Entity-র অংশগ্রহণ সবসময় Total হয়)।</li>
+              <li><strong>Partial Participation (Single Line):</strong> সব সদস্যের অংশগ্রহণ বাধ্যতামূলক নয় (যেমন: সব প্রফেসর স্টুডেন্ট গাইড করেন না)।</li>
+            </ul>
+          </li>
+          <li><strong>Extended ER Features (Pages 27–29):</strong>
+            <ul>
+              <li><strong>Generalization (Bottom-Up):</strong> একাধিক Entity-র কমন বৈশিষ্ট্য নিয়ে একটি সাধারণ সুপার-এনটিটি তৈরি করা (যেমন: <code>FACULTY</code> ও <code>STUDENT</code> থেকে <code>PERSON</code>, মাঝে <code>is A</code> ত্রিভুজ)।</li>
+              <li><strong>Specialization (Top-Down):</strong> একটি বড় Entity-কে বৈশিষ্ট্যের ভিত্তিতে সাব-এনটিটিতে ভাগ করা (যেমন: <code>EMPLOYEE</code> থেকে <code>TESTER</code> ও <code>DEVELOPER</code>)।</li>
+              <li><strong>Aggregation:</strong> যখন একটি রিলেশনশিপকে (দুটো এনটিটিসহ) একটি একক এনটিটি হিসেবে ধরে অন্য আরেকটি এনটিটির সাথে সম্পর্ক তৈরি করা হয় (যেমন: <code>Center offer Course</code>-কে বক্স করে <code>Visitor</code>-এর সাথে <code>enquire</code> রিলেশনশিপ দেখানো, Page 29)।</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Visual Diagram Guide for Chapter 1 -->
+      <div class="diagram-box">
+        <svg width="820" height="280" viewBox="0 0 820 280" style="max-width:100%; height:auto;">
+          <!-- Strong Entity: Customer -->
+          <rect x="40" y="130" width="120" height="46" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="100" y="158" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">customer</text>
+          <!-- Customer Attributes -->
+          <ellipse cx="65" cy="50" rx="52" ry="20" fill="#13162b" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="65" y="55" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle" text-decoration="underline">cust_id</text>
+          <line x1="80" y1="70" x2="95" y2="130" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <ellipse cx="170" cy="50" rx="45" ry="20" fill="#13162b" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="170" y="55" fill="#f1f5f9" font-size="12" text-anchor="middle">name</text>
+          <line x1="155" y1="69" x2="115" y2="130" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <!-- Multivalued Attribute -->
+          <ellipse cx="90" cy="235" rx="52" ry="20" fill="#13162b" stroke="#c084fc" stroke-width="1.5"/>
+          <ellipse cx="90" cy="235" rx="47" ry="16" fill="none" stroke="#c084fc" stroke-width="1.2"/>
+          <text x="90" y="239" fill="#c084fc" font-size="11" text-anchor="middle">phone_no</text>
+          <line x1="95" y1="215" x2="100" y2="176" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <!-- Relationship: borrower -->
+          <polygon points="290,120 350,153 290,186 230,153" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+          <text x="290" y="157" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">borrower</text>
+          <line x1="160" y1="153" x2="230" y2="153" stroke="#94a3b8" stroke-width="2"/>
+          <text x="175" y="145" fill="#38bdf8" font-size="12" font-weight="bold">M</text>
+          <line x1="350" y1="153" x2="420" y2="153" stroke="#94a3b8" stroke-width="2"/>
+          <text x="402" y="145" fill="#38bdf8" font-size="12" font-weight="bold">N</text>
+
+          <!-- Strong Entity: Loan -->
+          <rect x="420" y="130" width="110" height="46" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="475" y="158" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">loan</text>
+          <ellipse cx="475" cy="55" rx="50" ry="20" fill="#13162b" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="475" y="60" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle" text-decoration="underline">loan_no</text>
+          <line x1="475" y1="75" x2="475" y2="130" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <!-- Identifying Relationship: loan-payment -->
+          <polygon points="615,118 672,153 615,188 558,153" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+          <polygon points="615,124 663,153 615,182 567,153" fill="none" stroke="#34d399" stroke-width="1.5"/>
+          <text x="615" y="157" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">loan-pay</text>
+          <line x1="530" y1="153" x2="558" y2="153" stroke="#94a3b8" stroke-width="2"/>
+          <!-- Total Participation Double Line -->
+          <line x1="672" y1="150" x2="705" y2="150" stroke="#34d399" stroke-width="2"/>
+          <line x1="672" y1="156" x2="705" y2="156" stroke="#34d399" stroke-width="2"/>
+
+          <!-- Weak Entity: payment -->
+          <rect x="705" y="128" width="100" height="50" rx="4" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+          <rect x="710" y="133" width="90" height="40" rx="2" fill="none" stroke="#34d399" stroke-width="1.5"/>
+          <text x="755" y="158" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">payment</text>
+          <!-- Partial Key -->
+          <ellipse cx="755" cy="55" rx="55" ry="20" fill="#13162b" stroke="#c084fc" stroke-width="1.5"/>
+          <text x="755" y="59" fill="#c084fc" font-size="11" font-weight="bold" text-anchor="middle">payment_no</text>
+          <line x1="720" y1="64" x2="790" y2="64" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="755" y1="75" x2="755" y2="128" stroke="#94a3b8" stroke-width="1.5"/>
+        </svg>
+        <div class="diagram-caption">
+          <strong>How This Diagram Was Created (Step-by-Step):</strong> (1) Strong entities <code>customer</code> and <code>loan</code> are drawn as single rectangles with underlined primary keys (<code>cust_id</code>, <code>loan_no</code>). (2) <code>phone_no</code> is a multivalued attribute, so it uses a double oval. (3) <code>borrower</code> is a M:N non-identifying relationship (single diamond). (4) <code>payment</code> cannot exist without a <code>loan</code>, so it is a Weak Entity (double rectangle) connected via an Identifying Relationship <code>loan-pay</code> (double diamond) with Total Participation (double line) and Partial Key <code>payment_no</code> (dashed underline).
+        </div>
+      </div>
+
+      <!-- Practice Questions for Chapter 1 -->
+      <h4 style="color:#fff; margin: 1.5rem 0 0.85rem 0;">Probable Exam Questions &amp; Solutions (Lecture 6)</h4>
+
+      <details class="qa-item" open>
+        <summary>
+          <span>Q1.1 (PDF Practice 5 – League of Villains, Page 37): Design an ER Diagram for the Hero Society &amp; League of Villains database scenario.</span>
+          <span class="q-marks">8 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="bangla-exp">
+            <h5>১. প্রশ্ন বোঝা ও সমাধানের ব্যাখ্যা (Bangla-English):</h5>
+            <p><strong>প্রশ্ন কী বলছে?</strong> পিডিএফের ৩৭ নম্বর পেজের "League of Villains" সিনারিও অনুযায়ী একটি সম্পূর্ণ ER Diagram আঁকতে হবে।</p>
+            <ul>
+              <li><strong>Step 1 (Entities &amp; Attributes):</strong>
+                <ul>
+                  <li><code>Hero</code>: unique <u>name</u> (PK), <code>power</code>, <code>strength_level</code>, <code>rank</code>।</li>
+                  <li><code>Villain</code>: unique <u>name</u> (PK), <code>power</code>, <code>strength_level</code>, <code>rank</code>।</li>
+                  <li><code>Region</code>: এখানে unique অ্যাট্রিবিউট হিসেবে <u>latitude</u> এবং <u>longitude</u> মিলে Composite PK হবে (কারণ পৃথিবীতে প্রতিটি স্থানের অক্ষাংশ-দ্রাঘিমাংশ ইউনিক), সাথে থাকবে <code>population</code>।</li>
+                </ul>
+              </li>
+              <li><strong>Step 2 (Relationships &amp; Cardinality):</strong>
+                <ul>
+                  <li><strong>Recursive Relationship on Villain:</strong> "each villain may have a boss who is also a villain himself" — তাই <code>Villain</code> এনটিটি নিজের সাথে <code>boss_of</code> (1:N) রিলেশনশিপে যুক্ত হবে (একজন বস অনেক ভিলেনের বস হতে পারে, কিন্তু একজন ভিলেনের সর্বোচ্চ একজন বস থাকে)।</li>
+                  <li><strong>Hero – Region:</strong> "A hero is responsible for a certain region" — <code>Hero</code> ও <code>Region</code>-এর মাঝে <code>responsible_for</code> রিলেশনশিপ (N:1)।</li>
+                  <li><strong>Region – Villain:</strong> "A region can be terrorized by multiple villains. However, one villain does not terrorize more than a region." — অর্থাৎ <code>Region (1)</code> — <code>terrorizes</code> — <code>Villain (N)</code>।</li>
+                  <li><strong>Hero – Villain (Fight):</strong> "Heroes and villains often fight... keep track of the dates and results... may fight multiple times." — এটি একটি <strong>Many-to-Many (M:N)</strong> রিলেশনশিপ <code>fights</code>, যার Descriptive Attributes হলো <code>date</code> এবং <code>result</code>।</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="english-ans">
+            <h5>2. Final Exam-Style Answer (English):</h5>
+            <p><strong>Entities &amp; Attributes:</strong></p>
+            <ul>
+              <li><strong>Hero:</strong> <u>name</u> (PK), power, strength_level, rank</li>
+              <li><strong>Villain:</strong> <u>name</u> (PK), power, strength_level, rank</li>
+              <li><strong>Region:</strong> <u>latitude</u> (PK), <u>longitude</u> (PK), population</li>
+            </ul>
+            <p><strong>Relationships:</strong></p>
+            <ul>
+              <li><strong>boss_of (Recursive on Villain, 1:N):</strong> A villain (boss) leads multiple villains (subordinates).</li>
+              <li><strong>responsible_for (Hero to Region, N:1):</strong> A hero is assigned to protect a specific region.</li>
+              <li><strong>terrorizes (Region to Villain, 1:N):</strong> One region can be terrorized by multiple villains, while each villain terrorizes at most one region.</li>
+              <li><strong>fights (Hero to Villain, M:N):</strong> Descriptive attributes: <code>date</code>, <code>result</code>.</li>
+            </ul>
+            <div class="diagram-box">
+              <svg width="760" height="270" viewBox="0 0 760 270" style="max-width:100%; height:auto;">
+                <!-- Hero -->
+                <rect x="40" y="55" width="110" height="44" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                <text x="95" y="82" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">Hero</text>
+                <text x="95" y="38" fill="#fbbf24" font-size="11" text-anchor="middle" text-decoration="underline">name, power, strength, rank</text>
+                <line x1="95" y1="42" x2="95" y2="55" stroke="#94a3b8"/>
+
+                <!-- Fights (M:N) -->
+                <polygon points="365,45 420,77 365,109 310,77" fill="#1e293b" stroke="#c084fc" stroke-width="2"/>
+                <text x="365" y="81" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">fights</text>
+                <line x1="150" y1="77" x2="310" y2="77" stroke="#94a3b8" stroke-width="2"/>
+                <text x="165" y="70" fill="#38bdf8" font-size="12" font-weight="bold">M</text>
+                <line x1="420" y1="77" x2="570" y2="77" stroke="#94a3b8" stroke-width="2"/>
+                <text x="550" y="70" fill="#38bdf8" font-size="12" font-weight="bold">N</text>
+                <!-- Descriptive attributes -->
+                <ellipse cx="325" cy="18" rx="34" ry="13" fill="#13162b" stroke="#c084fc"/>
+                <text x="325" y="22" fill="#f1f5f9" font-size="11" text-anchor="middle">date</text>
+                <line x1="335" y1="30" x2="355" y2="50" stroke="#94a3b8"/>
+                <ellipse cx="405" cy="18" rx="36" ry="13" fill="#13162b" stroke="#c084fc"/>
+                <text x="405" y="22" fill="#f1f5f9" font-size="11" text-anchor="middle">result</text>
+                <line x1="395" y1="30" x2="375" y2="50" stroke="#94a3b8"/>
+
+                <!-- Villain -->
+                <rect x="570" y="55" width="110" height="44" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                <text x="625" y="82" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">Villain</text>
+                <text x="625" y="38" fill="#fbbf24" font-size="11" text-anchor="middle" text-decoration="underline">name, power, strength, rank</text>
+                <line x1="625" y1="42" x2="625" y2="55" stroke="#94a3b8"/>
+
+                <!-- Recursive boss_of -->
+                <polygon points="725,115 755,140 725,165 695,140" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="725" y="144" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">boss</text>
+                <polyline points="680,70 725,70 725,115" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                <polyline points="665,99 665,140 695,140" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="705" y="65" fill="#38bdf8" font-size="10">1</text>
+                <text x="675" y="135" fill="#38bdf8" font-size="10">N</text>
+
+                <!-- responsible_for -->
+                <polygon points="95,130 145,158 95,186 45,158" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+                <text x="95" y="162" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">protects</text>
+                <line x1="95" y1="99" x2="95" y2="130" stroke="#94a3b8" stroke-width="2"/>
+                <text x="82" y="118" fill="#38bdf8" font-size="11">N</text>
+                <polyline points="95,186 95,225 310,225" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                <text x="295" y="218" fill="#38bdf8" font-size="11">1</text>
+
+                <!-- Region -->
+                <rect x="310" y="203" width="110" height="44" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+                <text x="365" y="230" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">Region</text>
+                <text x="365" y="263" fill="#fbbf24" font-size="11" text-anchor="middle" text-decoration="underline">latitude, longitude, population</text>
+                <line x1="365" y1="247" x2="365" y2="253" stroke="#94a3b8"/>
+
+                <!-- terrorizes -->
+                <polygon points="625,130 675,158 625,186 575,158" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+                <text x="625" y="162" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">terrorizes</text>
+                <line x1="625" y1="99" x2="625" y2="130" stroke="#94a3b8" stroke-width="2"/>
+                <text x="612" y="118" fill="#38bdf8" font-size="11">N</text>
+                <polyline points="625,186 625,225 420,225" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                <text x="432" y="218" fill="#38bdf8" font-size="11">1</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>Q1.2 (PDF Practice 4 – Blog Management System, Page 36): Identify Weak Entities, Derived Attributes, Composite Attributes, and Relationships for the Blog Management System.</span>
+          <span class="q-marks">7 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="bangla-exp">
+            <h5>১. প্রশ্ন বোঝা ও সমাধানের ব্যাখ্যা (Bangla-English):</h5>
+            <p>পিডিএফ পেজ ৩৬-এর Blog Management System সিনারিওতে পরীক্ষার সবচেয়ে কমন ট্রিকগুলো একসাথে আছে:</p>
+            <ul>
+              <li><strong>Strong Entities:</strong>
+                <ul>
+                  <li><code>Blog_Writer</code>: PK হলো <u>email</u>। <code>name</code>, <code>encoded_password</code>, <code>gender</code>, <code>dob</code>, <code>join_date</code>। এখানে <code>length_of_employment</code> হলো <strong>Derived Attribute</strong> (Dashed oval), কারণ এটি <code>join_date</code> থেকে বের করা যায়। <code>address</code> হলো <strong>Composite Attribute</strong> (<code>postal_code</code>, <code>city</code>, <code>street_name</code>)।</li>
+                  <li><code>Visitor</code>: PK হলো <u>email</u>। <code>visitor_name</code>, <code>encrypted_password</code>।</li>
+                </ul>
+              </li>
+              <li><strong>Weak Entity:</strong> "blog id cannot uniquely identify a specific blog but blog id together with blog writer email can uniquely identify a specific blog" — তাই <code>Blog</code> হলো একটি <strong>Weak Entity (Double Rectangle)</strong>, যার Partial Key হলো <span class="partial-k">blog_id</span> (Dashed underline), এবং এটি <code>Blog_Writer</code>-এর সাথে <strong>Identifying Relationship (Double Diamond)</strong> <code>publishes</code> দিয়ে যুক্ত। <code>category</code> হলো <strong>Multivalued Attribute (Double Oval)</strong>।</li>
+              <li><strong>Recursive &amp; M:N Relationships:</strong>
+                <ul>
+                  <li><code>Blog_Writer</code> নিজের সাথে <code>hires</code> (1:N) recursive relationship-এ যুক্ত।</li>
+                  <li><code>Visitor</code> এবং <code>Blog_Writer</code>-এর মাঝে <code>follows</code> (M:N)।</li>
+                  <li><code>Visitor</code> এবং <code>Blog</code>-এর মাঝে <code>comments</code> (M:N) যার descriptive attributes: <code>date</code>, <code>time</code>, <code>content</code>।</li>
+                  <li><code>Visitor</code> এবং <code>Blog</code>-এর মাঝে <code>reacts</code> (M:N, Parallel relationship) যার descriptive attribute: <code>reaction_type</code> (like/dislike)।</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="english-ans">
+            <h5>2. Final Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>Strong Entity 1 – Blog_Writer:</strong> <u>email</u> (PK), name, encoded_password, gender, dob, join_date, <em>length_of_employment</em> (Derived attribute – dashed oval), <em>address</em> (Composite: postal_code, city, street_name).</li>
+              <li><strong>Strong Entity 2 – Visitor:</strong> <u>email</u> (PK), visitor_name, encrypted_password.</li>
+              <li><strong>Weak Entity – Blog (Double Rectangle):</strong> <span class="partial-k">blog_id</span> (Partial Key – dashed underline), details, date, time, <em>category</em> (Multivalued – double oval). Connected to <code>Blog_Writer</code> via Identifying Relationship <strong>publishes</strong> (Double Diamond, 1:N, Total participation on Blog).</li>
+              <li><strong>Other Relationships:</strong>
+                <ol>
+                  <li><code>hires</code> (Recursive on Blog_Writer, 1:N: employer to hired writer).</li>
+                  <li><code>follows</code> (Visitor to Blog_Writer, M:N).</li>
+                  <li><code>comments</code> (Visitor to Blog, M:N) with attributes: <code>date</code>, <code>time</code>, <code>content</code>.</li>
+                  <li><code>reacts</code> (Parallel M:N between Visitor and Blog) with attribute: <code>reaction_type</code>.</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>Q1.3 (Short Theory – Lec 6, Pages 13, 16, 26): Differentiate between (a) Strong Entity &amp; Weak Entity, and (b) Total &amp; Partial Participation.</span>
+          <span class="q-marks">4 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="bangla-exp">
+            <h5>১. প্রশ্ন বোঝা ও সমাধানের ব্যাখ্যা (Bangla-English):</h5>
+            <p>১ নম্বর সেটে অনেক সময় ছোট পার্থক্য বা সংজ্ঞা ২–৪ মার্কের জন্য আসে। সরাসরি পয়েন্ট আকারে লিখবে।</p>
+          </div>
+          <div class="english-ans">
+            <h5>2. Final Exam-Style Answer (English):</h5>
+            <p><strong>(a) Strong Entity vs. Weak Entity:</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Basis</th><th>Strong Entity Set</th><th>Weak Entity Set</th></tr></thead>
+                <tbody>
+                  <tr><td>Primary Key</td><td>Has its own sufficient Primary Key.</td><td>Does not have a Primary Key; has a Partial Key (Discriminator).</td></tr>
+                  <tr><td>Existence</td><td>Independent of any other entity.</td><td>Existence depends on an identifying Strong Entity.</td></tr>
+                  <tr><td>Notation</td><td>Single Rectangle; Single Diamond for relationship.</td><td>Double Rectangle; Double Diamond for identifying relationship.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>(b) Total vs. Partial Participation:</strong></p>
+            <ul>
+              <li><strong>Total Participation (Double Line):</strong> Every entity in the entity set must participate in at least one relationship in the relationship set (e.g., every <code>payment</code> must be linked to a <code>loan</code>).</li>
+              <li><strong>Partial Participation (Single Line):</strong> Only some entities in the entity set participate in the relationship (e.g., not every <code>professor</code> guides a <code>student</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== CHAPTER 2: SCHEMA DIAGRAM (LEC 7) ==================== -->
+    <section id="ch2" class="chapter-section">
+      <div class="chapter-header">
+        <div>
+          <h3>Chapter 2: ER Diagram to Relational Schema — Lecture 7</h3>
+          <span style="font-size:0.85rem; color:var(--text-muted);">Source: <code>7.ERD to Schema.pdf</code> (Pages 1–19) • Exam Weight: Combined 15 Marks with Lec 6</span>
+        </div>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="ch2"> Mark Chapter Complete</label>
+      </div>
+
+      <div class="theory-card">
+        <h4>2.1 ER Model vs Relational Schema &amp; Conversion Rules <span class="pdf-ref">Lec 7, Pages 4–17</span></h4>
+        <p>ER Diagram হলো Conceptual Design, আর Relational Schema হলো Logical Design (টেবিলগুলোর কাঠামো, যেখানে Primary Key আন্ডারলাইন করা থাকে এবং Foreign Key তীর চিহ্ন দিয়ে মূল টেবিলের PK-কে নির্দেশ করে)।</p>
+        <div class="rule-box">
+          <strong>Teacher's Exact Conversion Rules (Lec 7, Pages 5–17):</strong><br>
+          1. <strong>Strong Entity Set (Page 6):</strong> প্রতিটি Strong Entity-র জন্য একটি করে টেবিল হবে। Simple অ্যাট্রিবিউটগুলো কলাম হবে এবং PK আন্ডারলাইন করা থাকবে।<br>
+          2. <strong>Composite Attribute (Page 8):</strong> মূল কম্পোজিট অ্যাট্রিবিউটটি (যেমন: <code>address</code>) বাদ যাবে, এর সাব-অ্যাট্রিবিউটগুলো (<code>street</code>, <code>city</code>, <code>state</code>, <code>zipcode</code>) সরাসরি টেবিলের কলাম হবে।<br>
+          3. <strong>Multivalued Attribute (Page 9):</strong> এর জন্য একটি <strong>আলাদা নতুন টেবিল</strong> তৈরি করতে হবে! নতুন টেবিলে থাকবে মূল টেবিলের PK (as FK) + ওই Multivalued অ্যাট্রিবিউটটি, এবং <strong>দুটি মিলে Composite Primary Key</strong> হবে।<br>
+          4. <strong>Derived Attribute (Page 10):</strong> Relational Schema-তে <strong>বাদ যাবে (Ignored)</strong>। যেমন: <code>age</code> টেবিলে থাকবে না, শুধু <code>dob</code> থাকবে।<br>
+          5. <strong>Weak Entity Set &amp; Identifying Relationship (Pages 7 &amp; 17):</strong> Weak Entity-র জন্য একটি টেবিল তৈরি হবে। এতে Weak Entity-র সব অ্যাট্রিবিউট + Identifying Strong Entity-র Primary Key (as Foreign Key) থাকবে। আর Weak Entity-র <strong>Primary Key হবে = (Parent PK + Partial Key)</strong>।<br>
+          6. <strong>1:1 Relationship (Page 11):</strong> যেকোনো এক পাশের টেবিলে অপর পাশের PK-কে Foreign Key হিসেবে যোগ করতে হবে (সাথে রিলেশনশিপের কোনো descriptive attribute থাকলে সেটিও)।<br>
+          7. <strong>1:N or M:1 Relationship (Pages 5 &amp; 12):</strong> সবসময় <strong>"Many (N)" পাশের টেবিলে</strong> "One (1)" পাশের Primary Key-কে Foreign Key হিসেবে দিতে হবে!<br>
+          8. <strong>M:N Relationship (Page 13):</strong> এর জন্য অবশ্যই একটি <strong>নতুন আলাদা টেবিল</strong> তৈরি হবে। নতুন টেবিলে উভয় এনটিটির PK থাকবে (as FK), <strong>উভয় PK মিলে Composite Primary Key</strong> হবে, এবং রিলেশনশিপের descriptive attribute এই টেবিলে বসবে।<br>
+          9. <strong>Recursive Relationship (Page 14):</strong> একই টেবিলের ভেতরে নিজের PK-কে নতুন নামে Foreign Key হিসেবে যোগ করতে হবে।
+        </div>
+      </div>
+
+      <!-- Diagram: Master ERD to Schema Example from Lec 7 Page 19 -->
+      <div class="diagram-box">
+        <svg width="820" height="270" viewBox="0 0 820 270" style="max-width:100%; height:auto;">
+          <!-- Table e2 -->
+          <text x="670" y="22" fill="#38bdf8" font-size="13" font-weight="bold">e2</text>
+          <rect x="610" y="28" width="170" height="48" fill="#191d36" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="622" y="48" fill="#fbbf24" font-size="12" font-weight="bold" text-decoration="underline">f</text>
+          <text x="622" y="66" fill="#f1f5f9" font-size="12">g</text>
+
+          <!-- Table e1 -->
+          <text x="350" y="88" fill="#38bdf8" font-size="13" font-weight="bold">e1</text>
+          <rect x="290" y="95" width="180" height="82" fill="#191d36" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="302" y="115" fill="#fbbf24" font-size="12" font-weight="bold" text-decoration="underline">a</text>
+          <text x="302" y="133" fill="#fbbf24" font-size="12" font-weight="bold" text-decoration="underline">b</text>
+          <text x="302" y="151" fill="#f1f5f9" font-size="12">c</text>
+          <text x="302" y="169" fill="#34d399" font-size="12">f (FK)</text>
+
+          <!-- FK line e1.f -> e2.f -->
+          <polyline points="470,165 550,165 550,44 605,44" fill="none" stroke="#34d399" stroke-width="1.5"/>
+          <polygon points="610,44 602,40 602,48" fill="#34d399"/>
+
+          <!-- Table e1_e (Multivalued) -->
+          <text x="80" y="22" fill="#c084fc" font-size="13" font-weight="bold">e1_e (Multivalued)</text>
+          <rect x="30" y="28" width="180" height="66" fill="#191d36" stroke="#c084fc" stroke-width="1.5"/>
+          <text x="42" y="48" fill="#fbbf24" font-size="12" font-weight="bold" text-decoration="underline">e</text>
+          <text x="42" y="66" fill="#fbbf24" font-size="12" font-weight="bold" text-decoration="underline">a (FK)</text>
+          <text x="42" y="84" fill="#fbbf24" font-size="12" font-weight="bold" text-decoration="underline">b (FK)</text>
+          <polyline points="210,72 255,72 255,115 285,115" fill="none" stroke="#c084fc" stroke-width="1.5"/>
+          <polygon points="290,115 282,111 282,119" fill="#c084fc"/>
+
+          <!-- Table e5 (Weak Entity) -->
+          <text x="80" y="152" fill="#34d399" font-size="13" font-weight="bold">e5 (Weak Entity)</text>
+          <rect x="30" y="158" width="180" height="84" fill="#191d36" stroke="#34d399" stroke-width="1.5"/>
+          <text x="42" y="178" fill="#fbbf24" font-size="12" font-weight="bold" text-decoration="underline">partial_key</text>
+          <text x="42" y="196" fill="#fbbf24" font-size="12" font-weight="bold" text-decoration="underline">a (FK)</text>
+          <text x="42" y="214" fill="#fbbf24" font-size="12" font-weight="bold" text-decoration="underline">b (FK)</text>
+          <text x="42" y="232" fill="#f1f5f9" font-size="12">s</text>
+          <polyline points="210,202 255,202 255,128 285,128" fill="none" stroke="#34d399" stroke-width="1.5"/>
+          <polygon points="290,128 282,124 282,132" fill="#34d399"/>
+
+          <!-- Table e3 (Composite + 1:N) -->
+          <text x="670" y="112" fill="#38bdf8" font-size="13" font-weight="bold">e3 (Composite + 1:N)</text>
+          <rect x="610" y="118" width="170" height="120" fill="#191d36" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="622" y="138" fill="#fbbf24" font-size="12" font-weight="bold" text-decoration="underline">u</text>
+          <text x="622" y="156" fill="#f1f5f9" font-size="12">l, m, n (from k)</text>
+          <text x="622" y="178" fill="#34d399" font-size="12">a (FK)</text>
+          <text x="622" y="196" fill="#34d399" font-size="12">b (FK)</text>
+          <polyline points="610,185 520,185 520,122 475,122" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+          <polygon points="470,122 478,118 478,126" fill="#38bdf8"/>
+        </svg>
+        <div class="diagram-caption">
+          <strong>Explanation of Teacher's Master Schema Conversion (Lec 7, Page 19):</strong> Derived attribute <code>d</code> of <code>e1</code> is omitted. Multivalued attribute <code>e</code> becomes table <code>e1_e(<u>e, a, b</u>)</code>. Weak entity <code>e5</code> includes <code>e1</code>'s primary key <code>(a, b)</code> as part of its own PK: <code>e5(<u>partial_key, a, b</u>, s)</code>. Composite attribute <code>k(l, m, n)</code> in <code>e3</code> is flattened into columns <code>l, m, n</code>, and 1:N relationship <code>r2</code> places <code>(a, b)</code> as FK inside <code>e3</code>.
+        </div>
+      </div>
+
+      <!-- Practice Questions for Chapter 2 -->
+      <h4 style="color:#fff; margin: 1.5rem 0 0.85rem 0;">Probable Exam Questions &amp; Solutions (Lecture 7)</h4>
+
+      <details class="qa-item" open>
+        <summary>
+          <span>Q2.1 (PDF Practice – Contest &amp; Submission ERD, Lec 7 Page 16): Transform the given Contest–User–Problem–Submission ER Diagram into a complete Relational Schema Diagram showing Primary Keys and Foreign Keys.</span>
+          <span class="q-marks">7 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="bangla-exp">
+            <h5>১. প্রশ্ন বোঝা ও সমাধানের ব্যাখ্যা (Bangla-English):</h5>
+            <ol>
+              <li><strong>Contest Entity:</strong> PK হলো <u>id</u>। সাধারণ অ্যাট্রিবিউট: <code>start_time</code>, <code>duration</code>, <code>min_rating</code>, <code>max_rating</code>। <code>end_time</code> হলো Derived Attribute (Dashed oval), তাই স্কিমাতে এটি বাদ যাবে!</li>
+              <li><strong>User Entity:</strong> PK হলো <u>username</u>। <code>name</code> হলো Composite Attribute, তাই ভেঙে <code>first_name</code> ও <code>last_name</code> হবে। <code>dob</code> ও <code>rating</code> থাকবে, কিন্তু <code>age</code> (Derived) বাদ যাবে।</li>
+              <li><strong>setter Relationship (1:1):</strong> <code>Contest</code> টেবিলে <code>setter_username (FK)</code> যোগ হবে।</li>
+              <li><strong>Problem Entity:</strong> PK হলো <u>id</u>। <code>test_case</code> হলো Multivalued Attribute, তাই আলাদা টেবিল হবে: <code>problem_test_case(<u>problem_id (FK)</u>, <u>test_case</u>)</code>।</li>
+              <li><strong>contest_problem Relationship (1:N):</strong> <code>Problem</code> টেবিলে <code>contest_id (FK)</code> যাবে।</li>
+              <li><strong>participation &amp; submission (M:N):</strong> আলাদা টেবিল হবে।</li>
+            </ol>
+          </div>
+          <div class="english-ans">
+            <h5>2. Final Exam-Style Answer (English):</h5>
+            <ol>
+              <li><strong>User</strong> (<u>username</u>, first_name, last_name, dob, rating) <em>[Derived attribute 'age' omitted; composite 'name' decomposed]</em></li>
+              <li><strong>Contest</strong> (<u>id</u>, start_time, duration, min_rating, max_rating, setter_username <code>(FK -> User.username)</code>) <em>[Derived attribute 'end_time' omitted]</em></li>
+              <li><strong>Problem</strong> (<u>id</u>, statement, time_limit, category, contest_id <code>(FK -> Contest.id)</code>)</li>
+              <li><strong>Problem_Test_Case</strong> (<u>problem_id</u> <code>(FK -> Problem.id)</code>, <u>test_case</u>) <em>[For multivalued attribute]</em></li>
+              <li><strong>Participation</strong> (<u>contest_id</u> <code>(FK -> Contest.id)</code>, <u>username</u> <code>(FK -> User.username)</code>, point, rank)</li>
+              <li><strong>Submission</strong> (<u>username</u> <code>(FK -> User.username)</code>, <u>problem_id</u> <code>(FK -> Problem.id)</code>, <u>sub_time</u>, verdict)</li>
+            </ol>
+            <div class="diagram-box">
+              <svg width="800" height="230" viewBox="0 0 800 230" style="max-width:100%; height:auto;">
+                <rect x="20" y="25" width="160" height="95" fill="#191d36" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="100" y="18" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">User</text>
+                <text x="30" y="45" fill="#fbbf24" font-size="11" font-weight="bold" text-decoration="underline">username</text>
+                <text x="30" y="62" fill="#f1f5f9" font-size="11">first_name, last_name</text>
+                <text x="30" y="79" fill="#f1f5f9" font-size="11">dob, rating</text>
+
+                <rect x="230" y="25" width="185" height="110" fill="#191d36" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="322" y="18" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Contest</text>
+                <text x="240" y="45" fill="#fbbf24" font-size="11" font-weight="bold" text-decoration="underline">id</text>
+                <text x="240" y="62" fill="#f1f5f9" font-size="11">start_time, duration</text>
+                <text x="240" y="79" fill="#f1f5f9" font-size="11">min_rating, max_rating</text>
+                <text x="240" y="96" fill="#34d399" font-size="11">setter_username (FK)</text>
+                <line x1="230" y1="92" x2="185" y2="45" stroke="#34d399" stroke-width="1.5"/>
+                <polygon points="180,42 188,41 185,49" fill="#34d399"/>
+
+                <rect x="460" y="25" width="175" height="95" fill="#191d36" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="547" y="18" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Problem</text>
+                <text x="470" y="45" fill="#fbbf24" font-size="11" font-weight="bold" text-decoration="underline">id</text>
+                <text x="470" y="62" fill="#f1f5f9" font-size="11">statement, time_limit</text>
+                <text x="470" y="79" fill="#f1f5f9" font-size="11">category</text>
+                <text x="470" y="96" fill="#34d399" font-size="11">contest_id (FK)</text>
+                <line x1="460" y1="92" x2="420" y2="45" stroke="#34d399" stroke-width="1.5"/>
+                <polygon points="415,42 423,41 420,49" fill="#34d399"/>
+
+                <rect x="665" y="25" width="125" height="65" fill="#191d36" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="727" y="18" fill="#c084fc" font-size="11" font-weight="bold" text-anchor="middle">Problem_Test_Case</text>
+                <text x="673" y="45" fill="#fbbf24" font-size="11" font-weight="bold" text-decoration="underline">problem_id (FK)</text>
+                <text x="673" y="63" fill="#fbbf24" font-size="11" font-weight="bold" text-decoration="underline">test_case</text>
+                <line x1="665" y1="42" x2="640" y2="42" stroke="#c084fc" stroke-width="1.5"/>
+                <polygon points="635,42 643,38 643,46" fill="#c084fc"/>
+
+                <rect x="120" y="155" width="190" height="68" fill="#191d36" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="215" y="148" fill="#818cf8" font-size="12" font-weight="bold" text-anchor="middle">Participation</text>
+                <text x="130" y="175" fill="#fbbf24" font-size="11" font-weight="bold" text-decoration="underline">contest_id (FK), username (FK)</text>
+                <text x="130" y="193" fill="#f1f5f9" font-size="11">point, rank</text>
+
+                <rect x="380" y="155" width="230" height="68" fill="#191d36" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="495" y="148" fill="#818cf8" font-size="12" font-weight="bold" text-anchor="middle">Submission</text>
+                <text x="390" y="175" fill="#fbbf24" font-size="11" font-weight="bold" text-decoration="underline">username (FK), problem_id (FK), sub_time</text>
+                <text x="390" y="193" fill="#f1f5f9" font-size="11">verdict</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>Q2.2 (PDF Practice – Car Dealership ERD, Lec 7 Page 15): Convert the CAR – CUSTOMER – EMPLOYEE – INVOICE ER Diagram into a Relational Schema.</span>
+          <span class="q-marks">6 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="bangla-exp">
+            <h5>১. প্রশ্ন বোঝা ও সমাধানের ব্যাখ্যা (Bangla-English):</h5>
+            <ul>
+              <li><code>CAR</code>: PK <u>Car_ID</u>, <code>Serial_Number</code>, এবং Composite <code>Model</code> ভেঙে <code>Model_No</code>, <code>Color</code>, <code>Year</code>। <code>CustomerID (FK)</code> ও <code>EmpID (FK)</code> <code>CAR</code> টেবিলে যাবে।</li>
+              <li><code>EMPLOYEE</code>: PK <u>EmpID</u>, <code>Name</code>, <code>Address</code>। <code>Qualification</code> হলো Multivalued, তাই আলাদা টেবিল <code>EMP_QUALIFICATION(<u>EmpID (FK)</u>, <u>Qualification</u>)</code> হবে।</li>
+            </ul>
+          </div>
+          <div class="english-ans">
+            <h5>2. Final Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>CUSTOMER</strong> (<u>CustomerID</u>, Name, PhoneNumber, Address, Country, City)</li>
+              <li><strong>EMPLOYEE</strong> (<u>EmpID</u>, Name, Address)</li>
+              <li><strong>EMP_QUALIFICATION</strong> (<u>EmpID</u> <code>(FK -> EMPLOYEE.EmpID)</code>, <u>Qualification</u>)</li>
+              <li><strong>CAR</strong> (<u>Car_ID</u>, Serial_Number, Model_No, Color, Year, CustomerID <code>(FK -> CUSTOMER.CustomerID)</code>, EmpID <code>(FK -> EMPLOYEE.EmpID)</code>)</li>
+              <li><strong>INVOICE</strong> (<u>InvoiceID</u>, Date, CustomerID <code>(FK -> CUSTOMER.CustomerID)</code>, EmpID <code>(FK -> EMPLOYEE.EmpID)</code>)</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== CHAPTER 3: FUNCTIONAL DEPENDENCY (LEC 8) ==================== -->
+    <section id="ch3" class="chapter-section">
+      <div class="chapter-header">
+        <div>
+          <h3>Chapter 3: Functional Dependency (FD) — Lecture 8</h3>
+          <span style="font-size:0.85rem; color:var(--text-muted);">Source: <code>8. Functional Dependency.pdf</code> (Pages 1–28) • Exam Weight: Combined 20 Marks with Lec 9</span>
+        </div>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="ch3"> Mark Chapter Complete</label>
+      </div>
+
+      <div class="theory-card">
+        <h4>3.1 Functional Dependency (FD) &amp; Table Checking Rule <span class="pdf-ref">Lec 8, Pages 3–5</span></h4>
+        <div class="def-box">
+          <strong>Definition:</strong> Functional Dependency <code>X → Y</code> means attribute set <code>X</code> (Determinant) uniquely determines attribute set <code>Y</code> (Dependent). Formally: <strong>If <code>t1.X = t2.X</code>, then <code>t1.Y = t2.Y</code></strong>.
+        </div>
+        <p><strong>টেবিল দেখে FD চেক করার সহজ নিয়ম (Teacher's Flowchart, Page 3):</strong></p>
+        <ul>
+          <li>প্রথমে বাম পাশের কলাম (<code>X</code>) দেখো। <code>X</code>-এর কোনো মান কি রিপিট (Duplicate) হয়েছে?</li>
+          <li><strong>যদি রিপিট না হয় (সব ইউনিক):</strong> কোনো চেক ছাড়াই <code>X → Y</code> <strong>Valid</strong>!</li>
+          <li><strong>যদি রিপিট হয়:</strong> তবে ওই একই মানের বিপরীতে ডান পাশের কলাম <code>Y</code>-এর মানও হুবহু এক হতে হবে। যদি <code>Y</code>-এর মান ভিন্ন হয়, তবে FD <strong>Not Valid</strong>!</li>
+        </ul>
+      </div>
+
+      <div class="theory-card">
+        <h4>3.2 Armstrong's Axioms &amp; Attribute Closure (X⁺) <span class="pdf-ref">Lec 8, Pages 6, 9–18</span></h4>
+        <div class="rule-box">
+          <strong>Armstrong's Axioms (Primary Rules – Page 6):</strong><br>
+          1. <strong>Reflexivity Rule:</strong> If <code>β ⊆ α</code>, then <code>α → β</code>.<br>
+          2. <strong>Augmentation Rule:</strong> If <code>α → β</code>, then <code>γα → γβ</code>.<br>
+          3. <strong>Transitivity Rule:</strong> If <code>α → β</code> and <code>β → γ</code>, then <code>α → γ</code>.<br><br>
+          <strong>Additional Inference Rules (Page 6):</strong><br>
+          4. <strong>Union Rule:</strong> If <code>α → β</code> and <code>α → γ</code>, then <code>α → βγ</code>.<br>
+          5. <strong>Decomposition Rule:</strong> If <code>α → βγ</code>, then <code>α → β</code> and <code>α → γ</code>.<br>
+          6. <strong>Pseudotransitivity Rule:</strong> If <code>α → β</code> and <code>γβ → δ</code>, then <code>αγ → δ</code>.
+        </div>
+        <ul>
+          <li><strong>Attribute Closure (X⁺):</strong> <code>X</code> থেকে যেসব অ্যাট্রিবিউট নির্ণয় করা যায় তাদের সেট। যদি <code>X⁺</code>-এর ভেতরে টেবিলের সব অ্যাট্রিবিউট চলে আসে, তবে <code>X</code> একটি <strong>Superkey</strong>।</li>
+          <li><strong>Candidate Key (CK):</strong> যে Minimal Superkey-এর কোনো প্রপার সাবসেট Superkey নয়।</li>
+          <li><strong>Prime vs Non-Prime Attributes (Page 16):</strong> যেসব অ্যাট্রিবিউট অন্তত একটি Candidate Key-র অংশ, তারা <strong>Prime Attributes</strong>। বাকিরা <strong>Non-Prime Attributes</strong>।</li>
+          <li><strong>গুরুত্বপূর্ণ ট্রিক:</strong> যেসব অ্যাট্রিবিউট কোনো FD-র ডান পাশে (RHS) নেই, তারা <strong>অবশ্যই প্রতিটি Candidate Key-তে থাকবে</strong>!</li>
+        </ul>
+      </div>
+
+      <div class="theory-card">
+        <h4>3.3 Minimal Cover / Canonical Cover (3-Step Algorithm) <span class="pdf-ref">Lec 8, Pages 19–24</span></h4>
+        <ol>
+          <li><strong>Step 1 (Split RHS):</strong> ডান পাশে একাধিক অ্যাট্রিবিউট থাকলে ভেঙে সিঙ্গেল করো।</li>
+          <li><strong>Step 2 (Remove Extraneous Attributes from LHS):</strong> বাম পাশে একাধিক অ্যাট্রিবিউট থাকলে চেক করো কোনো অ্যাট্রিবিউট ছাড়াই ডান পাশেরটি পাওয়া যায় কি না।</li>
+          <li><strong>Step 3 (Remove Redundant FDs):</strong> প্রতিটি FD-কে সাময়িকভাবে বাদ দিয়ে বাকি FD-গুলো দিয়ে তার LHS-এর Closure বের করো।</li>
+        </ol>
+      </div>
+
+      <!-- Practice Questions for Chapter 3 -->
+      <h4 style="color:#fff; margin: 1.5rem 0 0.85rem 0;">Probable Exam Questions &amp; Solutions (Lecture 8)</h4>
+
+      <details class="qa-item" open>
+        <summary>
+          <span>Q3.1 (PDF Practice – Lec 8, Page 27): From the given Publisher table, identify 4 valid Functional Dependencies and justify why Name → Rating is invalid.</span>
+          <span class="q-marks">4 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Rating</th><th>Number of Books Published</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Samin</td><td>4.5</td><td>30</td></tr>
+                <tr><td>2</td><td>Tuhin</td><td>4.9</td><td>20</td></tr>
+                <tr><td>3</td><td>Niloy</td><td>4.2</td><td>12</td></tr>
+                <tr><td>4</td><td>Samin</td><td>4.5</td><td>5</td></tr>
+                <tr><td>5</td><td>Shakil</td><td>4.6</td><td>20</td></tr>
+                <tr><td>6</td><td>Niloy</td><td>4.1</td><td>13</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bangla-exp">
+            <h5>১. প্রশ্ন বোঝা ও সমাধানের ব্যাখ্যা (Bangla-English):</h5>
+            <ul>
+              <li><code>ID</code> কলামের সব মান ইউনিক! তাই <code>ID → Name</code>, <code>ID → Rating</code>, <code>ID → Number of Books Published</code> Valid। এছাড়া <code>{Name, Number of Books Published} → Rating</code> Valid।</li>
+              <li><strong>কেন <code>Name → Rating</code> Invalid?</strong> Row 3 এবং Row 6 দেখো—দুটোতেই <code>Name = Niloy</code>, কিন্তু <code>Rating</code> ভিন্ন (<code>4.2</code> vs <code>4.1</code>)।</li>
+            </ul>
+          </div>
+          <div class="english-ans">
+            <h5>2. Final Exam-Style Answer (English):</h5>
+            <p><strong>Four Valid Functional Dependencies:</strong> (1) <code>ID → Name</code>, (2) <code>ID → Rating</code>, (3) <code>ID → Number of Books Published</code>, (4) <code>{Name, Number of Books Published} → Rating</code>.</p>
+            <p><strong>Why <code>Name → Rating</code> is invalid:</strong> For tuples 3 and 6, <code>Name = 'Niloy'</code> is duplicated, but their <code>Rating</code> values differ (<code>4.2</code> vs <code>4.1</code>), violating the definition of functional dependency.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>Q3.2 (PDF Practice – Lec 8, Page 25b): Given R(P, Q, R, S, T, U) and F = {QR → S, S → T, TU → P, P → Q}. Prove whether PR → T is valid using Armstrong's Axioms.</span>
+          <span class="q-marks">4 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Final Exam-Style Answer (English):</h5>
+            <ol>
+              <li><code>P → Q</code> &nbsp;[Given]</li>
+              <li><code>PR → QR</code> &nbsp;[Applying <strong>Augmentation Rule</strong> on (1) with R]</li>
+              <li><code>QR → S</code> &nbsp;[Given]</li>
+              <li><code>PR → S</code> &nbsp;[Applying <strong>Transitivity Rule</strong> on (2) and (3)]</li>
+              <li><code>S → T</code> &nbsp;[Given]</li>
+              <li><code>PR → T</code> &nbsp;[Applying <strong>Transitivity Rule</strong> on (4) and (5)] — <strong>Valid</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>Q3.3 (PDF Practice – Lec 8, Page 26b): For EmployeeProjects(A, B, C, D, E) with F = {AB → CD, A → B, B → C, C → E, BD → A, BD → C}, find all Candidate Keys and the Minimal Cover.</span>
+          <span class="q-marks">6 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Final Exam-Style Answer (English):</h5>
+            <p><strong>(i) Candidate Keys:</strong> <code>A⁺ = {A, B, C, D, E}</code> and <code>BD⁺ = {B, D, A, C, E}</code>. All Candidate Keys = <code>{A, BD}</code>.</p>
+            <p><strong>(ii) Minimal Cover:</strong><br>
+            • Step 1 (Split RHS): <code>{AB → C, AB → D, A → B, B → C, C → E, BD → A, BD → C}</code><br>
+            • Step 2 (Remove Extraneous LHS): Since <code>A⁺</code> contains C and D, <code>B</code> is extraneous in <code>AB → C</code> and <code>AB → D</code>.<br>
+            • Step 3 (Remove Redundant FDs): <code>A → C</code> and <code>BD → C</code> are redundant via <code>A → B → C</code>.<br>
+            • <strong>Final Minimal Cover:</strong> <code>{A → B, A → D, B → C, C → E, BD → A}</code>.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== CHAPTER 4: NORMALIZATION (LEC 9) ==================== -->
+    <section id="ch4" class="chapter-section">
+      <div class="chapter-header">
+        <div>
+          <h3>Chapter 4: Normalization (1NF, 2NF, 3NF) — Lecture 9</h3>
+          <span style="font-size:0.85rem; color:var(--text-muted);">Source: <code>9. Normalization.pdf</code> (Pages 1–63) • Exam Weight: 12 Marks (High Priority in Suggestion)</span>
+        </div>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="ch4"> Mark Chapter Complete</label>
+      </div>
+
+      <div class="theory-card">
+        <h4>4.1 Purpose of Normalization &amp; Normal Form Rules (1NF, 2NF, 3NF) <span class="pdf-ref">Lec 9, Pages 2–9, 47–56</span></h4>
+        <div class="rule-box">
+          <strong>1. First Normal Form (1NF) (Page 6):</strong> Every cell must contain <strong>atomic (single) values</strong> — no repeating groups.<br>
+          <strong>2. Second Normal Form (2NF) (Pages 7 &amp; 52):</strong> Must be in <strong>1NF</strong> + <strong>No Partial Dependency</strong> (No non-prime attribute depends on a <em>proper subset</em> of any Candidate Key).<br>
+          <strong>3. Third Normal Form (3NF) (Pages 8 &amp; 51):</strong> Must be in <strong>2NF</strong> + <strong>No Transitive Dependency</strong> (For every non-trivial FD <code>X → Y</code>, either <code>X</code> is a Superkey OR <code>Y</code> is a Prime Attribute).
+        </div>
+      </div>
+
+      <!-- Practice Questions for Chapter 4 -->
+      <h4 style="color:#fff; margin: 1.5rem 0 0.85rem 0;">Probable Exam Questions &amp; Solutions (Lecture 9)</h4>
+
+      <details class="qa-item" open>
+        <summary>
+          <span>Q4.1 (PDF Table-Based Decomposition – Lec 9, Pages 10–42): Normalize the given unnormalized Student-Subject table up to 3NF step by step.</span>
+          <span class="q-marks">12 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>StudentID</th><th>StudentName</th><th>Address</th><th>HouseName</th><th>HouseColor</th><th>Subject</th><th>SubjectCost</th><th>Grade</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="3">19594332X</td>
+                  <td rowspan="3">Mary Watson</td>
+                  <td rowspan="3">10 Charles Street</td>
+                  <td rowspan="3">Bob</td>
+                  <td rowspan="3">Red</td>
+                  <td>English</td><td>$50</td><td>B</td>
+                </tr>
+                <tr><td>Maths</td><td>$50</td><td>A</td></tr>
+                <tr><td>Info Tech</td><td>$100</td><td>B+</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="english-ans">
+            <h5>Final Exam-Style Answer (English):</h5>
+            <p><strong>Step 1: First Normal Form (1NF)</strong> — Eliminate repeating groups so each cell holds an atomic value. Composite Primary Key = <strong>(StudentID, Subject)</strong>.</p>
+            <p><strong>Step 2: Second Normal Form (2NF)</strong> — Eliminate partial dependencies (<code>StudentID → StudentName, Address, HouseName, HouseColor</code> and <code>Subject → SubjectCost</code>):</p>
+            <ul>
+              <li><strong>STUDENT</strong> (<u>StudentID</u>, StudentName, Address, HouseName, HouseColor)</li>
+              <li><strong>SUBJECTS</strong> (<u>Subject</u>, SubjectCost)</li>
+              <li><strong>RESULTS</strong> (<u>StudentID</u> <code>(FK)</code>, <u>Subject</u> <code>(FK)</code>, Grade)</li>
+            </ul>
+            <p><strong>Step 3: Third Normal Form (3NF)</strong> — Eliminate transitive dependency in <code>STUDENT</code> (<code>StudentID → HouseName → HouseColor</code>):</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Final 3NF Relation Name</th><th>Attributes (<u>PK</u> &amp; FK)</th><th>Sample Tuple(s)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>STUDENT</strong></td><td><u>StudentID</u>, StudentName, Address, HouseName <code>(FK -> HOUSE)</code></td><td>(19594332X, Mary Watson, 10 Charles Street, Bob)</td></tr>
+                  <tr><td><strong>HOUSE</strong></td><td><u>HouseName</u>, HouseColor</td><td>(Bob, Red)</td></tr>
+                  <tr><td><strong>SUBJECTS</strong></td><td><u>Subject</u>, SubjectCost</td><td>(English, $50), (Maths, $50), (Info Tech, $100)</td></tr>
+                  <tr><td><strong>RESULTS</strong></td><td><u>StudentID</u> <code>(FK)</code>, <u>Subject</u> <code>(FK)</code>, Grade</td><td>(19594332X, English, B), (19594332X, Maths, A), (19594332X, Info Tech, B+)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>Q4.2 (PDF Practice – Lec 9, Pages 48–56): Given R(A, B, C, D, E, F) and F = {AB → C, C → D, C → E, E → F, F → A}. Determine the highest normal form of R and decompose it up to 3NF.</span>
+          <span class="q-marks">8 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Final Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>Candidate Keys:</strong> <code>{AB, FB, EB, CB}</code>.</li>
+              <li><strong>Prime Attributes:</strong> <code>{A, B, C, E, F}</code>; <strong>Non-Prime Attribute:</strong> <code>{D}</code>.</li>
+              <li><strong>Normal Form Check:</strong> <code>C → D</code> is a <strong>Partial Dependency</strong> (<code>D</code> is non-prime and <code>C</code> is a proper subset of candidate key <code>CB</code>). Thus, <code>R</code> is in <strong>1NF</strong>.</li>
+              <li><strong>Decomposition up to 3NF:</strong> <code>R1(<u>A, B</u>, C, E, F)</code> and <code>R2(<u>C</u>, D)</code> — both are now in <strong>3NF</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== CHAPTER 5: TRANSACTION (LEC 11) ==================== -->
+    <section id="ch5" class="chapter-section">
+      <div class="chapter-header">
+        <div>
+          <h3>Chapter 5: Transaction &amp; Concurrency Control — Lecture 11</h3>
+          <span style="font-size:0.85rem; color:var(--text-muted);">Source: <code>11_Transaction.pdf</code> (Pages 1–31) • Exam Weight: 15 Marks (1 Full Set)</span>
+        </div>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="ch5"> Mark Chapter Complete</label>
+      </div>
+
+      <div class="theory-card">
+        <h4>5.1 ACID Properties &amp; Precedence Graph Rules <span class="pdf-ref">Lec 11, Pages 4–9, 22–30</span></h4>
+        <div class="rule-box">
+          <strong>ACID Properties:</strong> <strong>A</strong>tomicity (all or nothing), <strong>C</strong>onsistency (database integrity constraints preserved), <strong>I</strong>solation (concurrent transactions do not see intermediate uncommitted values), <strong>D</strong>urability (committed updates persist permanently even after crashes).<br><br>
+          <strong>Precedence Graph &amp; Serial Order (Pages 26–30):</strong><br>
+          • Conflict Pairs (different transactions, same data item, at least one Write): <code>R-W</code>, <code>W-R</code>, <code>W-W</code>.<br>
+          • Draw edge <strong><code>T<sub>i</sub> → T<sub>j</sub></code></strong> if <code>T<sub>i</sub></code> performs a conflicting operation <strong>before</strong> <code>T<sub>j</sub></code>.<br>
+          • <strong>No Cycle</strong> ⇒ Conflict Serializable ⇒ Write <strong>only the Serial Order</strong> (e.g., <code>T2 → T3 → T1</code>).
+        </div>
+      </div>
+
+      <details class="qa-item" open>
+        <summary>
+          <span>Q5.1 (PDF Practice – Lec 11, Page 30): Construct the Precedence Graph for the given schedule of T1, T2, and T3 and find the serial order.</span>
+          <span class="q-marks">7 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Step</th><th>T1</th><th>T2</th><th>T3</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>R(X)</td><td></td><td></td></tr>
+                <tr><td>2</td><td></td><td></td><td>R(Y)</td></tr>
+                <tr><td>3</td><td></td><td>R(Y)</td><td></td></tr>
+                <tr><td>4</td><td></td><td></td><td>R(X)</td></tr>
+                <tr><td>5</td><td></td><td>R(Z)</td><td></td></tr>
+                <tr><td>6</td><td></td><td></td><td>W(Y)</td></tr>
+                <tr><td>7</td><td></td><td>W(Z)</td><td></td></tr>
+                <tr><td>8</td><td>R(Z)</td><td></td><td></td></tr>
+                <tr><td>9</td><td>W(X)</td><td></td><td></td></tr>
+                <tr><td>10</td><td>W(Z)</td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="english-ans">
+            <h5>Final Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>On X:</strong> <code>T3: R(X)</code> precedes <code>T1: W(X)</code> ⇒ Edge <strong><code>T3 → T1</code></strong></li>
+              <li><strong>On Y:</strong> <code>T2: R(Y)</code> precedes <code>T3: W(Y)</code> ⇒ Edge <strong><code>T2 → T3</code></strong></li>
+              <li><strong>On Z:</strong> <code>T2: R(Z)</code> and <code>T2: W(Z)</code> precede <code>T1: R(Z)</code> and <code>T1: W(Z)</code> ⇒ Edge <strong><code>T2 → T1</code></strong></li>
+            </ul>
+            <p><strong>Conclusion:</strong> No cycle exists ⇒ <strong>Conflict Serializable</strong>.<br>
+            <strong>Equivalent Serial Order:</strong> <strong><code>T2 → T3 → T1</code></strong></p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== CHAPTER 6: INDEXING & B+ TREE (LEC 10) ==================== -->
+    <section id="ch6" class="chapter-section">
+      <div class="chapter-header">
+        <div>
+          <h3>Chapter 6: Indexing &amp; B+ Tree — Lecture 10</h3>
+          <span style="font-size:0.85rem; color:var(--text-muted);">Source: <code>10_indexing.pdf</code> (Pages 1–40) • Exam Weight: 10 Marks (2 Sets of 5 Marks each)</span>
+        </div>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="ch6"> Mark Chapter Complete</label>
+      </div>
+
+      <div class="theory-card">
+        <h4>6.1 B+ Tree Properties &amp; Insertion Rules (Order n) <span class="pdf-ref">Lec 10, Pages 18–40</span></h4>
+        <div class="rule-box">
+          • Maximum keys per node = <code>n - 1</code>. Non-leaf children: <code>⌈n/2⌉</code> to <code>n</code>. Leaf values: <code>⌈(n-1)/2⌉</code> to <code>n - 1</code>.<br>
+          • <strong>Leaf Split:</strong> Split right-biased and <strong>copy</strong> the middle key up to the parent (remains in right leaf).<br>
+          • <strong>Internal Node Split:</strong> Push the middle key up to the parent <strong>WITHOUT repeating</strong> it in the internal node.
+        </div>
+      </div>
+
+      <details class="qa-item" open>
+        <summary>
+          <span>Q6.1 (PDF B+ Tree Creation – Lec 10, Pages 23–40): Construct a B+ Tree of order n = 4 by inserting: 1, 4, 7, 10, 17, 21, 31, 25, 19, 20, 28, 42.</span>
+          <span class="q-marks">5 Marks</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Final Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>Insert 1, 4, 7:</strong> Leaf = <code>[1, 4, 7]</code></li>
+              <li><strong>Insert 10 (Split at 7):</strong> Root = <code>[7]</code>; Leaves = <code>[1, 4]</code>, <code>[7, 10]</code></li>
+              <li><strong>Insert 17, 21 (Split at 17):</strong> Root = <code>[7, 17]</code>; Leaves = <code>[1, 4]</code>, <code>[7, 10]</code>, <code>[17, 21]</code></li>
+              <li><strong>Insert 31, 25 (Split at 25):</strong> Root = <code>[7, 17, 25]</code>; Leaves = <code>[1, 4]</code>, <code>[7, 10]</code>, <code>[17, 21]</code>, <code>[25, 31]</code></li>
+              <li><strong>Insert 19, 20 (Leaf Split &amp; Root Split at 20):</strong> Root = <code>[20]</code>; Internal = <code>[7, 17]</code>, <code>[25]</code>; Leaves = <code>[1, 4]</code>, <code>[7, 10]</code>, <code>[17, 19]</code>, <code>[20, 21]</code>, <code>[25, 31]</code></li>
+              <li><strong>Insert 28, 42 (Leaf Split at 31):</strong> Final Root = <code>[20]</code>; Internal = <code>[7, 17]</code>, <code>[25, 31]</code>; Leaves = <code>[1, 4] → [7, 10] → [17, 19] → [20, 21] → [25, 28] → [31, 42]</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PART 2: FOUR FULL-LENGTH 60-MARK MODEL QUESTION PAPERS                -->
+    <!-- ===================================================================== -->
+    <div class="part-divider">
+      <h2>PART 2: Four Full-Length 60-Mark Model Question Papers (6 Sets Each)</h2>
+    </div>
+
+    <!-- MODEL PAPER 1 -->
+    <section id="paper1" class="paper-card">
+      <div class="paper-header">
+        <span class="course-badge">MODEL QUESTION PAPER 01</span>
+        <h3 style="color:#fff; margin-top:0.35rem;">CSE302: Database Management Systems — Final Examination</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem;">Full Marks: 60 • Answer ALL 6 Sets (Strictly following Teacher's Exam Suggestion)</p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 1: ER Diagram &amp; Relational Schema (Lec 6 &amp; Lec 7)</span><span>[15 Marks]</span></div>
+        <p><strong>1(a)</strong> Construct a complete ER Diagram for the <strong>Online Book Store Database</strong> (Book, Author, Publisher, Warehouse, Customer, Shopping Basket). <strong>[9 Marks]</strong></p>
+        <p style="margin-top:0.6rem;"><strong>1(b)</strong> Convert the ER Diagram constructed in <strong>1(a)</strong> into a complete <strong>Relational Schema Diagram</strong> clearly indicating all Primary Keys and Foreign Keys. <strong>[6 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 2: Functional Dependency &amp; Normal Form Identification (Lec 8 &amp; Lec 9)</span><span>[10 Marks]</span></div>
+        <p><strong>2(a)</strong> Consider <code>R(A, B, C, D, E, I)</code> with <code>F = {A → C, AB → C, C → DI, CD → I, EC → AB, EI → C}</code>. Find all Candidate Keys, Minimal Cover, and the highest Normal Form. <strong>[7 Marks]</strong></p>
+        <p style="margin-top:0.6rem;"><strong>2(b)</strong> Using Armstrong's Axioms, prove whether <code>AB → CE</code> is valid from <code>F = {A → C, B → DF, AB → E, D → F}</code>. <strong>[3 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 3: Table-Based Normalization up to 3NF (Lec 9)</span><span>[10 Marks]</span></div>
+        <p><strong>3.</strong> Perform table-based decomposition step by step up to 3NF on the Project Allocation table (<code>EmpID, EmpName, DeptCode, DeptLocation, ProjectNo, ProjectTitle, HoursWorked</code>). <strong>[10 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 4: Transaction Management &amp; Concurrency (Lec 11)</span><span>[15 Marks]</span></div>
+        <p><strong>4(a)</strong> Define a Transaction and explain the <strong>ACID properties</strong> with suitable examples. <strong>[6 Marks]</strong></p>
+        <p><strong>4(b)</strong> Distinguish between <strong>Consistent</strong> and <strong>Inconsistent</strong> database states using a $50 fund transfer example. <strong>[4 Marks]</strong></p>
+        <p><strong>4(c)</strong> Draw the <strong>Precedence Graph</strong> for <code>Schedule S: R1(A); R2(B); W1(A); R3(B); W2(B); R1(B); W3(B);</code> and write <strong>only the serial order</strong>. <strong>[5 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 5: Indexing Theory (Lec 10)</span><span>[5 Marks]</span></div>
+        <p><strong>5(a)</strong> What is Indexing in DBMS, and how does it reduce I/O cost? <strong>[2 Marks]</strong></p>
+        <p><strong>5(b)</strong> Compare <strong>Clustering Index</strong> and <strong>Secondary Index</strong>. <strong>[3 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 6: B+ Tree Construction (Lec 10)</span><span>[5 Marks]</span></div>
+        <p><strong>6.</strong> Construct a <strong>B+ Tree of order n = 4</strong> by inserting: <code>5, 15, 25, 35, 45, 10, 20, 30, 40</code>. <strong>[5 Marks]</strong></p>
+      </div>
+    </section>
+
+    <!-- MODEL PAPER 2 -->
+    <section id="paper2" class="paper-card">
+      <div class="paper-header">
+        <span class="course-badge">MODEL QUESTION PAPER 02</span>
+        <h3 style="color:#fff; margin-top:0.35rem;">CSE302: Database Management Systems — Final Examination</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem;">Full Marks: 60 • Answer ALL 6 Sets</p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 1: ER Diagram &amp; Relational Schema (Lec 6 &amp; Lec 7)</span><span>[15 Marks]</span></div>
+        <p><strong>1(a)</strong> Design an ER Diagram for the <strong>Course Management System</strong> (Student, Course, Faculty, Weak Entity Review, Advising). <strong>[9 Marks]</strong></p>
+        <p style="margin-top:0.6rem;"><strong>1(b)</strong> Convert the above ER Diagram into a <strong>Relational Schema</strong> with Primary Keys and Foreign Keys. <strong>[6 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 2: Functional Dependency &amp; Minimal Cover (Lec 8 &amp; Lec 9)</span><span>[10 Marks]</span></div>
+        <p><strong>2(a)</strong> Given <code>R(P, Q, R, S, T, U)</code> with <code>F = {P → SQR, Q → T, R → U, PR → U, S → Q}</code>, find Candidate Keys, Minimal Cover, and Normal Form. <strong>[8 Marks]</strong></p>
+        <p style="margin-top:0.6rem;"><strong>2(b)</strong> Define Trivial and Non-Trivial Functional Dependencies with one example each. <strong>[2 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 3: Table-Based Normalization up to 3NF (Lec 9)</span><span>[10 Marks]</span></div>
+        <p><strong>3.</strong> Normalize the <strong>Customer Order Table</strong> (<code>OrderID, OrderDate, CustID, CustName, CustCity, ItemID, ItemName, Qty</code>) up to 3NF. <strong>[10 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 4: Transaction Management &amp; Serializability (Lec 11)</span><span>[15 Marks]</span></div>
+        <p><strong>4(a)</strong> Draw and explain the <strong>Transaction State Diagram</strong> showing all 5 states. <strong>[5 Marks]</strong></p>
+        <p><strong>4(b)</strong> How do Atomicity and Isolation prevent inconsistent database states? <strong>[4 Marks]</strong></p>
+        <p><strong>4(c)</strong> Construct the <strong>Precedence Graph</strong> for <code>Schedule S2: R2(X); R3(Y); W2(X); R1(X); R1(Y); W3(Y); W1(Z); R2(Z); W2(Z);</code> and check serializability. <strong>[6 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 5: Indexing Short Theory (Lec 10)</span><span>[5 Marks]</span></div>
+        <p><strong>5(a)</strong> Why is a Secondary Index always dense? <strong>[2.5 Marks]</strong></p>
+        <p><strong>5(b)</strong> State min/max children and keys for non-leaf and leaf nodes in a B+ Tree of order <code>n = 6</code>. <strong>[2.5 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 6: B+ Tree Construction (Lec 10)</span><span>[5 Marks]</span></div>
+        <p><strong>6.</strong> Construct a <strong>B+ Tree of order n = 3</strong> by inserting: <code>10, 20, 30, 40, 50, 25, 35</code>. <strong>[5 Marks]</strong></p>
+      </div>
+    </section>
+
+    <!-- MODEL PAPER 3 -->
+    <section id="paper3" class="paper-card">
+      <div class="paper-header">
+        <span class="course-badge">MODEL QUESTION PAPER 03</span>
+        <h3 style="color:#fff; margin-top:0.35rem;">CSE302: Database Management Systems — Final Examination</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem;">Full Marks: 60 • Answer ALL 6 Sets</p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 1: ER Diagram &amp; Relational Schema (Lec 6 &amp; Lec 7)</span><span>[15 Marks]</span></div>
+        <p><strong>1(a)</strong> Construct an ER Diagram for the <strong>Company Database</strong> (Department, Project, Employee, Weak Entity Dependent). <strong>[9 Marks]</strong></p>
+        <p style="margin-top:0.6rem;"><strong>1(b)</strong> Transform the ER Diagram into a <strong>Relational Schema</strong> with Primary and Foreign Keys. <strong>[6 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 2: Functional Dependency &amp; Normalization (Lec 8 &amp; Lec 9)</span><span>[10 Marks]</span></div>
+        <p><strong>2(a)</strong> Consider <code>R1(A, B, C, D, E, F)</code> with <code>F = {AB → CD, BC → DE, EF → A, D → E, E → F}</code>. Find Candidate Keys, prove <code>BE → CD</code> and <code>DE → AC</code>, and identify the Normal Form. <strong>[8 Marks]</strong></p>
+        <p style="margin-top:0.6rem;"><strong>2(b)</strong> Define Prime and Non-Prime Attributes with an example. <strong>[2 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 3: Table-Based Decomposition up to 3NF (Lec 9)</span><span>[10 Marks]</span></div>
+        <p><strong>3.</strong> Normalize the <strong>Library Book Borrowing Table</strong> (<code>MemberID, MemberName, MemberType, MaxBookLimit, BookISBN, BookTitle, IssueDate</code>) up to 3NF. <strong>[10 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 4: Transaction &amp; Precedence Graph (Lec 11)</span><span>[15 Marks]</span></div>
+        <p><strong>4(a)</strong> Differentiate between Serial, Non-Serial, and Conflict Serializable schedules. <strong>[5 Marks]</strong></p>
+        <p><strong>4(b)</strong> Explain how a concurrent schedule can lead to an inconsistent database state. <strong>[4 Marks]</strong></p>
+        <p><strong>4(c)</strong> Construct the <strong>Precedence Graph</strong> for <code>Schedule S3: R3(A); R1(B); W3(A); R2(A); W1(B); R3(B); W2(A); W3(B);</code> and write <strong>only the serial order</strong>. <strong>[6 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 5: Indexing Concepts (Lec 10)</span><span>[5 Marks]</span></div>
+        <p><strong>5(a)</strong> Why can't we store the entire database in main memory? Give two reasons. <strong>[2 Marks]</strong></p>
+        <p><strong>5(b)</strong> List three structural properties of a B+ Tree of order <code>n</code>. <strong>[3 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 6: B+ Tree Creation (Lec 10)</span><span>[5 Marks]</span></div>
+        <p><strong>6.</strong> Build a <strong>B+ Tree of order n = 4</strong> for the keys: <code>12, 24, 36, 48, 60, 18, 30, 42, 54</code>. <strong>[5 Marks]</strong></p>
+      </div>
+    </section>
+
+    <!-- MODEL PAPER 4 -->
+    <section id="paper4" class="paper-card">
+      <div class="paper-header">
+        <span class="course-badge">MODEL QUESTION PAPER 04</span>
+        <h3 style="color:#fff; margin-top:0.35rem;">CSE302: Database Management Systems — Final Examination</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem;">Full Marks: 60 • Answer ALL 6 Sets</p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 1: ER Diagram &amp; Relational Schema (Lec 6 &amp; Lec 7)</span><span>[15 Marks]</span></div>
+        <p><strong>1(a)</strong> Construct an ER Diagram for the <strong>Job Portal System</strong> (User, Job Post, Office, Weak Entity Review). <strong>[9 Marks]</strong></p>
+        <p style="margin-top:0.6rem;"><strong>1(b)</strong> Convert the above ER Diagram into a <strong>Relational Schema</strong> with Primary and Foreign Keys. <strong>[6 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 2: Functional Dependency &amp; Normal Form (Lec 8 &amp; Lec 9)</span><span>[10 Marks]</span></div>
+        <p><strong>2(a)</strong> Consider <code>R(A, B, C, D, E, F, G)</code> with <code>F = {A → C, AB → DE, CF → D, C → GFD, D → F, G → A}</code>. Find all Candidate Keys and the Minimal Cover. <strong>[7 Marks]</strong></p>
+        <p style="margin-top:0.6rem;"><strong>2(b)</strong> Explain Insertion Anomaly and Deletion Anomaly with a short example. <strong>[3 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 3: Table-Based Normalization up to 3NF (Lec 9)</span><span>[10 Marks]</span></div>
+        <p><strong>3.</strong> Perform table-based decomposition up to 3NF on the <strong>Airline Flight Booking Table</strong> (<code>TicketNo, PassengerName, FlightCode, Route, AircraftID, AircraftModel, SeatNo</code>). <strong>[10 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 4: Transaction &amp; Precedence Graph (Lec 11)</span><span>[15 Marks]</span></div>
+        <p><strong>4(a)</strong> State the three conditions required for two operations to be conflicting. <strong>[4 Marks]</strong></p>
+        <p><strong>4(b)</strong> Explain <strong>Durability</strong> and <strong>Consistency</strong> with banking examples. <strong>[5 Marks]</strong></p>
+        <p><strong>4(c)</strong> Draw the <strong>Precedence Graph</strong> for <code>Schedule S4: R1(X); R2(Z); R1(Z); R3(X); R3(Y); W1(X); W3(Y); R2(Y); W2(Z); W2(Y);</code> and write <strong>only the serial order</strong>. <strong>[6 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 5: Indexing Theory (Lec 10)</span><span>[5 Marks]</span></div>
+        <p><strong>5(a)</strong> Differentiate between Primary Index and Clustering Index. <strong>[3 Marks]</strong></p>
+        <p><strong>5(b)</strong> How does a B+ Tree locate a record with search-key value <code>K</code>? <strong>[2 Marks]</strong></p>
+      </div>
+
+      <div class="set-block">
+        <div class="set-title"><span>Set 6: B+ Tree Construction (Lec 10)</span><span>[5 Marks]</span></div>
+        <p><strong>6.</strong> Construct a <strong>B+ Tree of order n = 4</strong> by inserting: <code>8, 16, 24, 32, 40, 48, 56, 20, 28</code>. <strong>[5 Marks]</strong></p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PART 3: COMPLETE SOLUTIONS TO ALL FOUR MODEL PAPERS                   -->
+    <!-- ===================================================================== -->
+    <div class="part-divider">
+      <h2>PART 3: Complete Step-by-Step Solutions to All 4 Model Papers</h2>
+    </div>
+
+    <!-- SOLUTIONS FOR MODEL PAPER 1 -->
+    <section id="sol1" class="chapter-section">
+      <div class="chapter-header">
+        <h3>Complete Solutions — Model Question Paper 01</h3>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="sol1"> Mark Paper 1 Reviewed</label>
+      </div>
+      <details class="qa-item" open>
+        <summary><span>Paper 1 — Complete Solutions (Sets 1 to 6)</span><span class="q-marks">60 Marks</span></summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <p><strong>Set 1 Schema:</strong> Author(<u>name, address</u>, homepage_url), Publisher(<u>name</u>, address, phone_number, website_url), Book(<u>isbn</u>, title, year, price, pub_name(FK)), Written_By(<u>isbn, author_name, author_address</u>), Warehouse(<u>code</u>, address, phone_number), Stocks(<u>warehouse_code, isbn</u>, number_of_copies), Customer(<u>email_id</u>, name, address, phone_number), Shopping_Basket(<u>basketID</u>, cust_email(FK)), Contains(<u>basketID, isbn</u>, quantity).</p>
+            <p><strong>Set 2:</strong> Candidate Keys = <code>{EC, EI, EA}</code>. Minimal Cover = <code>{A → C, C → D, C → I, EC → A, EC → B, EI → C}</code>. Normal Form = <strong>3NF</strong> (all attributes are prime). Proof: <code>A → C</code> ⇒ <code>AB → CB</code> (Augmentation) ⇒ <code>AB → C</code> (Decomposition); combined with <code>AB → E</code> (Union) ⇒ <code>AB → CE</code>.</p>
+            <p><strong>Set 3 Final 3NF:</strong> DEPARTMENT(<u>DeptCode</u>, DeptLocation), EMPLOYEE(<u>EmpID</u>, EmpName, DeptCode(FK)), PROJECT(<u>ProjectNo</u>, ProjectTitle), WORKS_ON(<u>EmpID</u>(FK), <u>ProjectNo</u>(FK), HoursWorked).</p>
+            <p><strong>Set 4(c) Serial Order:</strong> <strong><code>T2 → T1 → T3</code></strong>.</p>
+            <p><strong>Set 6 B+ Tree (n=4):</strong> Root: <code>[15, 25, 35]</code>; Leaves: <code>[5, 10] → [15, 20] → [25, 30] → [35, 40, 45]</code>.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SOLUTIONS FOR MODEL PAPER 2 -->
+    <section id="sol2" class="chapter-section">
+      <div class="chapter-header">
+        <h3>Complete Solutions — Model Question Paper 02</h3>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="sol2"> Mark Paper 2 Reviewed</label>
+      </div>
+      <details class="qa-item" open>
+        <summary><span>Paper 2 — Complete Solutions (Sets 1 to 6)</span><span class="q-marks">60 Marks</span></summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <p><strong>Set 1 Schema:</strong> Faculty(<u>employee_id</u>, room_no, name, contact_no, email, join_date), Student(<u>student_id</u>, name, date_of_birth, street_name, postal_code, city, advisor_emp_id(FK)), Course(<u>course_code</u>, trimester, course_name, course_content), Review(<u>review_id, employee_id(FK)</u>, review_details, datetime), Conducts(<u>course_code, employee_id</u>), Enrolls(<u>student_id, course_code</u>).</p>
+            <p><strong>Set 2:</strong> Candidate Key = <code>{P}</code>; Minimal Cover = <code>{P → S, P → R, S → Q, Q → T, R → U}</code>; Normal Form = <strong>2NF</strong> (violates 3NF due to transitive dependencies <code>Q → T, R → U, S → Q</code>).</p>
+            <p><strong>Set 3 Final 3NF:</strong> CUSTOMER(<u>CustID</u>, CustName, CustCity), ORDERS(<u>OrderID</u>, OrderDate, CustID(FK)), ITEM(<u>ItemID</u>, ItemName), ORDER_DETAILS(<u>OrderID</u>(FK), <u>ItemID</u>(FK), Qty).</p>
+            <p><strong>Set 4(c):</strong> Cycle <code>T1 ↔ T2</code> ⇒ <strong>Not Conflict Serializable</strong>.</p>
+            <p><strong>Set 6 B+ Tree (n=3):</strong> Root <code>[30]</code>; Internal <code>[20]</code>, <code>[40]</code>; Leaves <code>[10] → [20, 25] → [30, 35] → [40, 50]</code>.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SOLUTIONS FOR MODEL PAPER 3 -->
+    <section id="sol3" class="chapter-section">
+      <div class="chapter-header">
+        <h3>Complete Solutions — Model Question Paper 03</h3>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="sol3"> Mark Paper 3 Reviewed</label>
+      </div>
+      <details class="qa-item" open>
+        <summary><span>Paper 3 — Complete Solutions (Sets 1 to 6)</span><span class="q-marks">60 Marks</span></summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <p><strong>Set 1 Schema:</strong> Department(<u>number</u>, name, mgr_ssn(FK), mgr_start_date), Dept_Locations(<u>dept_number, location</u>), Employee(<u>ssn</u>, name, address, salary, gender, birth_date, dept_no(FK), super_ssn(FK)), Project(<u>number</u>, name, location, dept_no(FK)), Works_On(<u>emp_ssn, proj_no</u>, hours_per_week), Dependent(<u>emp_ssn, first_name</u>, gender, birth_date, relationship).</p>
+            <p><strong>Set 2:</strong> Candidate Keys = <code>{AB, BC}</code>; Both <code>BE → CD</code> and <code>DE → AC</code> are Valid; Normal Form = <strong>2NF</strong>.</p>
+            <p><strong>Set 3 Final 3NF:</strong> MEMBERSHIP(<u>MemberType</u>, MaxBookLimit), MEMBER(<u>MemberID</u>, MemberName, MemberType(FK)), BOOK(<u>BookISBN</u>, BookTitle), BORROW(<u>MemberID</u>(FK), <u>BookISBN</u>(FK), IssueDate).</p>
+            <p><strong>Set 4(c) Serial Order:</strong> <strong><code>T1 → T3 → T2</code></strong>.</p>
+            <p><strong>Set 6 B+ Tree (n=4):</strong> Root: <code>[24, 36, 48]</code>; Leaves: <code>[12, 18] → [24, 30] → [36, 42] → [48, 54, 60]</code>.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SOLUTIONS FOR MODEL PAPER 4 -->
+    <section id="sol4" class="chapter-section">
+      <div class="chapter-header">
+        <h3>Complete Solutions — Model Question Paper 04</h3>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="sol4"> Mark Paper 4 Reviewed</label>
+      </div>
+      <details class="qa-item" open>
+        <summary><span>Paper 4 — Complete Solutions (Sets 1 to 6)</span><span class="q-marks">60 Marks</span></summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <p><strong>Set 1 Schema:</strong> User(<u>email</u>, name, address, date_of_birth, job_position, job_experience, recruiter_email(FK)), User_Qualifications(<u>user_email, qualification</u>), Job_Post(<u>post_id</u>, date, time, contents, no_of_viewers, recruiter_email(FK)), Interested_In(<u>seeker_email, post_id</u>), Office(<u>office_id</u>, name, address, contact_no), Belongs_To(<u>user_email, office_id</u>, role), Office_Review(<u>review_id, office_id</u>, date, time, review_details).</p>
+            <p><strong>Set 2:</strong> Candidate Key = <code>{BE}</code>; Minimal Cover = <code>{A → C, AB → D, AB → E, C → G, C → D, D → F, G → A}</code>.</p>
+            <p><strong>Set 3 Final 3NF:</strong> PASSENGER(<u>TicketNo</u>, PassengerName), AIRCRAFT(<u>AircraftID</u>, AircraftModel), FLIGHT(<u>FlightCode</u>, Route, AircraftID(FK)), BOOKING(<u>TicketNo</u>(FK), <u>FlightCode</u>(FK), SeatNo).</p>
+            <p><strong>Set 4(c) Serial Order:</strong> <strong><code>T3 → T1 → T2</code></strong>.</p>
+            <p><strong>Set 6 B+ Tree (n=4):</strong> Root: <code>[24, 32, 48]</code>; Leaves: <code>[8, 16, 20] → [24, 28] → [32, 40] → [48, 56]</code>.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PART 4: LAST-MINUTE REVISION CHEAT SHEET                              -->
+    <!-- ===================================================================== -->
+    <div class="part-divider">
+      <h2>PART 4: Last-Minute Exam Revision &amp; Cheat Sheet</h2>
+    </div>
+
+    <section id="revision" class="chapter-section">
+      <div class="chapter-header">
+        <h3>Ultimate Quick-Review Guide (Exam Hall Checklist)</h3>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="rev"> Mark Final Revision Done</label>
+      </div>
+
+      <div class="blueprint-grid">
+        <div class="theory-card">
+          <h4>1. ER &amp; Schema Golden Rules</h4>
+          <ul>
+            <li><strong>Strong Entity:</strong> Single Rectangle (<u>PK</u>).</li>
+            <li><strong>Weak Entity:</strong> Double Rectangle (<span class="partial-k">Partial Key</span>) + Double Diamond + Double Line. Schema PK = <code>(Parent_PK + Partial_Key)</code>.</li>
+            <li><strong>Derived Attribute:</strong> Dashed Oval in ERD → <strong>Omitted</strong> in Schema.</li>
+            <li><strong>Multivalued Attribute:</strong> Double Oval in ERD → <strong>New Table</strong> <code>(<u>Parent_PK, Attr</u>)</code> in Schema.</li>
+            <li><strong>1:N Relationship:</strong> Put 1-side's PK as FK inside <strong>N-side</strong> table.</li>
+            <li><strong>M:N Relationship:</strong> Create <strong>New Table</strong> <code>(<u>PK1, PK2</u>, desc_attrs)</code>.</li>
+          </ul>
+        </div>
+
+        <div class="theory-card">
+          <h4>2. FD &amp; Normalization Rules</h4>
+          <ul>
+            <li><strong>Candidate Key Trick:</strong> Attributes missing from RHS of all FDs <strong>must</strong> be inside every Candidate Key.</li>
+            <li><strong>1NF:</strong> Atomic values only (no repeating groups).</li>
+            <li><strong>2NF:</strong> 1NF + No Partial Dependency (Non-prime cannot depend on proper subset of CK).</li>
+            <li><strong>3NF:</strong> 2NF + No Transitive Dependency (For <code>X → Y</code>, either <code>X</code> is Superkey OR <code>Y</code> is Prime).</li>
+          </ul>
+        </div>
+
+        <div class="theory-card">
+          <h4>3. Transaction &amp; Precedence Graph</h4>
+          <ul>
+            <li><strong>ACID:</strong> <strong>A</strong>tomicity, <strong>C</strong>onsistency, <strong>I</strong>solation, <strong>D</strong>urability.</li>
+            <li><strong>Conflict Pairs (Diff Tx, Same Item):</strong> <code>R-W</code>, <code>W-R</code>, <code>W-W</code>. (<code>R-R</code> is NOT a conflict).</li>
+            <li><strong>Edge Direction:</strong> Earlier conflicting operation <code>T<sub>i</sub></code> → Later conflicting operation <code>T<sub>j</sub></code>.</li>
+            <li><strong>Result:</strong> Cycle = Not Serializable. No Cycle = Serializable → Write <strong>only</strong> Serial Order (e.g., <code>T2 → T1 → T3</code>).</li>
+          </ul>
+        </div>
+
+        <div class="theory-card">
+          <h4>4. Indexing &amp; B+ Tree</h4>
+          <ul>
+            <li><strong>Dense Index:</strong> Entry for every search key.</li>
+            <li><strong>Sparse Index:</strong> Entry for some keys (requires sorted file).</li>
+            <li><strong>B+ Tree Order <code>n</code>:</strong> Max keys = <code>n - 1</code>; Non-leaf children: <code>⌈n/2⌉</code> to <code>n</code>; Leaf keys: <code>⌈(n-1)/2⌉</code> to <code>n - 1</code>.</li>
+            <li><strong>Leaf Split:</strong> Copy middle key up to parent (stays in right leaf).</li>
+            <li><strong>Internal Split:</strong> Push middle key up (do NOT repeat in internal node).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑ Top</button>
+
+<script>
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+  function closeSidebar() {
+    if (window.innerWidth <= 960) {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+  }
+  function toggleAllDetails(openState) {
+    document.querySelectorAll('details.qa-item').forEach(el => {
+      el.open = openState;
+    });
+  }
+  const checkboxes = document.querySelectorAll('.study-cb');
+  const progressFill = document.getElementById('progress-fill');
+  const progressText = document.getElementById('progress-text');
+
+  function updateProgress() {
+    let checked = 0;
+    const state = {};
+    checkboxes.forEach(cb => {
+      if (cb.checked) checked++;
+      state[cb.dataset.id] = cb.checked;
+    });
+    const pct = Math.round((checked / checkboxes.length) * 100);
+    progressFill.style.width = pct + '%';
+    progressText.textContent = pct + '%';
+    try {
+      localStorage.setItem('cse302_prep_progress', JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('cse302_prep_progress') || '{}');
+    checkboxes.forEach(cb => {
+      if (saved[cb.dataset.id]) cb.checked = true;
+    });
+  } catch (e) {}
+  updateProgress();
+
+  checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+
+  const backToTopBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTopBtn.style.display = window.scrollY > 350 ? 'block' : 'none';
+  });
+</script>
+</body>
+</html>

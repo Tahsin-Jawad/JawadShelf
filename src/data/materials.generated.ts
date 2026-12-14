@@ -188,6 +188,15 @@ export const generatedCourses: CourseData[] = [
         "extension": "html",
         "url": "/materials/CSE%20302/Others/ch%2011.html",
         "sizeInBytes": 126168
+      },
+      {
+        "id": "final_exam_preparation.html",
+        "title": "Final Exam Preparation",
+        "filename": "final_exam_preparation.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/CSE%20302/Others/final_exam_preparation.html",
+        "sizeInBytes": 124820
       }
     ]
   },
@@ -195,98 +204,7 @@ export const generatedCourses: CourseData[] = [
     "id": "cse-345",
     "code": "CSE 345",
     "title": "CSE 345",
-    "chapters": [
-      {
-        "id": "ch-1-2.pdf",
-        "title": "Ch 1 2",
-        "filename": "ch-1-2.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20345/Chapters/ch-1-2.pdf",
-        "sizeInBytes": 6884301
-      },
-      {
-        "id": "ch-3-4.pdf",
-        "title": "Ch 3 4",
-        "filename": "ch-3-4.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20345/Chapters/ch-3-4.pdf",
-        "sizeInBytes": 12014109
-      },
-      {
-        "id": "ch-5.pdf",
-        "title": "Ch 5",
-        "filename": "ch-5.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20345/Chapters/ch-5.pdf",
-        "sizeInBytes": 5841231
-      },
-      {
-        "id": "ch-6.pdf",
-        "title": "Ch 6",
-        "filename": "ch-6.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20345/Chapters/ch-6.pdf",
-        "sizeInBytes": 2539142
-      },
-      {
-        "id": "ch-6-7.pdf",
-        "title": "Ch 6 7",
-        "filename": "ch-6-7.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20345/Chapters/ch-6-7.pdf",
-        "sizeInBytes": 8658104
-      },
-      {
-        "id": "ch-7.pdf",
-        "title": "Ch 7",
-        "filename": "ch-7.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20345/Chapters/ch-7.pdf",
-        "sizeInBytes": 2093748
-      },
-      {
-        "id": "Ch-8.pdf",
-        "title": "Ch 8",
-        "filename": "Ch-8.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20345/Chapters/Ch-8.pdf",
-        "sizeInBytes": 5153399
-      },
-      {
-        "id": "Ch-9.pdf",
-        "title": "Ch 9",
-        "filename": "Ch-9.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20345/Chapters/Ch-9.pdf",
-        "sizeInBytes": 3671976
-      },
-      {
-        "id": "ch-10.pdf",
-        "title": "Ch 10",
-        "filename": "ch-10.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20345/Chapters/ch-10.pdf",
-        "sizeInBytes": 3605043
-      },
-      {
-        "id": "ch-11.pdf",
-        "title": "Ch 11",
-        "filename": "ch-11.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/CSE%20345/Chapters/ch-11.pdf",
-        "sizeInBytes": 6715001
-      }
-    ],
+    "chapters": [],
     "others": [
       {
         "id": "ch_1_2.html",
