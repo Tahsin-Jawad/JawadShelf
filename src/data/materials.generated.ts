@@ -410,26 +410,7 @@ export const generatedCourses: CourseData[] = [
     "id": "gen-203",
     "code": "GEN 203",
     "title": "GEN 203",
-    "chapters": [
-      {
-        "id": "Climate_Change_Basic_Lecture_GEN 203.pdf",
-        "title": "Climate Change Basic Lecture GEN 203",
-        "filename": "Climate_Change_Basic_Lecture_GEN 203.pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/GEN%20203/Chapters/Climate_Change_Basic_Lecture_GEN%20203.pdf",
-        "sizeInBytes": 64047412
-      },
-      {
-        "id": "Development_and_Environment .pdf",
-        "title": "Development And Environment",
-        "filename": "Development_and_Environment .pdf",
-        "type": "PDF",
-        "extension": "pdf",
-        "url": "/materials/GEN%20203/Chapters/Development_and_Environment%20.pdf",
-        "sizeInBytes": 1344548
-      }
-    ],
+    "chapters": [],
     "others": [
       {
         "id": "climate_change_complete_study_notes_exam_bank.html",
