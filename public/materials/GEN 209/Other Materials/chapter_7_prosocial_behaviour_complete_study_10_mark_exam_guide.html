@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 7: Prosocial Behaviour | Social Psychology Exam Master Guide</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --secondary: #0f766e;
+            --secondary-light: #f0fdfa;
+            --secondary-border: #99f6e4;
+            --accent: #b45309;
+            --accent-light: #fffbeb;
+            --accent-border: #fde68a;
+            --danger: #b91c1c;
+            --danger-light: #fef2f2;
+            --danger-border: #fecaca;
+            --purple: #6d28d9;
+            --purple-light: #f5f3ff;
+            --purple-border: #ddd6fe;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            line-height: 1.65;
+        }
+
+        /* Layout Architecture */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 300px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            padding: 1.5rem 1.25rem;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar-header p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Progress Bar in Sidebar */
+        .progress-widget {
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: #dbeafe;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .nav-group-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin: 1.1rem 0 0.4rem 0.4rem;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-list li a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.45rem 0.6rem;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+            margin-bottom: 2px;
+        }
+
+        .nav-list li a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Mobile Topbar */
+        .mobile-header {
+            display: none;
+            position: sticky;
+            top: 0;
+            background: var(--primary);
+            color: white;
+            padding: 0.85rem 1rem;
+            z-index: 90;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+        }
+
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 300px;
+            flex: 1;
+            padding: 2rem 2.5rem 4rem;
+            max-width: 1150px;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0f766e 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-pill {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-banner h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-banner p {
+            font-size: 0.98rem;
+            opacity: 0.93;
+            max-width: 800px;
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .btn {
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: transform 0.1s ease, opacity 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* Section Dividers */
+        .major-section-header {
+            margin: 2.5rem 0 1.25rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .major-section-header h2 {
+            font-size: 1.45rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* Priority Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .badge-high {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .badge-medium {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .badge-low {
+            background: #e0f2fe;
+            color: #075985;
+            border: 1px solid #7dd3fc;
+        }
+
+        .slide-tag {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Topic Cards */
+        .topic-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .topic-card.high-priority-card {
+            border-left: 5px solid #dc2626;
+        }
+
+        .topic-card.medium-priority-card {
+            border-left: 5px solid #d97706;
+        }
+
+        .topic-card.low-priority-card {
+            border-left: 5px solid #0284c7;
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .topic-title-wrap h3 {
+            font-size: 1.28rem;
+            color: var(--text-main);
+            font-weight: 800;
+            margin-top: 0.4rem;
+        }
+
+        .topic-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            align-items: center;
+        }
+
+        .check-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 0.4rem 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .check-toggle input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--secondary);
+            cursor: pointer;
+        }
+
+        /* Structured Sub-Blocks inside Topic Card */
+        .study-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .box-definition {
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+        }
+
+        .box-definition-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        .box-definition p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .box-bangla {
+            background: var(--secondary-light);
+            border: 1px solid var(--secondary-border);
+            border-left: 4px solid var(--secondary);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+        }
+
+        .box-bangla-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--secondary);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .box-example {
+            background: var(--accent-light);
+            border: 1px solid var(--accent-border);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+        }
+
+        .box-example-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .box-mechanism {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+        }
+
+        .box-mechanism h4 {
+            font-size: 0.92rem;
+            color: #0f172a;
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+        }
+
+        .box-reference {
+            background: var(--purple-light);
+            border: 1px solid var(--purple-border);
+            border-left: 4px solid var(--purple);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+        }
+
+        .box-reference-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--purple);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .keyword-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            align-items: center;
+            padding-top: 0.4rem;
+        }
+
+        .kw-pill {
+            background: #e2e8f0;
+            color: #1e293b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .box-summary {
+            background: #ecfdf5;
+            border: 1px dashed #10b981;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        /* Flowcharts */
+        .flowchart-container {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.25rem 0;
+        }
+
+        .flowchart-title {
+            text-align: center;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+        }
+
+        .flow-steps {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .flow-node {
+            width: 100%;
+            max-width: 680px;
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            border: 2px solid;
+            position: relative;
+        }
+
+        .flow-node-1 { background: #fff7ed; border-color: #fb923c; }
+        .flow-node-2 { background: #fefce8; border-color: #facc15; }
+        .flow-node-3 { background: #f0fdf4; border-color: #4ade80; }
+        .flow-node-4 { background: #eff6ff; border-color: #60a5fa; }
+        .flow-node-5 { background: #ecfdf5; border-color: #10b981; }
+
+        .flow-node-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            font-size: 0.98rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .flow-arrow {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .flow-branch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+            font-size: 0.84rem;
+        }
+
+        .branch-yes {
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.45rem 0.65rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .branch-no {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 0.45rem 0.65rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* Horizontal Tri-Model Diagram */
+        .tri-diagram {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.85rem;
+            margin: 1rem 0;
+        }
+
+        .tri-row {
+            display: grid;
+            grid-template-columns: 1.1fr auto 1.3fr auto 1.3fr;
+            align-items: center;
+            gap: 0.6rem;
+            background: #f8fafc;
+            padding: 0.85rem;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .tri-box-green { background: #dcfce7; border: 1px solid #86efac; padding: 0.65rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; text-align: center; }
+        .tri-box-yellow { background: #fef9c3; border: 1px solid #fde047; padding: 0.65rem; border-radius: 8px; font-size: 0.86rem; text-align: center; }
+        .tri-box-blue { background: #dbeafe; border: 1px solid #93c5fd; padding: 0.65rem; border-radius: 8px; font-size: 0.86rem; text-align: center; }
+        .tri-arrow { font-weight: 900; color: #64748b; text-align: center; }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        /* 10-Mark Exam Answer Cards */
+        .exam-card {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-top: 5px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            box-shadow: var(--shadow);
+        }
+
+        .exam-q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .exam-q-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .marks-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .exam-body h4 {
+            color: #1e293b;
+            font-size: 1rem;
+            margin: 1.1rem 0 0.45rem;
+            padding-left: 0.6rem;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .exam-body p {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+
+        .exam-body ul, .exam-body ol {
+            margin: 0.5rem 0 0.85rem 1.4rem;
+        }
+
+        .exam-body li {
+            margin-bottom: 0.45rem;
+            font-size: 0.94rem;
+        }
+
+        .exam-conclusion {
+            background: #f1f5f9;
+            padding: 0.85rem 1.1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.92rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Checklist Grid */
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .checklist-item {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .checklist-item:hover {
+            background: var(--primary-light);
+        }
+
+        .checklist-item input {
+            margin-top: 0.25rem;
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary);
+        }
+
+        .checklist-item.completed {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .checklist-item.completed span.item-text {
+            text-decoration: line-through;
+            color: #15803d;
+        }
+
+        /* Short Q&A Accordion */
+        details.qa-item {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 0.65rem;
+            padding: 0.85rem 1.1rem;
+        }
+
+        details.qa-item summary {
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        details.qa-item p {
+            margin-top: 0.6rem;
+            padding-top: 0.6rem;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+
+        /* Bar Chart Visual for Darley & Latane */
+        .bar-chart-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1rem 0;
+        }
+
+        .bar-row {
+            margin-bottom: 0.85rem;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 22px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding-left: 0.6rem;
+            color: white;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        /* Responsive Rules */
+        @media (max-width: 960px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            }
+            .mobile-header {
+                display: flex;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 1.25rem 1rem 3rem;
+            }
+            .tri-row {
+                grid-template-columns: 1fr;
+            }
+            .tri-arrow {
+                transform: rotate(90deg);
+            }
+            .flow-branch {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .sidebar, .mobile-header, .action-bar, .check-toggle {
+                display: none !important;
+            }
+            .main-content {
+                margin-left: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            .topic-card, .exam-card, .flowchart-container {
+                box-shadow: none !important;
+                break-inside: avoid;
+                border: 1px solid #94a3b8 !important;
+            }
+            details.qa-item {
+                break-inside: avoid;
+            }
+            details.qa-item[open] summary ~ * {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Navigation Header -->
+    <div class="mobile-header">
+        <div>
+            <strong>Chapter 7: Prosocial Behaviour</strong>
+            <div style="font-size: 0.75rem; opacity: 0.85;">Social Psychology Exam Guide</div>
+        </div>
+        <button class="menu-btn" onclick="toggleSidebar()">☰ Contents & Progress</button>
+    </div>
+
+    <div class="app-container">
+        <!-- Fixed Table of Contents Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>CHAPTER 7: PROSOCIAL BEHAVIOUR</h2>
+                <p>Primary: Lecture Slides (Rubayat Kabir, EWU)<br>Ref: Baron &amp; Branscombe (13th Ed., Ch. 9/7)</p>
+            </div>
+
+            <div class="progress-widget">
+                <div class="progress-top">
+                    <span>Study Mastery</span>
+                    <span id="progress-text">0 / 13 Topics</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="nav-group-title">Part 1: Topic Checklist</div>
+            <ul class="nav-list">
+                <li><a href="#checklist-section" onclick="closeSidebarMobile()">📋 Master Topic Checklist</a></li>
+            </ul>
+
+            <div class="nav-group-title">Part 2: Slide-Order Explanations</div>
+            <ul class="nav-list">
+                <li><a href="#topic-1" onclick="closeSidebarMobile()">1. Prosocial Behaviour <span class="badge badge-high">High</span></a></li>
+                <li><a href="#topic-2" onclick="closeSidebarMobile()">2. Motives Overview <span class="badge badge-high">High</span></a></li>
+                <li><a href="#topic-3" onclick="closeSidebarMobile()">3. Empathy-Altruism <span class="badge badge-high">High</span></a></li>
+                <li><a href="#topic-4" onclick="closeSidebarMobile()">4. Negative-State Relief <span class="badge badge-high">High</span></a></li>
+                <li><a href="#topic-5" onclick="closeSidebarMobile()">5. Empathic Joy <span class="badge badge-high">High</span></a></li>
+                <li><a href="#topic-6" onclick="closeSidebarMobile()">6. Tri-Model Comparison <span class="badge badge-high">High</span></a></li>
+                <li><a href="#topic-7" onclick="closeSidebarMobile()">7. Competitive Altruism <span class="badge badge-high">High</span></a></li>
+                <li><a href="#topic-8" onclick="closeSidebarMobile()">8. Kin Selection &amp; Reciprocal <span class="badge badge-high">High</span></a></li>
+                <li><a href="#topic-9" onclick="closeSidebarMobile()">9. Defensive Helping <span class="badge badge-high">High</span></a></li>
+                <li><a href="#topic-10" onclick="closeSidebarMobile()">10. Diffusion of Responsibility <span class="badge badge-high">High</span></a></li>
+                <li><a href="#topic-11" onclick="closeSidebarMobile()">11. Five Steps to Help <span class="badge badge-high">High</span></a></li>
+                <li><a href="#topic-12" onclick="closeSidebarMobile()">12. Factors Increasing Helping <span class="badge badge-medium">Med</span></a></li>
+                <li><a href="#topic-13" onclick="closeSidebarMobile()">13. Factors Reducing &amp; Effects <span class="badge badge-low">Low</span></a></li>
+            </ul>
+
+            <div class="nav-group-title">Part 3: 10-Mark Exam Answers</div>
+            <ul class="nav-list">
+                <li><a href="#exam-q1" onclick="closeSidebarMobile()">Q1: Prosocial Behaviour (10M)</a></li>
+                <li><a href="#exam-q2" onclick="closeSidebarMobile()">Q2: Motives of Helping (10M)</a></li>
+                <li><a href="#exam-q3" onclick="closeSidebarMobile()">Q3: Diffusion of Responsibility (10M)</a></li>
+                <li><a href="#exam-q4" onclick="closeSidebarMobile()">Q4: 5 Crucial Steps to Help (10M)</a></li>
+                <li><a href="#exam-q5" onclick="closeSidebarMobile()">Q5: Factors Affecting Helping (10M)</a></li>
+                <li><a href="#exam-q6" onclick="closeSidebarMobile()">Q6: Empathy &amp; Helping (10M)</a></li>
+            </ul>
+
+            <div class="nav-group-title">Part 4: Rapid Revision &amp; Audit</div>
+            <ul class="nav-list">
+                <li><a href="#revision-section" onclick="closeSidebarMobile()">⚡ Quick Revision Sheet</a></li>
+                <li><a href="#audit-section" onclick="closeSidebarMobile()">✅ Final Source Audit</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Study Workspace -->
+        <main class="main-content">
+            <!-- Hero Header -->
+            <header class="hero-banner">
+                <div class="hero-meta">
+                    <span class="hero-pill">Social Psychology</span>
+                    <span class="hero-pill">Exam Weight: 10 Marks</span>
+                    <span class="hero-pill">Primary: Lecture Slides (1–18)</span>
+                    <span class="hero-pill">Reference: Baron &amp; Branscombe (13th Ed.)</span>
+                </div>
+                <h1>Chapter 7: Prosocial Behaviour — Complete Master Note</h1>
+                <p>A complete, beginner-friendly study guide combining every slide of your lecture deck with detailed explanations, experiments, and definitions from Baron &amp; Branscombe's Social Psychology textbook. Built specifically to help you master concepts and write full-scoring 10-mark answers.</p>
+                <div class="action-bar">
+                    <button class="btn btn-white" onclick="window.print()">🖨️ Print / Save as PDF</button>
+                    <button class="btn btn-outline" onclick="expandAllQA()">📖 Expand All Short Q&amp;As</button>
+                    <button class="btn btn-outline" onclick="resetProgress()">↺ Reset Progress</button>
+                </div>
+            </header>
+
+            <!-- PART 1: COMPLETE CHAPTER TOPIC CHECKLIST -->
+            <section id="checklist-section">
+                <div class="major-section-header">
+                    <h2>Part 1: Full Chapter Topic Checklist (Slide-by-Slide Order)</h2>
+                    <span class="slide-tag">Track Your Preparation</span>
+                </div>
+                <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.75rem;">Click any topic below after you finish reading it. Your progress is automatically saved in your browser.</p>
+
+                <div class="checklist-grid" id="master-checklist">
+                    <label class="checklist-item" data-topic="1">
+                        <input type="checkbox" onchange="syncTopicCheck(1, this.checked)">
+                        <div>
+                            <span class="badge badge-high">HIGH PRIORITY</span>
+                            <div class="item-text"><strong>1. Prosocial Behaviour &amp; Chapter Objectives</strong> (Slides 1–2)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="2">
+                        <input type="checkbox" onchange="syncTopicCheck(2, this.checked)">
+                        <div>
+                            <span class="badge badge-high">HIGH PRIORITY</span>
+                            <div class="item-text"><strong>2. Why People Help: Motives Overview</strong> (Slide 3)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="3">
+                        <input type="checkbox" onchange="syncTopicCheck(3, this.checked)">
+                        <div>
+                            <span class="badge badge-high">HIGH PRIORITY</span>
+                            <div class="item-text"><strong>3. Empathy-Altruism Hypothesis &amp; Batson Experiment</strong> (Slides 4–6)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="4">
+                        <input type="checkbox" onchange="syncTopicCheck(4, this.checked)">
+                        <div>
+                            <span class="badge badge-high">HIGH PRIORITY</span>
+                            <div class="item-text"><strong>4. Negative-State Relief Model</strong> (Slide 7)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="5">
+                        <input type="checkbox" onchange="syncTopicCheck(5, this.checked)">
+                        <div>
+                            <span class="badge badge-high">HIGH PRIORITY</span>
+                            <div class="item-text"><strong>5. Empathic Joy Hypothesis &amp; Smith et al. Study</strong> (Slides 8–9)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="6">
+                        <input type="checkbox" onchange="syncTopicCheck(6, this.checked)">
+                        <div>
+                            <span class="badge badge-high">HIGH PRIORITY</span>
+                            <div class="item-text"><strong>6. Three Views of Prosocial Behaviour Diagram</strong> (Slide 10)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="7">
+                        <input type="checkbox" onchange="syncTopicCheck(7, this.checked)">
+                        <div>
+                            <span class="badge badge-high">HIGH PRIORITY</span>
+                            <div class="item-text"><strong>7. Competitive Altruism &amp; Hardy-Van Vugt Game</strong> (Slides 11–13)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="8">
+                        <input type="checkbox" onchange="syncTopicCheck(8, this.checked)">
+                        <div>
+                            <span class="badge badge-high">HIGH PRIORITY</span>
+                            <div class="item-text"><strong>8. Kin Selection &amp; Reciprocal Altruism</strong> (Slide 14)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="9">
+                        <input type="checkbox" onchange="syncTopicCheck(9, this.checked)">
+                        <div>
+                            <span class="badge badge-high">HIGH PRIORITY</span>
+                            <div class="item-text"><strong>9. Defensive Helping</strong> (Slide 15)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="10">
+                        <input type="checkbox" onchange="syncTopicCheck(10, this.checked)">
+                        <div>
+                            <span class="badge badge-high">HIGH PRIORITY</span>
+                            <div class="item-text"><strong>10. Diffusion of Responsibility &amp; Bystander Effect</strong> (Slide 16)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="11">
+                        <input type="checkbox" onchange="syncTopicCheck(11, this.checked)">
+                        <div>
+                            <span class="badge badge-high">HIGH PRIORITY</span>
+                            <div class="item-text"><strong>11. Five Crucial Steps in Deciding to Help</strong> (Slide 17)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="12">
+                        <input type="checkbox" onchange="syncTopicCheck(12, this.checked)">
+                        <div>
+                            <span class="badge badge-medium">MEDIUM PRIORITY</span>
+                            <div class="item-text"><strong>12. Situational &amp; Emotional Factors Increasing Helping</strong> (Slide 1 Obj. 3 + Ref)</div>
+                        </div>
+                    </label>
+                    <label class="checklist-item" data-topic="13">
+                        <input type="checkbox" onchange="syncTopicCheck(13, this.checked)">
+                        <div>
+                            <span class="badge badge-low">LOW PRIORITY</span>
+                            <div class="item-text"><strong>13. Factors Reducing Helping &amp; Effects of Being Helped</strong> (Slide 1 Obj. 3 + Ref)</div>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- PART 2: COMPLETE TOPIC EXPLANATION IN SLIDE ORDER -->
+            <section id="topics-section">
+                <div class="major-section-header">
+                    <h2>Part 2: Complete Topic-by-Topic Explanation (Slide Order)</h2>
+                    <span class="slide-tag">Primary Slides + Baron Textbook</span>
+                </div>
+
+                <!-- TOPIC 1 -->
+                <article class="topic-card high-priority-card" id="topic-1">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-high">HIGH PRIORITY — TEACHER SPECIFIED</span>
+                                <span class="slide-tag">Main PDF: Slides 1 &amp; 2</span>
+                                <span class="slide-tag">Ref PDF: pp. 289–291 (PDF pp. 2–4)</span>
+                            </div>
+                            <h3>1. Introduction &amp; Definition of Prosocial Behaviour</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="1" onchange="syncTopicCheck(1, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Accurate Textbook &amp; Slide Definition</span>
+                            <p><strong>Slide Definition (Slide 2):</strong> "Pro-social behavior is any action intended to help others."<br>
+                            <strong>Textbook Definition (Baron &amp; Branscombe, p. 290):</strong> "Prosocial behavior refers to actions by individuals that help others with no immediate benefit to the helper."</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p><strong>Prosocial Behaviour</strong> মানে হলো অন্য মানুষের উপকার বা সাহায্য করার উদ্দেশ্যে করা যেকোনো ভালো কাজ। সাধারণত এই কাজ করার সময় সাহায্যকারীর নিজের তাৎক্ষণিক (immediate) কোনো লাভ বা স্বার্থ থাকে না, বরং অনেক সময় নিজের সময়, টাকা বা ঝুঁকি খরচ করেও মানুষ অন্যকে সাহায্য করে।<br>
+                            <strong>Chapter 7-এর মূল ৩টি লক্ষ্য (Slide 1):</strong> (১) মানুষ কেন সাহায্য করে (Motives), (২) জরুরি অবস্থায় (Emergency) আশেপাশের মানুষ বা Bystanders কীভাবে সাড়া দেয়, এবং (৩) কোন বিষয়গুলো সাহায্য করার প্রবণতা বাড়ায় বা কমায়।</p>
+                        </div>
+
+                        <div class="box-example">
+                            <span class="box-example-label">💡 Everyday Real-Life Examples</span>
+                            <p><strong>1. Simple Daily Example:</strong> Helping an elderly person cross a busy road in Dhaka, sharing class notes with a sick classmate, or giving directions to a lost stranger.<br>
+                            <strong>2. Textbook Examples (Baron, pp. 289–290):</strong> (a) A mother at a beach noticing a hungry stranger looking through a trash can and quietly bringing him a plate of fried chicken and potato salad; (b) Coworkers donating their own paid vacation days so a sick colleague (David Hutmacher) could receive his full salary before Christmas; (c) Heroic saving—Joe Autrey jumping onto New York subway tracks to hold down a stranger having a seizure while a train passed safely over them.</p>
+                        </div>
+
+                        <div class="box-mechanism">
+                            <h4>⚙️ Purpose, Meaning &amp; Classification of Related Concepts</h4>
+                            <p><strong>Purpose &amp; Meaning:</strong> Although TV news and newspapers highlight negative events (crime, war, cruelty), prosocial behavior is the positive glue of human society. Its core purpose is to support others' well-being, maintain social harmony, and protect vulnerable people.</p>
+                            <p style="margin-top: 0.5rem;"><strong>Classifications &amp; Related Concepts Appearing in the Sources:</strong></p>
+                            <ul style="margin-left: 1.25rem; margin-top: 0.35rem;">
+                                <li><strong>Pure Altruism (Empathy-Altruism):</strong> Helping solely out of unselfish concern for the victim's welfare, even at high personal cost.</li>
+                                <li><strong>Egoistic / Self-Benefiting Helping (Negative-State Relief &amp; Empathic Joy):</strong> Helping that benefits others, while also relieving the helper's own bad mood or giving the helper a sense of accomplishment.</li>
+                                <li><strong>Reputation-Based Helping (Competitive Altruism):</strong> Helping publicly to boost social status and reputation.</li>
+                                <li><strong>Evolutionary Helping (Kin Selection &amp; Reciprocal Altruism):</strong> Helping blood relatives to pass on shared genes, or helping non-relatives expecting future mutual help.</li>
+                                <li><strong>Group-Based Helping (Defensive Helping):</strong> Helping outgroup members to reduce their status threat to one's own ingroup.</li>
+                                <li><strong>Emergency / Bystander Intervention vs. Everyday Helping:</strong> Crisis rescue (e.g., medical seizure) vs. routine kindness (e.g., charity, volunteering, online micro-loans like Kiva).</li>
+                            </ul>
+                        </div>
+
+                        <div class="box-reference">
+                            <span class="box-reference-label">📚 Matching Reference-Book Details (Baron &amp; Branscombe, pp. 289–291)</span>
+                            <p>Baron highlights the contrast between media negativity bias and everyday human kindness. Even when there is no legal requirement and considerable personal cost, people regularly engage in prosocial actions. The textbook organizes the chapter around four pillars: (1) Basic motives behind helpful actions, (2) Responding to emergencies, (3) Situational and emotional factors increasing or decreasing helping, and (4) The psychological effects of being helped on both recipients and helpers.</p>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Prosocial behavior</span>
+                            <span class="kw-pill">No immediate benefit</span>
+                            <span class="kw-pill">Altruism</span>
+                            <span class="kw-pill">Bystander response</span>
+                            <span class="kw-pill">Emergency intervention</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: Prosocial behavior is any voluntary action intended to benefit others without expecting immediate personal reward; it ranges from small daily kindnesses to life-risking heroism.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 2 -->
+                <article class="topic-card high-priority-card" id="topic-2">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-high">HIGH PRIORITY — TEACHER SPECIFIED</span>
+                                <span class="slide-tag">Main PDF: Slide 3</span>
+                                <span class="slide-tag">Ref PDF: p. 291 (PDF p. 4)</span>
+                            </div>
+                            <h3>2. Why Do People Help? Overview of Motives Behind Prosocial Behaviour</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="2" onchange="syncTopicCheck(2, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Core Concept Definition</span>
+                            <p><strong>Motives of Prosocial Behavior:</strong> The underlying psychological, emotional, social, and evolutionary reasons that drive an individual to assist another person, even when no external rule forces them to do so.</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p>মানুষ যখন অন্যকে সাহায্য করে, তখন সবার মনের ভেতরের কারণ বা উদ্দেশ্য (Motive) এক থাকে না। কেউ সত্যিকারের মায়া বা সহমর্মিতা (Empathy) থেকে সাহায্য করে, কেউ নিজের মন খারাপ কমানোর জন্য সাহায্য করে, কেউ সমাজে সুনাম বাড়ানোর জন্য সাহায্য করে, আবার কেউ বংশগত বা দলগত স্বার্থে সাহায্য করে। আমাদের স্লাইড এবং রেফারেন্স বইয়ে মোট <strong>৬টি প্রধান Motive</strong> (এবং Kin Selection-এর সাথে যুক্ত Reciprocal Altruism) আলোচনা করা হয়েছে।</p>
+                        </div>
+
+                        <div class="box-example">
+                            <span class="box-example-label">💡 Everyday Example</span>
+                            <p>Suppose five people donate 1,000 Taka each to a flood relief fund: Person A cries seeing victims' pain (Empathy-Altruism); Person B donates to stop feeling guilty/sad (Negative-State Relief); Person C wants to see victims smile with food packets (Empathic Joy); Person D posts a selfie donating to gain respect (Competitive Altruism); Person E donates specifically to a village where his cousins live (Kin Selection).</p>
+                        </div>
+
+                        <div class="box-mechanism">
+                            <h4>⚙️ Complete List of Motives Covered in Slides 4–15</h4>
+                            <ol style="margin-left: 1.25rem; margin-top: 0.35rem;">
+                                <li><strong>Empathy-Altruism Hypothesis</strong> (Batson et al.) — Unselfish desire to help due to empathy.</li>
+                                <li><strong>Negative-State Relief Model</strong> (Cialdini et al.) — Helping to reduce one's own bad/uncomfortable feelings.</li>
+                                <li><strong>Empathic Joy Hypothesis</strong> (Smith, Keating, &amp; Stotland) — Helping to experience the joy of accomplishing a positive impact on the victim.</li>
+                                <li><strong>Competitive Altruism</strong> (Hardy &amp; Van Vugt; Flynn et al.) — Helping to enhance one's own social status and reputation.</li>
+                                <li><strong>Kin Selection Theory &amp; Reciprocal Altruism</strong> (Burnstein, Crandall, &amp; Kitayama) — Evolutionary motive to help genetic relatives (and non-relatives who may return the favor).</li>
+                                <li><strong>Defensive Helping</strong> (Nadler et al.) — Helping outgroup members to reduce the threat they pose to one's own ingroup's status.</li>
+                            </ol>
+                        </div>
+
+                        <div class="box-reference">
+                            <span class="box-reference-label">📚 Matching Reference-Book Details (Baron, p. 291)</span>
+                            <p>Baron notes that while situational and dispositional factors influence helping, psychologists first ask about basic underlying motives. Notice that the first three motives (Empathy-Altruism, Negative-State Relief, Empathic Joy) focus on <em>affective states (feelings)</em>, whereas the latter three (Competitive Altruism, Kin Selection, Defensive Helping) focus on <em>social status, evolutionary genetics, and intergroup dynamics</em>.</p>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Underlying motives</span>
+                            <span class="kw-pill">Affective states</span>
+                            <span class="kw-pill">Social status</span>
+                            <span class="kw-pill">Evolutionary perspective</span>
+                            <span class="kw-pill">Intergroup status</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: People help for 6 distinct reasons—empathy, mood repair, empathic joy, status/reputation, genetic kinship/reciprocity, and reducing outgroup threat.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 3 -->
+                <article class="topic-card high-priority-card" id="topic-3">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-high">HIGH PRIORITY — TEACHER SPECIFIED</span>
+                                <span class="slide-tag">Main PDF: Slides 4, 5 &amp; 6</span>
+                                <span class="slide-tag">Ref PDF: pp. 291–292, 307–309</span>
+                            </div>
+                            <h3>3. Motive 1: Empathy-Altruism Hypothesis &amp; Components of Empathy</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="3" onchange="syncTopicCheck(3, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Accurate Textbook &amp; Slide Definitions</span>
+                            <p><strong>Empathy (Baron, p. 291):</strong> "Emotional reactions that are focused on or oriented toward other people and include feelings of compassion, sympathy, and concern."<br>
+                            <strong>Empathy-Altruism Hypothesis (Batson et al., 1981; Slide 4):</strong> "The suggestion that at least some prosocial acts are motivated solely by the desire to help someone in need."</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p><strong>Empathy</strong> মানে হলো নিজেকে অন্যের জায়গায় বসিয়ে তার কষ্ট বা অনুভূতি বুঝতে পারা এবং তার প্রতি মায়া বা সমবেদনা অনুভব করা।<br>
+                            <strong>Empathy-Altruism Hypothesis</strong> অনুযায়ী, যখন আমরা কারো প্রতি গভীর Empathy অনুভব করি, তখন নিজের কোনো লাভের আশা না করেই শুধুমাত্র ওই মানুষটির কষ্ট দূর করার জন্য তাকে সাহায্য করি। এমনকি নিজের কষ্ট বা বিপদ হলেও আমরা সাহায্য করতে এগিয়ে যাই।<br>
+                            <strong>Empathy-এর ৩টি অংশ (Slide 4):</strong><br>
+                            ১. <strong>Emotional Empathy (Emotional aspect):</strong> অন্যের দুঃখ বা আবেগ নিজের মধ্যে অনুভব করা।<br>
+                            ২. <strong>Empathic Accuracy (Cognitive component):</strong> অন্য মানুষ কী ভাবছে বা অনুভব করছে তা সঠিকভাবে বুঝতে পারা ("everyday mind-reading")।<br>
+                            ৩. <strong>Empathic Concern (Others' well-being):</strong> অন্যের ভালো-মন্দ নিয়ে আন্তরিক উদ্বেগ ও মায়া অনুভব করা।</p>
+                        </div>
+
+                        <div class="box-example">
+                            <span class="box-example-label">💡 Everyday Example</span>
+                            <p>You see a close friend crying because they failed an important exam. You feel their sadness (Emotional Empathy), understand exactly why they are heartbroken (Empathic Accuracy), and feel deep care for them (Empathic Concern). So, you cancel your own movie plan to sit with them and comfort them—not for any reward, purely because you want them to feel better.</p>
+                        </div>
+
+                        <div class="box-mechanism">
+                            <h4>🧪 Classic Experiment in Slide 5 &amp; 6: Batson &amp; Batson et al. (1995)</h4>
+                            <ul style="margin-left: 1.25rem; margin-top: 0.35rem;">
+                                <li><strong>Procedure (Slide 5):</strong> Participants acted as observers watching a fellow student on a TV monitor perform a task while receiving painful electric shocks. The experimenter asked participants if they were willing to switch places with the victim and take the remaining shocks themselves.</li>
+                                <li><strong>Experimental Groups (Slide 5):</strong>
+                                    <br>• <em>Group 01 (High Empathy):</em> Participants were told the victim was very <strong>similar</strong> to themselves (same interests/values).
+                                    <br>• <em>Group 02 (Low Empathy):</em> Participants were told the victim was <strong>dissimilar</strong> to themselves.</li>
+                                <li><strong>Result (Slide 6):</strong> When participants were dissimilar (low empathy), they preferred to leave and end the experience. However, similar participants (high empathy) were far more likely to take the victim's place and receive the electric shocks themselves! This proves true altruism driven by empathy.</li>
+                            </ul>
+                        </div>
+
+                        <div class="box-reference">
+                            <span class="box-reference-label">📚 Matching Reference-Book Details (Baron, pp. 291–292, 307–309)</span>
+                            <p>• <strong>Empathic Accuracy &amp; Social Adjustment (Gleason et al., 2009):</strong> Adolescents high in empathic accuracy ("everyday mind-reading") respond effectively to others, resulting in more friends, higher peer acceptance, and less victimization.<br>
+                            • <strong>Three Types of Perspective Taking (Batson et al., 1997, p. 308):</strong> (1) <em>"Imagine other"</em> (imagining how the other person feels &rarr; produces pure empathy &amp; altruism); (2) <em>"Imagine self"</em> (imagining how you would feel &rarr; produces empathy mixed with self-interest); (3) <em>"Fantasy"</em> (feeling empathy for fictional characters in books/movies).<br>
+                            • <strong>Group Boundaries &amp; Decline (pp. 292, 308):</strong> Stuermer et al. (2006) showed empathy increases helping much more within one's own ingroup than across outgroups. Konrath et al. (2011) noted a small decline in empathy among college students, possibly linked to media violence, focus on self-esteem, and reduced face-to-face contact on social media.</p>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Empathy-altruism hypothesis</span>
+                            <span class="kw-pill">Emotional empathy</span>
+                            <span class="kw-pill">Empathic accuracy</span>
+                            <span class="kw-pill">Empathic concern</span>
+                            <span class="kw-pill">Batson et al. (1995)</span>
+                            <span class="kw-pill">Perspective taking</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: Empathy has 3 components (emotional, cognitive/accuracy, concern). When empathy is high, people help purely to relieve the victim's suffering—even taking electric shocks for them (Batson et al., 1995).
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 4 -->
+                <article class="topic-card high-priority-card" id="topic-4">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-high">HIGH PRIORITY — TEACHER SPECIFIED</span>
+                                <span class="slide-tag">Main PDF: Slide 7</span>
+                                <span class="slide-tag">Ref PDF: p. 293 (PDF p. 6)</span>
+                            </div>
+                            <h3>4. Motive 2: Negative-State Relief Model</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="4" onchange="syncTopicCheck(4, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Accurate Textbook &amp; Slide Definition</span>
+                            <p><strong>Negative-State Relief Model (Cialdini, Baumann, &amp; Kenrick, 1981; Slide 7 &amp; Baron p. 293):</strong> "The proposal that prosocial behavior is motivated by the bystander's desire to reduce his or her own uncomfortable negative emotions or feelings."</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p><strong>Negative-State Relief Model</strong> হলো Empathy-Altruism-এর ঠিক উল্টো দিক। এখানে মানুষ অন্যের কষ্ট কমানোর জন্য নয়, বরং <strong>নিজের ভেতরের খারাপ লাগা, দুঃখ বা অস্বস্তিকর অনুভূতি (Negative emotions) দূর করার জন্য</strong> অন্যকে সাহায্য করে। সহজ ভাষায়: <em>"We do a good thing in order to stop feeling bad."</em> এমনকি আপনার মন খারাপ যদি অন্য কোনো কারণেও হয় (যেমন পরীক্ষায় খারাপ নম্বর পাওয়া), তবুও আপনি কাউকে সাহায্য করে নিজের মন ভালো করতে পারেন। এখানে Empathy থাকা বাধ্যতামূলক নয়।</p>
+                        </div>
+
+                        <div class="box-example">
+                            <span class="box-example-label">💡 Everyday Example</span>
+                            <p>You just failed a quiz and feel miserable and irritated. While walking out of the university gate, you see a poor street child selling flowers. You buy flowers and give extra money—not out of deep cognitive perspective-taking, but because doing a good deed immediately lifts your own gloomy mood and stops you from feeling bad.</p>
+                        </div>
+
+                        <div class="box-mechanism">
+                            <h4>⚙️ How It Works &amp; Distinction from Empathy-Altruism</h4>
+                            <p>Witnessing someone suffer or experiencing personal sadness creates an unpleasant emotional state ("negative state"). Performing a kind act acts as a self-rewarding mood booster that neutralizes that bad feeling. Research (Dietrich &amp; Berkowitz, 1997; Cialdini et al., 1987) shows it does not matter whether the negative mood came from the emergency itself or from an unrelated event (like getting a bad grade)—in both cases, unhappiness drives helping without requiring true empathy.</p>
+                        </div>
+
+                        <div class="box-reference">
+                            <span class="box-reference-label">📚 Matching Reference-Book Details (Baron, p. 293 &amp; p. 306)</span>
+                            <p>Baron describes this model as the "mirror image of empathy." Furthermore, on page 306 (under Negative Emotions and Prosocial Behavior), Baron notes that a negative mood increases helping most strongly when: (1) the negative feelings are not too intense, (2) the emergency is clear-cut rather than ambiguous, and (3) the act of helping is interesting and satisfying rather than dull.</p>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Negative-state relief model</span>
+                            <span class="kw-pill">Cialdini et al. (1981)</span>
+                            <span class="kw-pill">Uncomfortable negative emotions</span>
+                            <span class="kw-pill">Mood repair</span>
+                            <span class="kw-pill">Self-focused relief</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: According to Cialdini et al. (1981), people help others to reduce their own sadness, distress, or negative mood—doing good just to stop feeling bad.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 5 -->
+                <article class="topic-card high-priority-card" id="topic-5">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-high">HIGH PRIORITY — TEACHER SPECIFIED</span>
+                                <span class="slide-tag">Main PDF: Slides 8 &amp; 9</span>
+                                <span class="slide-tag">Ref PDF: p. 293 (PDF p. 6)</span>
+                            </div>
+                            <h3>5. Motive 3: Empathic Joy Hypothesis</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="5" onchange="syncTopicCheck(5, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Accurate Textbook &amp; Slide Definition</span>
+                            <p><strong>Empathic Joy Hypothesis (Smith, Keating, &amp; Stotland, 1989; Slide 8 &amp; Baron p. 293):</strong> "The view that helpers respond to the needs of a victim because they want to accomplish something, and doing so is rewarding in and of itself."</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p><strong>Empathic Joy</strong> মানে হলো কাউকে সাহায্য করার পর তার মুখে যে হাসি বা খুশি দেখা যায়, তা দেখে সাহায্যকারীর নিজের মধ্যে যে আনন্দ বা সফলতার অনুভূতি তৈরি হয়। এখানে সাহায্যকারী শুধু ভালো কাজ করেই তৃপ্ত হয় না, বরং সে <strong>দেখতে বা জানতে (Feedback) চায় যে তার সাহায্যের কারণে ওই মানুষটির আসলেই উপকার হয়েছে</strong>। যদি সাহায্যকারী জানতে না পারে যে তার সাহায্যে কাজ হয়েছে কি না, তবে তার সাহায্য করার আগ্রহ কমে যায়।</p>
+                        </div>
+
+                        <div class="box-example">
+                            <span class="box-example-label">💡 Everyday Example</span>
+                            <p>Think about how happy you feel when you give a birthday gift to your younger sibling and watch them open it with a huge smile. If you had to drop the gift in a box and were never allowed to know whether they liked it or even received it, you would feel far less excited to give it.</p>
+                        </div>
+
+                        <div class="box-mechanism">
+                            <h4>🧪 Classic Experiment in Slides 8 &amp; 9: Smith, Keating, &amp; Stotland (1989)</h4>
+                            <ul style="margin-left: 1.25rem; margin-top: 0.35rem;">
+                                <li><strong>Procedure (Slide 8):</strong> Participants watched a videotape of a female student saying she might drop out of college because she felt isolated and distressed. She was described as <em>similar</em> to one group (high empathy) and <em>dissimilar</em> to another group (low empathy). Participants were asked to offer helpful advice.</li>
+                                <li><strong>Feedback Manipulation (Slide 9):</strong> Half the participants were told they would receive <strong>feedback</strong> on whether their advice helped the student; the other half were told they would <strong>never know</strong> what the student decided to do.</li>
+                                <li><strong>Result (Slide 9):</strong> Empathy alone was NOT enough! Participants gave substantial help <strong>only when there was BOTH high empathy AND expected feedback</strong> about the positive impact of their advice.</li>
+                            </ul>
+                        </div>
+
+                        <div class="box-reference">
+                            <span class="box-reference-label">📚 Matching Reference-Book Details (Baron, p. 293)</span>
+                            <p>Baron explains the key logical distinction: If helping were purely based on empathic concern (Empathy-Altruism), feedback would be unnecessary because simply knowing you "did good" would suffice. The fact that feedback is required proves that helpers desire the rewarding feeling of <em>accomplishing</em> a visible positive outcome for the victim.</p>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Empathic joy hypothesis</span>
+                            <span class="kw-pill">Smith, Keating, &amp; Stotland (1989)</span>
+                            <span class="kw-pill">Accomplishment</span>
+                            <span class="kw-pill">Positive impact</span>
+                            <span class="kw-pill">Feedback on helping</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: Under the Empathic Joy Hypothesis, people help because seeing the positive impact (feedback) of their help on the victim feels like a rewarding accomplishment.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 6 -->
+                <article class="topic-card high-priority-card" id="topic-6">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-high">HIGH PRIORITY — TEACHER SPECIFIED</span>
+                                <span class="slide-tag">Main PDF: Slide 10</span>
+                                <span class="slide-tag">Ref PDF: Figure 9.3, p. 294 (PDF p. 7)</span>
+                            </div>
+                            <h3>6. Comparison Diagram: Three Views of Prosocial Behaviour</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="6" onchange="syncTopicCheck(6, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Slide 10 &amp; Figure 9.3 Visual Summary (সহজ পার্থক্য)</span>
+                            <p>Slide 10-এ প্রথম তিনটি Affective (আবেগভিত্তিক) তত্ত্বের পার্থক্য একটি সুন্দর ডায়াগ্রামে দেখানো হয়েছে। পরীক্ষায় এই ৩টির পার্থক্য লিখতে পারলে ফুল মার্কস নিশ্চিত:</p>
+                        </div>
+
+                        <!-- Exact Recreation of Slide 10 / Figure 9.3 -->
+                        <div class="flowchart-container">
+                            <div class="flowchart-title">Views of Prosocial Behaviour (Main PDF Slide 10 / Baron Fig. 9.3)</div>
+                            <div class="tri-diagram">
+                                <div class="tri-row">
+                                    <div class="tri-box-green">Empathy-Altruism Hypothesis</div>
+                                    <div class="tri-arrow">&rarr;</div>
+                                    <div class="tri-box-yellow">We experience empathy toward others when we see them in need</div>
+                                    <div class="tri-arrow">&rarr;</div>
+                                    <div class="tri-box-blue">This leads us to help them out of concern for their well-being</div>
+                                </div>
+                                <div class="tri-row">
+                                    <div class="tri-box-green">Negative-State Relief Hypothesis</div>
+                                    <div class="tri-arrow">&rarr;</div>
+                                    <div class="tri-box-yellow">Seeing others in need induces negative feelings in us</div>
+                                    <div class="tri-arrow">&rarr;</div>
+                                    <div class="tri-box-blue">We help others to reduce these negative feelings</div>
+                                </div>
+                                <div class="tri-row">
+                                    <div class="tri-box-green">Empathic Joy Hypothesis</div>
+                                    <div class="tri-arrow">&rarr;</div>
+                                    <div class="tri-box-yellow">We want to have a positive impact on others</div>
+                                    <div class="tri-arrow">&rarr;</div>
+                                    <div class="tri-box-blue">We engage in prosocial behavior to produce such effects</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Distinction: Empathy-Altruism = focus on <em>victim's</em> pain; Negative-State Relief = focus on reducing <em>helper's</em> bad mood; Empathic Joy = focus on seeing <em>positive feedback/impact</em>.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 7 -->
+                <article class="topic-card high-priority-card" id="topic-7">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-high">HIGH PRIORITY — TEACHER SPECIFIED</span>
+                                <span class="slide-tag">Main PDF: Slides 11, 12 &amp; 13</span>
+                                <span class="slide-tag">Ref PDF: p. 294 (PDF p. 7)</span>
+                            </div>
+                            <h3>7. Motive 4: Competitive Altruism ("Why Nice People Sometimes Finish First")</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="7" onchange="syncTopicCheck(7, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Accurate Textbook &amp; Slide Definition</span>
+                            <p><strong>Competitive Altruism Approach (Slide 11 &amp; Baron p. 294):</strong> "The view suggesting that one important reason why people help others is that doing so boosts their own status and reputation and, in this way, ultimately brings them large benefits, ones that more than offset the costs of engaging in prosocial actions."</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p><strong>Competitive Altruism</strong> মানে হলো মানুষ অনেক সময় অন্যকে সাহায্য করে কারণ এতে সমাজে তার <strong>মর্যাদা (Status) এবং সুনাম (Reputation) বৃদ্ধি পায়</strong>। অন্যকে সাহায্য করতে টাকা বা সময় খরচ (Cost) হলেও, মানুষ যখন দেখে যে আপনি উদার এবং পরোপকারী, তখন তারা আপনাকে সম্মান করে, নেতা হিসেবে পছন্দ করে এবং ভবিষ্যতে বড় সুবিধা দেয়। অর্থাৎ, মানুষের সামনে পরিচিতি বা সুনাম বাড়ানোর সুযোগ থাকলে মানুষ অনেক বেশি দান বা সাহায্য করে।</p>
+                        </div>
+
+                        <div class="box-example">
+                            <span class="box-example-label">💡 Everyday Example</span>
+                            <p><strong>1. Campus / Local Example:</strong> A businessman donates money to build a university library or local mosque on the condition that a marble plaque with his name is placed at the entrance.<br>
+                            <strong>2. Textbook Example (Baron Fig. 9.4, p. 294):</strong> Billionaire T. Boone Pickens donating $100,000,000 to Oklahoma State University, resulting in the university stadium being named "Boone Pickens Stadium" and giving him VIP star status.</p>
+                        </div>
+
+                        <div class="box-mechanism">
+                            <h4>🧪 Classic Experiment in Slides 11, 12 &amp; 13: Hardy &amp; Van Vugt (2006)</h4>
+                            <ul style="margin-left: 1.25rem; margin-top: 0.35rem;">
+                                <li><strong>Game Setup (Slides 11–12):</strong> Players were given <strong>100 Pence</strong> at the start and could contribute any amount to a <em>private fund</em> (for themselves) or a <em>public/group fund</em> (for the entire group).</li>
+                                <li><strong>Two Experimental Conditions (Slide 12):</strong>
+                                    <br>• <em>Group 1 (No Reputation / Private):</em> Participants saw how much others contributed, but their own donations were kept private/anonymous.
+                                    <br>• <em>Group 2 (Reputation Condition):</em> Participants were told that information about their personal contributions would be shown to all other participants.</li>
+                                <li><strong>Result (Slide 13):</strong> In the <strong>reputation condition</strong> (when prosocial actions were publicly known to others), players donated significantly more generously to the group fund and gained higher social status!</li>
+                            </ul>
+                        </div>
+
+                        <div class="box-reference">
+                            <span class="box-reference-label">📚 Matching Reference-Book Details (Baron, p. 294)</span>
+                            <p>Baron explains <em>why</em> helping confers status: because helping is costly, it signals to the group that the helper has abundant resources and desirable personal qualities—making them a valuable group member or leader (Flynn et al., 2006). Thus, "nice people finish first" because high status brings long-term social and material advantages.</p>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Competitive altruism</span>
+                            <span class="kw-pill">Status and reputation</span>
+                            <span class="kw-pill">Hardy &amp; Van Vugt (2006)</span>
+                            <span class="kw-pill">Public recognition</span>
+                            <span class="kw-pill">Costly signaling</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: Competitive altruism explains that people help more generously when others can see it, because helping boosts their social status and reputation.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 8 -->
+                <article class="topic-card high-priority-card" id="topic-8">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-high">HIGH PRIORITY — TEACHER SPECIFIED</span>
+                                <span class="slide-tag">Main PDF: Slide 14</span>
+                                <span class="slide-tag">Ref PDF: p. 295 (PDF p. 8)</span>
+                            </div>
+                            <h3>8. Motive 5: Kin Selection Theory &amp; Reciprocal Altruism Theory</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="8" onchange="syncTopicCheck(8, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Accurate Textbook &amp; Slide Definitions</span>
+                            <p><strong>Kin Selection Theory (Baron, p. 295 &amp; Slide 14):</strong> "A theory suggesting that a key goal for all organisms—including human beings—is getting our genes into the next generation; one way in which individuals can reach this goal is by helping others who share their genes."<br>
+                            <strong>Reciprocal Altruism Theory (Baron, p. 295 &amp; Slide 14):</strong> "A view suggesting that we may be willing to help people unrelated to us because helping is usually reciprocated: If we help them, they help us, so we do ultimately benefit, and our chances of survival could then be indirectly increased."</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p><strong>১. Kin Selection Theory (রক্তের সম্পর্ক বা জিনগত তত্ত্ব):</strong> বিবর্তনবাদী মনোবিজ্ঞান (Evolutionary psychology) অনুযায়ী, প্রতিটি প্রাণীর মূল লক্ষ্য হলো নিজের জিন (Genes) পরবর্তী প্রজন্মে টিকিয়ে রাখা। যেহেতু আমাদের বাবা-মা, ভাই-বোন বা সন্তানদের সাথে আমাদের জিনের মিল রয়েছে, তাই তাদের বাঁচালে বা সাহায্য করলে পরোক্ষভাবে আমাদের নিজেদের জিনই টিকে থাকে।<br>
+                            <strong>২. Reciprocal Altruism Theory (পারস্পরিক বিনিময় তত্ত্ব):</strong> কিন্তু মানুষ তো শুধু আত্মীয়দের নয়, অপরিচিত মানুষদেরও সাহায্য করে! কেন? কারণ প্রকৃতিতে সাহায্য সাধারণত বিনিময় হয়—আজ আমি আপনাকে বিপদে সাহায্য করলে, কাল আপনি আমাকে বিপদে সাহায্য করবেন। এতে উভয়েরই বেঁচে থাকার সম্ভাবনা (Survival) বেড়ে যায়।</p>
+                        </div>
+
+                        <div class="box-example">
+                            <span class="box-example-label">💡 Everyday Example</span>
+                            <p><strong>Kin Selection Example:</strong> In a house fire, a parent instinctively rescues their own child first before helping a neighbor, and a family prioritizes expensive life-saving surgery for a young child over an elderly relative.<br>
+                            <strong>Reciprocal Altruism Example:</strong> You lend money or help a neighbor move furniture today knowing that when you fall sick or need help next month, that neighbor will return the favor.</p>
+                        </div>
+
+                        <div class="box-mechanism">
+                            <h4>🧪 Classic Study in Slide 14: Burnstein, Crandall, &amp; Kitayama (1994)</h4>
+                            <ul style="margin-left: 1.25rem; margin-top: 0.35rem;">
+                                <li><strong>Procedure:</strong> Participants were presented with hypothetical life-or-death emergencies (like a burning building) and asked whom they would choose to rescue first.</li>
+                                <li><strong>Result 1 (Genetic Closeness):</strong> Participants strongly preferred to help <strong>close biological relatives</strong> (e.g., sibling, child) rather than distant relatives or non-relatives.</li>
+                                <li><strong>Result 2 (Reproductive Value / Age):</strong> Participants preferred to help <strong>younger relatives</strong> (who still have many reproductive years ahead to pass on genes) rather than older relatives (e.g., choosing a young pre-menopausal female relative over an older post-menopausal female relative).</li>
+                            </ul>
+                        </div>
+
+                        <div class="box-reference">
+                            <span class="box-reference-label">📚 Matching Reference-Book Details (Baron, p. 295)</span>
+                            <p>Baron emphasizes the logical bridge between the two theories: Kin Selection explains helping blood relatives (Cialdini et al., 1997; Pinker, 1998), while Reciprocal Altruism (Korsgaard et al., 2010) solves the evolutionary puzzle of why humans also help genetically unrelated strangers.</p>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Kin selection theory</span>
+                            <span class="kw-pill">Shared genes</span>
+                            <span class="kw-pill">Reciprocal altruism theory</span>
+                            <span class="kw-pill">Burnstein, Crandall, &amp; Kitayama (1994)</span>
+                            <span class="kw-pill">Reproductive potential</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: Kin Selection says we help close and young relatives to pass shared genes to future generations; Reciprocal Altruism says we help non-relatives because future returned help increases our own survival.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 9 -->
+                <article class="topic-card high-priority-card" id="topic-9">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-high">HIGH PRIORITY — TEACHER SPECIFIED</span>
+                                <span class="slide-tag">Main PDF: Slide 15</span>
+                                <span class="slide-tag">Ref PDF: p. 295 (PDF p. 8)</span>
+                            </div>
+                            <h3>9. Motive 6: Defensive Helping</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="9" onchange="syncTopicCheck(9, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Accurate Textbook &amp; Slide Definition</span>
+                            <p><strong>Defensive Helping (Slide 15 &amp; Baron p. 295):</strong> "Help given to members of outgroups to reduce the threat they pose to the status or distinctiveness of one's own ingroup."</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p><strong>Defensive Helping</strong> হলো একটি কৌশলগত বা স্বার্থপর সাহায্য। মানুষ নিজেদের দলকে (<strong>Ingroup</strong>) অন্য দলের (<strong>Outgroup</strong>) চেয়ে সেরা মনে করতে ভালোবাসে। কিন্তু যখন কোনো প্রতিদ্বন্দ্বী দল (Outgroup) খুব ভালো করে এবং আমাদের দলের শ্রেষ্ঠত্বের জন্য হুমকি হয়ে দাঁড়ায়, তখন আমরা তাদের এমনভাবে সাহায্য করি যাতে প্রমাণ হয় যে <em>"তারা আমাদের সাহায্যের ওপর নির্ভরশীল এবং আমাদের চেয়ে দুর্বল"</em>। অর্থাৎ, তাদের নিচু দেখিয়ে নিজেদের দলের মর্যাদা (Status) রক্ষা করার জন্যই এই সাহায্য করা হয়।</p>
+                        </div>
+
+                        <div class="box-example">
+                            <span class="box-example-label">💡 Everyday Example</span>
+                            <p>Suppose Department A prides itself on being the smartest department at a university, but Department B suddenly wins a major national competition. Students from Department A might overly offer "free tutoring" or basic tips to Department B—not out of pure love, but to subtly show that Department B still needs their help and is inferior.</p>
+                        </div>
+
+                        <div class="box-mechanism">
+                            <h4>🧪 Supporting Research (Baron, p. 295): Nadler, Harpaz-Gorodeisky, &amp; Ben-David (2009)</h4>
+                            <p>Researchers told students at one school that students at a second school scored much higher than them on a cognitive ability test (<strong>high status threat</strong> to their ingroup's superiority), while a third school scored about the same (<strong>low status threat</strong>). When given a chance to help, students offered significantly <strong>more help to the high-threat rival school</strong> in order to make them seem dependent and defuse the threat to their own school's superiority.</p>
+                        </div>
+
+                        <div class="box-reference">
+                            <span class="box-reference-label">📚 Matching Reference-Book Details (Baron, p. 295)</span>
+                            <p>Baron notes that defensive helping does not come from empathy or empathic joy. Instead, it stems from a selfish intergroup motive: protecting the distinctiveness and superiority of one's own ingroup by subtly "putting down" a threatening outgroup through dependency-creating aid (Sturmer &amp; Snyder, 2010).</p>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Defensive helping</span>
+                            <span class="kw-pill">Ingroup vs. Outgroup</span>
+                            <span class="kw-pill">Status threat</span>
+                            <span class="kw-pill">Dependency</span>
+                            <span class="kw-pill">Nadler et al. (2009)</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: Defensive helping is strategic aid given to a rival outgroup to make them look dependent and protect the superior status of one's own ingroup.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 10 -->
+                <article class="topic-card high-priority-card" id="topic-10">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-high">HIGH PRIORITY — TEACHER SPECIFIED</span>
+                                <span class="slide-tag">Main PDF: Slide 16</span>
+                                <span class="slide-tag">Ref PDF: pp. 296–298 (PDF pp. 9–11)</span>
+                            </div>
+                            <h3>10. Responding to an Emergency: Diffusion of Responsibility &amp; Bystander Effect</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="10" onchange="syncTopicCheck(10, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Accurate Textbook Definition</span>
+                            <p><strong>Diffusion of Responsibility (Darley &amp; Latané, 1968; Baron p. 297):</strong> "A principle suggesting that the greater the number of witnesses to an emergency the less likely victims are to receive help. This is because each bystander assumes that someone else will do it."<br>
+                            <strong>Bystander Effect:</strong> The counterintuitive social psychological finding that as the number of bystanders witnessing an emergency increases, the likelihood that any single bystander will help decreases, and the time delay before helping increases.</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p>সাধারণ বুদ্ধিতে (Common sense) মনে হয়, কোনো দুর্ঘটনা বা বিপদে যত বেশি মানুষ আশেপাশে থাকবে, ভিকটিম তত দ্রুত সাহায্য পাবে। কিন্তু সামাজিক মনোবিজ্ঞানী <strong>John Darley এবং Bibb Latané (1968)</strong> প্রমাণ করেছেন যে বাস্তবে ঠিক উল্টোটা ঘটে!<br>
+                            <strong>কেন এমন হয়?</strong> যখন ঘটনাস্থলে অনেক মানুষ (Bystanders) উপস্থিত থাকে, তখন প্রত্যেকে মনে করে—<em>"এখানে তো আরও অনেকেই আছে, নিশ্চয়ই অন্য কেউ সাহায্য করবে বা পুলিশে ফোন করবে, আমার একা দায়িত্ব নেওয়ার দরকার নেই।"</em> এভাবে দায়িত্ব সবার মাঝে ভাগ হয়ে পাতলা হয়ে যাওয়াকে <strong>Diffusion of Responsibility</strong> বলে। ফলে শেষ পর্যন্ত কেউই আর এগিয়ে আসে না। কিন্তু যদি মাত্র ১ জন সাক্ষী থাকে, তবে পুরো ১০০% দায়িত্ব তার কাঁধে পড়ে এবং সে দ্রুত সাহায্য করে।</p>
+                        </div>
+
+                        <div class="box-example">
+                            <span class="box-example-label">💡 Everyday Example &amp; Real-World Tragedy</span>
+                            <p><strong>1. Everyday Example:</strong> If a student faints in a crowded university cafeteria with 80 students, many people stare and assume someone else has already called the medical center. If the same student faints in an empty hallway with only 1 student passing by, that single student immediately rushes to help.<br>
+                            <strong>2. Historical Case (Kitty Genovese Murder, Baron p. 297):</strong> In New York City, a young woman named Kitty Genovese was brutally attacked over many minutes while dozens of neighbors heard her screams from their apartment windows, yet nobody intervened or immediately called police because everyone assumed someone else would do it.</p>
+                        </div>
+
+                        <div class="box-mechanism">
+                            <h4>🧪 Classic Laboratory Experiment: Darley &amp; Latané (1968) — Seizure Study</h4>
+                            <ul style="margin-left: 1.25rem; margin-top: 0.35rem;">
+                                <li><strong>Procedure:</strong> Male college students sat in separate cubicles discussing college life over an intercom system. Suddenly, one student (actually a pre-recorded tape) appeared to have a severe epileptic seizure, choking and crying for help.</li>
+                                <li><strong>Manipulation:</strong> Participants were led to believe they were either: (a) the <strong>only witness</strong> (1 bystander), (b) one of <strong>2 bystanders</strong>, or (c) one of <strong>5 bystanders</strong>.</li>
+                                <li><strong>Result (Baron Fig. 9.5, p. 297):</strong> The more bystanders participants thought were present, the <em>lower</em> the percentage who helped and the <em>longer</em> they delayed before acting!</li>
+                            </ul>
+
+                            <!-- Visual Bar Chart of Darley & Latane (1968) Data -->
+                            <div class="bar-chart-box">
+                                <div style="font-weight: 800; font-size: 0.9rem; margin-bottom: 0.75rem; color: var(--primary);">Darley &amp; Latané (1968) Experimental Results (Baron Fig. 9.5):</div>
+                                <div class="bar-row">
+                                    <div class="bar-label"><span>1 Bystander (Participant Alone)</span><span>85% Helped</span></div>
+                                    <div class="bar-track"><div class="bar-fill" style="width: 85%; background: #16a34a;">85%</div></div>
+                                </div>
+                                <div class="bar-row">
+                                    <div class="bar-label"><span>2 Bystanders Present</span><span>62% Helped</span></div>
+                                    <div class="bar-track"><div class="bar-fill" style="width: 62%; background: #2563eb;">62%</div></div>
+                                </div>
+                                <div class="bar-row">
+                                    <div class="bar-label"><span>5 Bystanders Present</span><span>31% Helped</span></div>
+                                    <div class="bar-track"><div class="bar-fill" style="width: 31%; background: #dc2626;">31%</div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="box-reference">
+                            <span class="box-reference-label">📚 Matching Reference-Book Details (Baron, pp. 297–298)</span>
+                            <p>• <strong>When Bystanders DO Help Together (Group Membership):</strong> Levine et al. (2005) found that if the victim appears to be a member of the bystanders' own <em>ingroup</em>, or if bystanders can see and communicate directly with one another (such as passengers uniting to overpower hijackers on United Flight 93 on 9/11, Fig. 9.6), they overcome diffusion of responsibility and act heroically.<br>
+                            • <strong>Role of Race / Aversive Racism:</strong> Kunstman &amp; Plant (2009) noted that group membership and aversive racism can also reduce helping across racial boundaries.</p>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Diffusion of responsibility</span>
+                            <span class="kw-pill">Bystander effect</span>
+                            <span class="kw-pill">Darley &amp; Latané (1968)</span>
+                            <span class="kw-pill">Kitty Genovese</span>
+                            <span class="kw-pill">Safety in numbers myth</span>
+                            <span class="kw-pill">Ingroup communication</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: Diffusion of responsibility occurs when multiple witnesses assume someone else will help, causing helping rates to drop from 85% (1 witness) to 31% (5 witnesses).
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 11 -->
+                <article class="topic-card high-priority-card" id="topic-11">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-high">HIGH PRIORITY — TEACHER SPECIFIED</span>
+                                <span class="slide-tag">Main PDF: Slide 17</span>
+                                <span class="slide-tag">Ref PDF: pp. 298–301 (PDF pp. 11–14)</span>
+                            </div>
+                            <h3>11. Five Crucial Steps in Deciding to Help — or Not (Latané &amp; Darley, 1970)</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="11" onchange="syncTopicCheck(11, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Model Overview (Latané &amp; Darley, 1970; Slide 17 &amp; Baron Fig. 9.8)</span>
+                            <p>Latané and Darley (1970) proposed that helping in an emergency is not a single automatic reflex; instead, a bystander must pass through <strong>five sequential cognitive decision steps</strong>. Only if the answer at <em>every single step</em> is "YES" does actual helping occur. A "NO" at any step stops helping.</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p>জরুরি অবস্থায় মানুষ কেন সাহায্য করে বা করে না, তা বোঝার জন্য <strong>Latané এবং Darley (1970)</strong> ৫টি ধারাবাহিক ধাপের (5 Crucial Steps) একটি মডেল দেন। একটি ধাপ সফলভাবে পার হলেই কেবল মানুষ পরের ধাপে যায়:<br>
+                            <strong>Step #1:</strong> অস্বাভাবিক কিছু ঘটছে তা খেয়াল করা (Notice)।<br>
+                            <strong>Step #2:</strong> ঘটনাটিকে সত্যিকারের বিপদ বা জরুরি অবস্থা (Emergency) হিসেবে সঠিকভাবে বোঝা (Interpret)।<br>
+                            <strong>Step #3:</strong> সাহায্য করার ব্যক্তিগত দায়িত্ব গ্রহণ করা (Accept responsibility)।<br>
+                            <strong>Step #4:</strong> সাহায্য করার মতো প্রয়োজনীয় জ্ঞান বা দক্ষতা নিজের আছে কি না তা ঠিক করা (Knowledge or skills)।<br>
+                            <strong>Step #5:</strong> ঝুঁকি ও লাভ-ক্ষতি হিসাব করে চূড়ান্তভাবে সাহায্য করার সিদ্ধান্ত নেওয়া (Decide to actually help)।</p>
+                        </div>
+
+                        <!-- Memorizable Sequence Flowchart -->
+                        <div class="flowchart-container">
+                            <div class="flowchart-title">Memorizable Flowchart: Five Steps on the Path to Helping (Slide 17 / Baron Fig. 9.8)</div>
+                            <div class="flow-steps">
+                                <div class="flow-node flow-node-1">
+                                    <div class="flow-node-header">
+                                        <span>Step #1: Notice that something unusual is happening</span>
+                                        <span class="slide-tag">Attention</span>
+                                    </div>
+                                    <p style="font-size: 0.88rem;">Emergencies occur unexpectedly. Distractions (phones, headphones, rushing, deep thought) can prevent us from noticing.</p>
+                                    <div class="flow-branch">
+                                        <div class="branch-yes">✔ YES (Noticed) &rarr; Go to Step #2</div>
+                                        <div class="branch-no">✖ NO (Distracted/Asleep) &rarr; No Help Given</div>
+                                    </div>
+                                </div>
+
+                                <div class="flow-arrow">&darr;</div>
+
+                                <div class="flow-node flow-node-2">
+                                    <div class="flow-node-header">
+                                        <span>Step #2: Interpret the event as an emergency</span>
+                                        <span class="slide-tag">Pluralistic Ignorance</span>
+                                    </div>
+                                    <p style="font-size: 0.88rem;">Information is often ambiguous. Bystanders look at others' calm faces to avoid embarrassment, leading to <strong>Pluralistic Ignorance</strong> (everyone assumes nothing is wrong because no one else reacts).</p>
+                                    <div class="flow-branch">
+                                        <div class="branch-yes">✔ YES (Real Emergency) &rarr; Go to Step #3</div>
+                                        <div class="branch-no">✖ NO (Ambiguous / Embarrassment fear) &rarr; No Help</div>
+                                    </div>
+                                </div>
+
+                                <div class="flow-arrow">&darr;</div>
+
+                                <div class="flow-node flow-node-3">
+                                    <div class="flow-node-header">
+                                        <span>Step #3: Accept responsibility for helping</span>
+                                        <span class="slide-tag">Diffusion of Responsibility</span>
+                                    </div>
+                                    <p style="font-size: 0.88rem;">If police, doctors, or leaders are absent, bystanders must decide if it is their duty. Presence of strangers causes <strong>Diffusion of Responsibility</strong>.</p>
+                                    <div class="flow-branch">
+                                        <div class="branch-yes">✔ YES ("It's my duty") &rarr; Go to Step #4</div>
+                                        <div class="branch-no">✖ NO ("Someone else will do it") &rarr; No Help</div>
+                                    </div>
+                                </div>
+
+                                <div class="flow-arrow">&darr;</div>
+
+                                <div class="flow-node flow-node-4">
+                                    <div class="flow-node-header">
+                                        <span>Step #4: Decide that you have the knowledge or skills needed to help</span>
+                                        <span class="slide-tag">Competence</span>
+                                    </div>
+                                    <p style="font-size: 0.88rem;">Simple emergencies (helping someone stand up) need basic skills; specialized emergencies (drowning, heart attack, car engine) require swimming, CPR, or mechanical knowledge.</p>
+                                    <div class="flow-branch">
+                                        <div class="branch-yes">✔ YES (Have skills / Can call for help) &rarr; Go to Step #5</div>
+                                        <div class="branch-no">✖ NO (Lack skills) &rarr; Cannot intervene directly</div>
+                                    </div>
+                                </div>
+
+                                <div class="flow-arrow">&darr;</div>
+
+                                <div class="flow-node flow-node-5">
+                                    <div class="flow-node-header">
+                                        <span>Step #5: Decide to actually help</span>
+                                        <span class="slide-tag">Cognitive Algebra</span>
+                                    </div>
+                                    <p style="font-size: 0.88rem;">Final weighing of rewards vs. risks/costs ("Cognitive Algebra": physical danger, injury, legal risk, embarrassment, being tricked).</p>
+                                    <div class="flow-branch">
+                                        <div class="branch-yes">✔ YES (Benefits &gt; Costs) &rarr; PROSOCIAL ACTION OCCURS!</div>
+                                        <div class="branch-no">✖ NO (Fear of danger/cost too high) &rarr; No Help</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="box-example">
+                            <span class="box-example-label">💡 Continuous Real-Life Story Connecting All 5 Steps</span>
+                            <p>Imagine you are walking near Hatirjheel Lake in Dhaka:<br>
+                            • <strong>Step #1 (Notice):</strong> You take off your earphones and hear loud splashing and a shout from the water. (You notice something unusual).<br>
+                            • <strong>Step #2 (Interpret):</strong> At first, others on the walkway look calm (potential <em>pluralistic ignorance</em>), making you wonder if boys are just playing. Then you see a boy's head going underwater repeatedly—you correctly interpret it as a drowning emergency.<br>
+                            • <strong>Step #3 (Accept Responsibility):</strong> You look around and realize there is no lifeguard or police officer nearby, and others are frozen. You decide, "I must take responsibility."<br>
+                            • <strong>Step #4 (Knowledge/Skills):</strong> You ask yourself, "Can I swim?" You are a strong swimmer and know how to pull someone safely (or if you cannot swim, you have the skill to immediately throw a rope/life-ring and call 999).<br>
+                            • <strong>Step #5 (Decide to Actually Help):</strong> You weigh the personal cost (getting your clothes wet and risking exhaustion) against saving a human life. You decide the life is worth the risk, jump in, and rescue him!</p>
+                        </div>
+
+                        <div class="box-reference">
+                            <span class="box-reference-label">📚 Crucial Experiment at Step #2 (Baron, p. 299): Latané &amp; Darley (1968) Smoke-Filled Room Study</span>
+                            <p><strong>Pluralistic Ignorance</strong> occurs when no bystander reacts to an ambiguous event, so each depends on the others' calm behavior to conclude "nothing is wrong." In Latané &amp; Darley's (1968) experiment, students filled out questionnaires while smoke was pumped into the room through a vent. When <strong>alone</strong>, <strong>75%</strong> reported the smoke. When placed with <strong>two passive strangers</strong>, only <strong>38%</strong> reported it—62% kept working even when the room was so smoky they could barely see! (Note: This inhibition is weaker among friends who communicate [Rutkowski et al., 1983], in small towns [Levine et al., 1994], or when alcohol reduces social anxiety [Steele et al., 1988]).</p>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Latané &amp; Darley (1970)</span>
+                            <span class="kw-pill">Five crucial steps</span>
+                            <span class="kw-pill">Pluralistic ignorance</span>
+                            <span class="kw-pill">Smoke-filled room experiment</span>
+                            <span class="kw-pill">Diffusion of responsibility</span>
+                            <span class="kw-pill">Cognitive algebra</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: Helping requires 5 positive decisions in exact order: (1) Notice &rarr; (2) Interpret as emergency &rarr; (3) Accept responsibility &rarr; (4) Have skills/knowledge &rarr; (5) Decide to act.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 12 -->
+                <article class="topic-card medium-priority-card" id="topic-12">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-medium">MEDIUM PRIORITY</span>
+                                <span class="slide-tag">Main PDF: Slide 1 (Objective 3)</span>
+                                <span class="slide-tag">Ref PDF: pp. 301–309 (PDF pp. 14–22)</span>
+                            </div>
+                            <h3>12. Situational &amp; Emotional Factors That Increase Helping</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="12" onchange="syncTopicCheck(12, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Core Concept (Objective 3 of Slide 1 &amp; Baron pp. 301–309)</span>
+                            <p>Beyond the number of bystanders, specific <strong>situational (external) factors</strong> and <strong>emotional/internal factors</strong> significantly increase an individual's tendency to engage in prosocial behavior.</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p>Slide 1-এর ৩য় উদ্দেশ্য হলো <em>"Factors That Increase or Decrease the Tendency to Help"</em>। নিচে ৬টি প্রধান বিষয় দেওয়া হলো যা মানুষের সাহায্য করার প্রবণতা <strong>বাড়িয়ে দেয় (Increases Helping)</strong>:</p>
+                        </div>
+
+                        <div class="box-mechanism">
+                            <h4>⚙️ Six Key Factors That Increase Helping (Baron &amp; Branscombe, pp. 301–309)</h4>
+                            <ol style="margin-left: 1.25rem; margin-top: 0.4rem;">
+                                <li><strong>Similarity to the Victim (Helping People We Like):</strong> We are much more likely to help strangers who are similar to us in age, nationality, or life experience because similarity boosts <em>empathic concern</em> (though not empathic accuracy), as shown by Hodges et al. (2010) with new mothers vs. non-mothers (Baron Fig. 9.9).</li>
+                                <li><strong>Victim Not Responsible for Their Problem (Attributions):</strong> We help more when we believe the victim is innocent of their misfortune (Weiner, 1980). For example, pedestrians help a well-dressed man with a cut forehead (looks mugged) much more than a man lying beside an empty wine bottle (blamed for drinking).</li>
+                                <li><strong>Exposure to Live or Symbolic Prosocial Models:</strong> Watching someone else help inspires us to help too. Bryan &amp; Test (1967) showed motorists were far more likely to help a woman with a flat tire if they had just driven past another car receiving help. Similarly, museums put $10/$20 bills in donation boxes as symbolic models.</li>
+                                <li><strong>Playing Prosocial Video Games:</strong> Video games where characters help each other (e.g., <em>Lemmings</em>) prime prosocial thoughts and schemas. Greitemeyer &amp; Osswald (2010) found 57% of prosocial gamers helped pick up spilled pencils vs. 33% neutral and 28% aggressive gamers; longitudinal studies (Gentile et al., 2009) show lasting effects months later.</li>
+                                <li><strong>Gratitude ("Thank You!"):</strong> Expressions of gratitude from recipients strongly increase future helping because being thanked boosts the helper's feelings of <strong>self-worth</strong> (feeling valued by others), rather than just self-efficacy (Grant &amp; Gino, 2010, Fig. 9.11: 55% helped again when thanked vs. 25% not thanked).</li>
+                                <li><strong>Positive Moods &amp; Feelings of Elevation:</strong> Good moods (from comedy, finding a coin, pleasant weather, or pleasant fragrance—Baron, 1990) generally increase helping (unless helping is too hard and ruins the good mood). Furthermore, <strong>feelings of elevation</strong>—feeling inspired and uplifted by witnessing kindness—caused participants to volunteer nearly twice as many minutes (41 mins vs. 23 mins mirth / 19 mins control; Schnall, Roper, &amp; Fessler, 2010, Fig. 9.12).</li>
+                            </ol>
+                        </div>
+
+                        <div class="box-example">
+                            <span class="box-example-label">💡 Everyday Example</span>
+                            <p>When a teacher sincerely thanks a student volunteer in front of the class for organizing an event, that student's sense of self-worth increases, making them eager to volunteer again next semester.</p>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Similarity</span>
+                            <span class="kw-pill">Victim attribution</span>
+                            <span class="kw-pill">Prosocial models</span>
+                            <span class="kw-pill">Prosocial video games</span>
+                            <span class="kw-pill">Gratitude &amp; self-worth</span>
+                            <span class="kw-pill">Feelings of elevation</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: Helping increases when victims are similar or innocent, when we see prosocial models/games, when recipients express gratitude (boosting self-worth), and when we feel positive moods or elevation.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOPIC 13 -->
+                <article class="topic-card low-priority-card" id="topic-13">
+                    <div class="topic-header">
+                        <div class="topic-title-wrap">
+                            <div class="topic-badges">
+                                <span class="badge badge-low">LOW PRIORITY (SUPPLEMENTARY)</span>
+                                <span class="slide-tag">Main PDF: Slide 1 (Objective 3)</span>
+                                <span class="slide-tag">Ref PDF: pp. 310–317 (PDF pp. 23–30)</span>
+                            </div>
+                            <h3>13. Factors That Reduce Helping, Effects of Being Helped &amp; Final Thoughts</h3>
+                        </div>
+                        <label class="check-toggle">
+                            <input type="checkbox" data-card-check="13" onchange="syncTopicCheck(13, this.checked)"> Learned
+                        </label>
+                    </div>
+
+                    <div class="study-grid">
+                        <div class="box-definition">
+                            <span class="box-definition-label">📘 Key Definitions (Baron, pp. 310–316)</span>
+                            <p><strong>Social Exclusion (Baron, p. 310):</strong> "Conditions in which individuals feel that they have been excluded from some social group."<br>
+                            <strong>Autonomous vs. Controlled Motivation (Weinstein &amp; Ryan, 2010, p. 315):</strong> Autonomous help comes from internal, voluntary desire; controlled help comes from external pressure or obligation.</p>
+                        </div>
+
+                        <div class="box-bangla">
+                            <span class="box-bangla-label">🇧🇩 Easy Bangla-English Explanation (সহজ ব্যাখ্যা)</span>
+                            <p>যেসব কারণে মানুষের সাহায্য করার প্রবণতা <strong>কমে যায় (Factors Reducing Helping)</strong>:<br>
+                            ১. <strong>Social Exclusion (সামাজিক বর্জন):</strong> কেউ যখন সমাজ বা দল থেকে প্রত্যাখ্যাত (Rejected) হয়, তখন সে নিজের কষ্ট সামলাতেই ব্যস্ত থাকে এবং অন্যের প্রতি Empathy হারিয়ে ফেলে (Twenge et al., 2007)।<br>
+                            ২. <strong>Darkness &amp; Anonymity (অন্ধকার ও পরিচয় গোপন থাকা):</strong> অন্ধকারে বা কালো চশমা পরলে মানুষ মনে করে কেউ তাকে দেখছে না (Anonymity), ফলে সুনামের ভয় থাকে না এবং মানুষ স্বার্থপর আচরণ করে (Zhong, Bohns, &amp; Gino, 2010)।<br>
+                            ৩. <strong>Putting an Economic Value on Time (সময়ের আর্থিক হিসাব):</strong> যারা প্রতি ঘণ্টা বা মিনিটের টাকার হিসাব করে কাজ করে (যেমন আইনজীবীদের Billable hours), তারা বিনামূল্যে অন্যকে সাহায্য করার সময় দিতে চায় না (DeVoe &amp; Pfeffer, 2010)।</p>
+                        </div>
+
+                        <div class="box-mechanism">
+                            <h4>⚙️ Additional Insights from Baron (pp. 312–317)</h4>
+                            <ul style="margin-left: 1.25rem; margin-top: 0.35rem;">
+                                <li><strong>Helping via the Internet — Kiva (pp. 312–313):</strong> Social entrepreneurship platform (<code>www.kiva.org</code>) allowing lenders in developed countries to give small micro-loans ($25+) to entrepreneurs in developing countries (e.g., Pando Luisi in Tanzania) to start businesses and repay loans.</li>
+                                <li><strong>Effects of Being Helped — Why Perceived Motives Matter (pp. 314–316):</strong> Receiving help can hurt self-esteem or cause resentment if given unsolicited by a higher-status group (Nadler &amp; Halabi, 2006). Both helpers and recipients feel much higher self-esteem and well-being when help is <strong>autonomous</strong> (internal choice) rather than <strong>controlled</strong> (external obligation; Weinstein &amp; Ryan, 2010, Fig. 9.19).</li>
+                                <li><strong>Are Prosocial Behavior and Aggression Opposites? (pp. 316–317):</strong> Not always! Their motives, actions, and outcomes can overlap—e.g., a surgeon cutting a patient (looks harmful short-term, saves life long-term), defensive helping (looks helpful short-term, lowers status long-term), or popular "tough yet helpful" peers ("allure of mean friends," Hawley et al., 2007).</li>
+                            </ul>
+                        </div>
+
+                        <div class="keyword-strip">
+                            <strong>Keywords:</strong>
+                            <span class="kw-pill">Social exclusion</span>
+                            <span class="kw-pill">Darkness &amp; anonymity</span>
+                            <span class="kw-pill">Economic value of time</span>
+                            <span class="kw-pill">Autonomous vs. controlled help</span>
+                            <span class="kw-pill">Kiva</span>
+                        </div>
+
+                        <div class="box-summary">
+                            📌 Quick Revision Summary: Helping decreases under social exclusion, darkness/anonymity, and economic valuation of time; furthermore, autonomous help boosts well-being far more than forced/controlled help.
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- PART 3: 10-MARK EXAM ANSWERS -->
+            <section id="exam-answers-section">
+                <div class="major-section-header">
+                    <h2>Part 3: University Exam Answers (10 Marks Each)</h2>
+                    <span class="slide-tag">Structured for Full Marks</span>
+                </div>
+                <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.25rem;">Each answer below is written in clear, grammatically simple academic English with exact definitions, logical headings, research citations, examples, and a conclusion—ready to write in your exam script.</p>
+
+                <!-- EXAM QUESTION 1 -->
+                <div class="exam-card" id="exam-q1">
+                    <div class="exam-q-header">
+                        <div class="exam-q-title">Q1. What is Prosocial Behaviour? Discuss its meaning, purpose, major classifications, and role in social life with relevant examples.</div>
+                        <span class="marks-badge">10 Marks • High Priority</span>
+                    </div>
+                    <div class="exam-body">
+                        <h4>1. Introduction &amp; Definition</h4>
+                        <p>Human social life contains both negative actions (such as aggression and prejudice) and positive, constructive actions. In social psychology, helpful and kind actions toward others are studied under the concept of <strong>prosocial behavior</strong>. According to Baron and Branscombe (2012), <em>"Prosocial behavior refers to actions by individuals that help others with no immediate benefit to the helper."</em> Similarly, in our lecture notes, it is defined simply as <em>"any action intended to help others."</em></p>
+
+                        <h4>2. Meaning and Purpose of Prosocial Behaviour</h4>
+                        <p>The core meaning of prosocial behavior lies in voluntary assistance aimed at improving another person's well-being. Unlike legal duties or paid services, prosocial acts are performed freely, often even when they require personal time, money, effort, or physical risk. Its main purpose in society is to protect vulnerable individuals, reduce human suffering, build trust, and maintain social harmony.</p>
+
+                        <h4>3. Major Classifications / Forms of Prosocial Behaviour</h4>
+                        <p>Based on underlying motives and situations discussed in social psychology, prosocial behavior takes several forms:</p>
+                        <ul>
+                            <li><strong>Purely Altruistic Helping (Empathy-Altruism):</strong> Helping driven solely by empathic concern for the victim's welfare, without expecting any external reward (e.g., taking electric shocks to save a fellow student in Batson's experiment).</li>
+                            <li><strong>Mood-Regulating Helping (Negative-State Relief):</strong> Helping another person in order to reduce one's own sadness, guilt, or emotional distress.</li>
+                            <li><strong>Accomplishment-Driven Helping (Empathic Joy):</strong> Helping a victim in order to see positive feedback and feel the joy of making a meaningful difference.</li>
+                            <li><strong>Status-Enhancing Helping (Competitive Altruism):</strong> Publicly visible generosity (such as large charitable donations) that increases the helper's social status and reputation.</li>
+                            <li><strong>Evolutionary Helping (Kin Selection &amp; Reciprocal Altruism):</strong> Helping close genetic relatives to pass shared genes to future generations, or helping non-relatives with the expectation of mutual future aid.</li>
+                            <li><strong>Intergroup Strategic Helping (Defensive Helping):</strong> Helping members of an outgroup to make them appear dependent and reduce their status threat to one's own ingroup.</li>
+                            <li><strong>Everyday Kindness vs. Emergency Intervention:</strong> Routine acts of kindness (e.g., sharing notes, donating money, or offering online micro-loans via Kiva) versus high-stakes crisis rescues.</li>
+                        </ul>
+
+                        <h4>4. Real-Life Examples</h4>
+                        <p>Prosocial behavior appears in both ordinary and heroic forms. In everyday life, giving directions to a lost stranger or sharing food with a hungry person on the beach (as in Baron's example of Donna's mother) are simple prosocial acts. In extreme emergencies, Joe Autrey jumping onto New York subway tracks to shield a stranger having a seizure from an oncoming train demonstrates heroic prosocial behavior.</p>
+
+                        <div class="exam-conclusion">
+                            <strong>Conclusion:</strong> Although news media heavily emphasize crime and violence, prosocial behavior is an essential, everyday foundation of human society. Whether motivated by pure empathy, social reputation, or evolutionary survival, helping others enriches both the recipient and the helper.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXAM QUESTION 2 -->
+                <div class="exam-card" id="exam-q2">
+                    <div class="exam-q-header">
+                        <div class="exam-q-title">Q2. Why do people help others? Explain the major motives behind prosocial behaviour with supporting research evidence.</div>
+                        <span class="marks-badge">10 Marks • High Priority</span>
+                    </div>
+                    <div class="exam-body">
+                        <h4>1. Introduction</h4>
+                        <p><strong>Prosocial behavior</strong> refers to voluntary actions intended to help others with no immediate benefit to the helper (Baron &amp; Branscombe, 2012). A central question in social psychology is: <em>Why do people help others, often at considerable cost to themselves?</em> Research shows that helping is driven by six major emotional, social, evolutionary, and intergroup motives.</p>
+
+                        <h4>2. Six Major Motives Behind Prosocial Behaviour</h4>
+                        <ol>
+                            <li><strong>Empathy-Altruism Hypothesis (Batson et al., 1981):</strong>
+                                <p>Empathy is the capacity to experience others' emotional states, feel sympathetic, and take their perspective. It has three components: <em>emotional empathy</em> (sharing feelings), <em>empathic accuracy</em> (accurately understanding thoughts/feelings), and <em>empathic concern</em> (caring for others' well-being). According to the <strong>empathy-altruism hypothesis</strong>, some prosocial acts are motivated solely by the unselfish desire to help someone in need. <em>Evidence:</em> In Batson et al.'s (1995) experiment, observers watched a student receive electric shocks. Participants told the victim was similar to them (high empathy) willingly took her place to receive the shocks, whereas dissimilar participants (low empathy) chose to leave.</p>
+                            </li>
+                            <li><strong>Negative-State Relief Model (Cialdini, Baumann, &amp; Kenrick, 1981):</strong>
+                                <p>This model proposes that people help others in order to reduce their own uncomfortable negative emotions—essentially, doing good in order to stop feeling bad. Whether distress comes from witnessing an injury or from an unrelated personal event (like a bad exam grade), helping acts as a mood repair strategy and does not require true empathy.</p>
+                            </li>
+                            <li><strong>Empathic Joy Hypothesis (Smith, Keating, &amp; Stotland, 1989):</strong>
+                                <p>This hypothesis states that helpers assist victims because they want to accomplish something positive and enjoy seeing the victim's relief or happiness. <em>Evidence:</em> Smith et al. (1989) found that participants offered helpful advice to a distressed student only when they felt high empathy <em>and</em> expected to receive feedback showing their advice worked.</p>
+                            </li>
+                            <li><strong>Competitive Altruism (Hardy &amp; Van Vugt, 2006):</strong>
+                                <p>According to competitive altruism, people help others because generous behavior boosts their own social status and reputation, bringing long-term rewards that outweigh the cost of helping. <em>Evidence:</em> In Hardy and Van Vugt's (2006) public-goods game with 100 pence, players donated significantly more generously to the group fund when their contributions were made public to others (reputation condition).</p>
+                            </li>
+                            <li><strong>Kin Selection Theory &amp; Reciprocal Altruism (Burnstein, Crandall, &amp; Kitayama, 1994):</strong>
+                                <p>From an evolutionary perspective, <strong>kin selection theory</strong> suggests that organisms pass their genes to the next generation by helping close genetic relatives. Burnstein et al. (1994) found that in emergencies, people prefer to rescue close relatives over strangers, and younger relatives (with reproductive potential) over older relatives. To explain helping non-relatives, <strong>reciprocal altruism theory</strong> states that we help unrelated people because they are likely to return the favor later, increasing mutual survival.</p>
+                            </li>
+                            <li><strong>Defensive Helping (Nadler et al., 2009):</strong>
+                                <p><strong>Defensive helping</strong> is help given to members of an outgroup in order to make them appear dependent and reduce the threat they pose to the status or superiority of one's own ingroup. Nadler et al. (2009) showed students gave more help to a rival school that scored higher on a test (high status threat) than to a non-threatening school.</p>
+                            </li>
+                        </ol>
+
+                        <div class="exam-conclusion">
+                            <strong>Conclusion:</strong> Prosocial behavior does not spring from a single source. It ranges from pure, selfless compassion (empathy-altruism) to mood improvement, status enhancement, genetic preservation, and group-status protection.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXAM QUESTION 3 -->
+                <div class="exam-card" id="exam-q3">
+                    <div class="exam-q-header">
+                        <div class="exam-q-title">Q3. Define Diffusion of Responsibility. Explain why the presence of more bystanders reduces helping in emergencies, citing Darley and Latané's classic research.</div>
+                        <span class="marks-badge">10 Marks • High Priority</span>
+                    </div>
+                    <div class="exam-body">
+                        <h4>1. Definition &amp; Background</h4>
+                        <p>Common sense suggests that "there is safety in numbers"—the more witnesses present at an emergency, the more likely the victim will receive help. However, social psychologists John Darley and Bibb Latané proved the opposite. <strong>Diffusion of responsibility</strong> is defined as <em>"a principle suggesting that the greater the number of witnesses to an emergency, the less likely victims are to receive help, because each bystander assumes that someone else will do it"</em> (Baron &amp; Branscombe, 2012). This phenomenon is the primary cause of the <strong>bystander effect</strong>.</p>
+
+                        <h4>2. Inspiration: The Kitty Genovese Tragedy</h4>
+                        <p>Darley and Latané developed this concept after studying the tragic murder of Kitty Genovese in New York City. Although dozens of neighbors heard her screams from their apartment windows over an extended period, nobody intervened or immediately called the police. Rather than assuming big-city residents were cold-hearted, Darley and Latané realized that because everyone knew others were also watching, personal responsibility became divided among all witnesses.</p>
+
+                        <h4>3. Psychological Mechanisms: Why More Bystanders Reduce Helping</h4>
+                        <ul>
+                            <li><strong>Division of Personal Responsibility:</strong> When only one bystander is present, 100% of the moral responsibility rests on that person's shoulders. When many strangers are present, responsibility is diffused (spread thin), and each person thinks, <em>"Someone else more qualified will step in."</em></li>
+                            <li><strong>Pluralistic Ignorance &amp; Fear of Embarrassment:</strong> In ambiguous situations, strangers look at one another's calm expressions to decide if an emergency is real. Because everyone hides their concern to avoid looking foolish, each person mistakenly concludes that nothing serious is happening.</li>
+                            <li><strong>Lack of Communication:</strong> When bystanders are strangers who cannot see or talk to each other, they fail to coordinate a response. (In contrast, when bystanders belong to the same ingroup or communicate directly—like passengers on United Flight 93—helping increases).</li>
+                        </ul>
+
+                        <h4>4. Classic Experiment: Darley &amp; Latané (1968)</h4>
+                        <p>To test diffusion of responsibility, Darley and Latané (1968) placed male college students in separate booths to discuss personal problems over an intercom. During the session, one student (a pre-recorded voice) suffered an apparent epileptic seizure, choking and pleading for help. Participants were led to believe they were either:</p>
+                        <ul>
+                            <li><strong>Condition 1 (1 Bystander):</strong> The only person hearing the victim &rarr; <strong>85%</strong> left their booth to help.</li>
+                            <li><strong>Condition 2 (2 Bystanders):</strong> One of two witnesses &rarr; <strong>62%</strong> helped.</li>
+                            <li><strong>Condition 3 (5 Bystanders):</strong> One of five witnesses &rarr; Only <strong>31%</strong> helped, and they took much longer to respond.</li>
+                        </ul>
+
+                        <h4>5. Everyday Example</h4>
+                        <p>If an elderly passenger collapses on a crowded bus, dozens of passengers may watch passively assuming someone else will call an ambulance. If the same passenger collapses on an empty street with just one pedestrian nearby, that single witness almost always rushes to help immediately.</p>
+
+                        <div class="exam-conclusion">
+                            <strong>Conclusion:</strong> Diffusion of responsibility demonstrates that human inaction in crowds is rarely due to cruelty; rather, it is a powerful situational effect where the presence of other strangers weakens each individual's sense of personal obligation.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXAM QUESTION 4 -->
+                <div class="exam-card" id="exam-q4">
+                    <div class="exam-q-header">
+                        <div class="exam-q-title">Q4. Describe Latané and Darley's (1970) Five Crucial Steps in Deciding to Help in an emergency. Illustrate the model with a flowchart and example.</div>
+                        <span class="marks-badge">10 Marks • High Priority</span>
+                    </div>
+                    <div class="exam-body">
+                        <h4>1. Introduction</h4>
+                        <p>When an unexpected emergency occurs, helping is not a simple, single reflex. Social psychologists Bibb Latané and John Darley (1970) proposed that a bystander must make a sequence of <strong>five crucial decisions</strong> before offering assistance. Actual helping occurs <em>only</em> if the bystander passes all five steps positively; failing at any single step results in inaction.</p>
+
+                        <h4>2. Sequential Flowchart</h4>
+                        <p style="background: #f1f5f9; padding: 0.75rem; border-radius: 8px; font-weight: 700; text-align: center; border: 1px solid #cbd5e1;">
+                            [Step 1: Notice Unusual Event] &rarr; [Step 2: Interpret as Emergency] &rarr; [Step 3: Accept Responsibility] &rarr; [Step 4: Have Knowledge/Skills] &rarr; [Step 5: Decide to Actually Help] &rarr; PROSOCIAL ACTION
+                        </p>
+
+                        <h4>3. Detailed Explanation of the Five Steps (in Exact Order)</h4>
+                        <ol>
+                            <li><strong>Step #1: Notice that something unusual is happening:</strong>
+                                <p>Emergencies strike suddenly while people are busy, distracted, using mobile phones, or deep in thought. If a bystander fails to pay attention and notice the unusual cue (e.g., a scream or smoke), the helping process stops immediately.</p>
+                            </li>
+                            <li><strong>Step #2: Interpret the event as an emergency:</strong>
+                                <p>Even after noticing an event, cues are often ambiguous. To avoid the embarrassment of overreacting to a non-emergency, bystanders look at others' reactions. When everyone stays calm, <strong>pluralistic ignorance</strong> occurs—each person assumes nothing is wrong because no one else reacts. In Latané and Darley's (1968) smoke-filled room study, 75% of lone participants reported smoke, compared to only 38% when two passive strangers were present.</p>
+                            </li>
+                            <li><strong>Step #3: Accept responsibility for helping:</strong>
+                                <p>Once an event is recognized as an emergency, the bystander must decide whether it is their personal duty to act. If authority figures (police, doctors, lifeguards) are absent and many strangers are present, <strong>diffusion of responsibility</strong> leads individuals to assume someone else will take charge.</p>
+                            </li>
+                            <li><strong>Step #4: Decide that you have the knowledge or skills needed to help:</strong>
+                                <p>Even if a bystander accepts responsibility, they cannot intervene effectively without knowing what to do. While anyone can help a person who slipped on the floor, specialized crises (such as drowning or cardiac arrest) require swimming or medical skills—though calling emergency services is a skill almost everyone possesses.</p>
+                            </li>
+                            <li><strong>Step #5: Decide to actually help:</strong>
+                                <p>At the final step, the bystander performs <strong>"cognitive algebra,"</strong> weighing the emotional rewards of helping against potential personal costs—such as physical injury, legal trouble, embarrassment, or falling into a trap. Help occurs only when perceived benefits outweigh perceived costs.</p>
+                            </li>
+                        </ol>
+
+                        <h4>4. Continuous Example Connecting All Five Steps</h4>
+                        <p>Suppose you are walking past a campus pond: (1) You hear a loud splash and cry for help (<em>Step 1: Notice</em>); (2) You see a student struggling underwater rather than swimming playfully (<em>Step 2: Interpret as emergency</em>); (3) Seeing no security guard nearby, you realize you must act (<em>Step 3: Accept responsibility</em>); (4) You know how to swim and throw a life buoy (<em>Step 4: Knowledge/skills</em>); (5) Weighing wet clothes against saving a life, you jump in and pull the student out (<em>Step 5: Final decision to help</em>).</p>
+
+                        <div class="exam-conclusion">
+                            <strong>Conclusion:</strong> Latané and Darley's five-step model explains why emergencies often fail to trigger help: cognitive distractions, pluralistic ignorance, diffusion of responsibility, lack of skills, or high personal costs can block helping at any stage.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXAM QUESTION 5 -->
+                <div class="exam-card" id="exam-q5">
+                    <div class="exam-q-header">
+                        <div class="exam-q-title">Q5. Discuss the major situational and emotional factors that increase or decrease the tendency to help others.</div>
+                        <span class="marks-badge">10 Marks • Medium Priority</span>
+                    </div>
+                    <div class="exam-body">
+                        <h4>1. Introduction</h4>
+                        <p>Whether a person engages in <strong>prosocial behavior</strong> depends not only on internal motives and the number of bystanders, but also on external situational cues and emotional states. Social psychological research identifies several powerful factors that either promote or inhibit helping.</p>
+
+                        <h4>2. Factors That Increase Helping</h4>
+                        <ul>
+                            <li><strong>Similarity to the Victim:</strong> People are more willing to help strangers who are similar to themselves (in age, background, or experience) because similarity increases <em>empathic concern</em> (Hodges et al., 2010).</li>
+                            <li><strong>Lack of Victim Responsibility:</strong> We help more when we attribute the victim's need to uncontrollable misfortune rather than personal fault (Weiner, 1980)—for example, helping a mugging victim rather than someone who passed out from drinking.</li>
+                            <li><strong>Exposure to Prosocial Models &amp; Video Games:</strong> Seeing helpful models (e.g., drivers seeing another motorist being assisted; Bryan &amp; Test, 1967) or playing prosocial video games (Greitemeyer &amp; Osswald, 2010) primes prosocial thoughts and increases helping.</li>
+                            <li><strong>Expressions of Gratitude:</strong> When recipients say "Thank you," helpers experience enhanced <em>self-worth</em>, making them much more likely to help again (Grant &amp; Gino, 2010).</li>
+                            <li><strong>Positive Moods &amp; Feelings of Elevation:</strong> Pleasant moods (from comedy, gifts, or pleasant fragrances; Baron, 1990) and <em>feelings of elevation</em>—being inspired by witnessing kindness (Schnall et al., 2010)—strongly increase prosocial acts.</li>
+                        </ul>
+
+                        <h4>3. Factors That Reduce Helping</h4>
+                        <ul>
+                            <li><strong>Social Exclusion:</strong> Being rejected or excluded from a group depletes emotional resources and reduces empathy for others' suffering (Twenge et al., 2007).</li>
+                            <li><strong>Darkness and Anonymity:</strong> Darkness or wearing dark sunglasses creates feelings of anonymity, lowering concern for social approval and increasing selfish behavior (Zhong, Bohns, &amp; Gino, 2010).</li>
+                            <li><strong>Putting an Economic Value on Time:</strong> Professionals trained to bill by time (e.g., lawyers tracking billable hours) become less willing to volunteer unpaid time to help others (DeVoe &amp; Pfeffer, 2010).</li>
+                        </ul>
+
+                        <div class="exam-conclusion">
+                            <strong>Conclusion:</strong> Prosocial behavior flourishes in environments that foster connection, gratitude, positive mood, and prosocial modeling, while it declines under social rejection, anonymity, and strict economic calculation of time.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXAM QUESTION 6 -->
+                <div class="exam-card" id="exam-q6">
+                    <div class="exam-q-header">
+                        <div class="exam-q-title">Q6. What is Empathy? Explain its three components, types of perspective taking, and how empathy influences helping behavior.</div>
+                        <span class="marks-badge">10 Marks • High/Medium Priority</span>
+                    </div>
+                    <div class="exam-body">
+                        <h4>1. Definition of Empathy</h4>
+                        <p><strong>Empathy</strong> refers to <em>"emotional reactions that are focused on or oriented toward other people and include feelings of compassion, sympathy, and concern"</em> (Baron &amp; Branscombe, 2012). It serves as the most important personal foundation for prosocial behavior.</p>
+
+                        <h4>2. Three Distinct Components of Empathy</h4>
+                        <ul>
+                            <li><strong>Emotional Empathy (Affective Component):</strong> Sharing and vicariously experiencing the feelings and emotions of another person (e.g., feeling sad when seeing someone cry).</li>
+                            <li><strong>Empathic Accuracy (Cognitive Component):</strong> Accurately perceiving what another person is thinking and feeling—often called <em>"everyday mind-reading."</em> Gleason et al. (2009) showed that adolescents high in empathic accuracy enjoy better social relationships and social adjustment.</li>
+                            <li><strong>Empathic Concern:</strong> Feelings of genuine warmth, compassion, and concern for another person's well-being, which directly motivates altruistic helping.</li>
+                        </ul>
+
+                        <h4>3. Three Types of Perspective Taking (Batson et al., 1997)</h4>
+                        <p>Perspective taking ("putting yourself in someone else's shoes") takes three forms: (1) <strong>Imagine-other perspective</strong> (imagining how the victim perceives and feels the event &rarr; produces pure empathy and altruism); (2) <strong>Imagine-self perspective</strong> (imagining how you would feel in their place &rarr; mixes empathy with self-interest); and (3) <strong>Fantasy</strong> (feeling empathy for fictional characters in books or movies).</p>
+
+                        <h4>4. Empathy and Helping Across Group Boundaries</h4>
+                        <p>Batson et al. (1995) demonstrated that high empathy motivates people to take electric shocks for a similar victim. However, Stuermer et al. (2006) found that empathy stimulates helping much more strongly toward <em>ingroup</em> members than toward <em>outgroup</em> members.</p>
+
+                        <div class="exam-conclusion">
+                            <strong>Conclusion:</strong> Empathy—combining emotional sharing, cognitive accuracy, and compassionate concern—is a core driver of human altruism, though it operates most powerfully within shared social groups.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PART 4: EXAM REVISION SECTION -->
+            <section id="revision-section">
+                <div class="major-section-header">
+                    <h2>Part 4: Rapid Exam Revision Section</h2>
+                    <span class="slide-tag">Last-Minute Review Sheet</span>
+                </div>
+
+                <!-- A. All Important Definitions Table -->
+                <h3 style="margin: 1.25rem 0 0.5rem; color: var(--primary);">A. All Important Textbook &amp; Slide Definitions</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 28%;">Term</th>
+                                <th>Exact Definition (Slides &amp; Baron 13th Ed.)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Prosocial Behavior</strong></td>
+                                <td>Any action intended to help others (Slide 2); actions by individuals that help others with no immediate benefit to the helper (Baron, p. 290).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Empathy</strong></td>
+                                <td>Emotional reactions focused on or oriented toward other people, including feelings of compassion, sympathy, and concern (Baron, p. 291).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Empathy-Altruism Hypothesis</strong></td>
+                                <td>The suggestion that at least some prosocial acts are motivated solely by the desire to help someone in need (Batson et al., 1981).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Negative-State Relief Model</strong></td>
+                                <td>The proposal that prosocial behavior is motivated by the bystander's desire to reduce his or her own uncomfortable negative emotions or feelings (Cialdini et al., 1981).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Empathic Joy Hypothesis</strong></td>
+                                <td>The view that helpers respond to the needs of a victim because they want to accomplish something, and doing so is rewarding in and of itself (Smith et al., 1989).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Competitive Altruism</strong></td>
+                                <td>The view that people help others because doing so boosts their own social status and reputation, bringing long-term benefits (Hardy &amp; Van Vugt, 2006).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kin Selection Theory</strong></td>
+                                <td>The evolutionary theory that a key goal for organisms is getting their genes into the next generation by helping others who share their genes (Burnstein et al., 1994).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reciprocal Altruism Theory</strong></td>
+                                <td>The view that we help people unrelated to us because helping is usually reciprocated—if we help them, they help us later, increasing survival.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Defensive Helping</strong></td>
+                                <td>Help given to members of outgroups to reduce the threat they pose to the status or distinctiveness of one's own ingroup (Nadler et al., 2009).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Diffusion of Responsibility</strong></td>
+                                <td>A principle suggesting that the greater the number of witnesses to an emergency, the less likely victims are to receive help, because each bystander assumes someone else will do it (Darley &amp; Latané, 1968).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pluralistic Ignorance</strong></td>
+                                <td>The fact that because none of the bystanders respond to an emergency, no one knows for sure what is happening and each depends on the others to interpret the situation (Latané &amp; Darley, 1968).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Social Exclusion</strong></td>
+                                <td>Conditions in which individuals feel that they have been excluded from some social group (Twenge et al., 2007).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- B. Comparison Table of All Motives -->
+                <h3 style="margin: 1.5rem 0 0.5rem; color: var(--primary);">B. All Motives of Prosocial Behaviour — Comparison Table</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Motive / Theory</th>
+                                <th>Primary Goal of Helper</th>
+                                <th>Selfless or Self-Benefiting?</th>
+                                <th>Key Study / Researcher</th>
+                                <th>Simple Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Empathy-Altruism</strong></td>
+                                <td>Relieve the victim's suffering out of compassion.</td>
+                                <td>Purely selfless (altruistic).</td>
+                                <td>Batson et al. (1995) — Electric shock exchange.</td>
+                                <td>Taking painful shocks or risking safety to save a fellow student.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Negative-State Relief</strong></td>
+                                <td>Reduce helper's own bad mood or distress.</td>
+                                <td>Self-benefiting (mood repair).</td>
+                                <td>Cialdini, Baumann, &amp; Kenrick (1981).</td>
+                                <td>Donating to charity after failing an exam just to stop feeling sad.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Empathic Joy</strong></td>
+                                <td>Feel accomplishment by seeing victim's positive reaction.</td>
+                                <td>Self-rewarding (requires feedback).</td>
+                                <td>Smith, Keating, &amp; Stotland (1989) — Dropout advice.</td>
+                                <td>Giving a gift and watching the recipient smile gratefully.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Competitive Altruism</strong></td>
+                                <td>Gain high social status and reputation.</td>
+                                <td>Self-benefiting (public status).</td>
+                                <td>Hardy &amp; Van Vugt (2006) — 100 Pence game.</td>
+                                <td>Donating millions so a university names a stadium after you.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. Kin Selection (&amp; Reciprocal)</strong></td>
+                                <td>Pass shared genes to future generations (or gain returned help).</td>
+                                <td>Evolutionary genetic/survival benefit.</td>
+                                <td>Burnstein, Crandall, &amp; Kitayama (1994).</td>
+                                <td>Rescuing a young sibling before a stranger in a fire.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6. Defensive Helping</strong></td>
+                                <td>Lower an outgroup's threat to ingroup superiority.</td>
+                                <td>Ingroup-serving (defuses status threat).</td>
+                                <td>Nadler et al. (2009) — Rival school test scores.</td>
+                                <td>Giving patronizing help to a rival team to show they depend on you.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- C. Important Experiments & Researchers Table -->
+                <h3 style="margin: 1.5rem 0 0.5rem; color: var(--primary);">C. Key Experiments &amp; Researchers Summary</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Researchers &amp; Year</th>
+                                <th>Experiment / Paradigm</th>
+                                <th>Key Finding</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Batson &amp; Batson et al. (1995)</strong></td>
+                                <td>Observer watches similar vs. dissimilar student receive electric shocks.</td>
+                                <td>High empathy (similar victim) leads participants to take shocks for the victim.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Smith, Keating, &amp; Stotland (1989)</strong></td>
+                                <td>Advice to distressed female student with vs. without outcome feedback.</td>
+                                <td>Helping occurs only with both high empathy and expected feedback (empathic joy).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hardy &amp; Van Vugt (2006)</strong></td>
+                                <td>100 Pence public vs. private contribution game.</td>
+                                <td>Players donate much more when donations are publicly known (reputation).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Burnstein, Crandall, &amp; Kitayama (1994)</strong></td>
+                                <td>Hypothetical life-or-death emergency rescue choices.</td>
+                                <td>People prioritize close relatives and younger relatives over older/non-relatives.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Darley &amp; Latané (1968)</strong></td>
+                                <td>Intercom seizure emergency with 1, 2, or 5 bystanders.</td>
+                                <td>85% helped when alone vs. 62% (2 bystanders) vs. 31% (5 bystanders).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Latané &amp; Darley (1968)</strong></td>
+                                <td>Smoke-filled room questionnaire study (alone vs. 2 passive strangers).</td>
+                                <td>75% reported smoke alone vs. 38% in groups due to pluralistic ignorance.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Greitemeyer &amp; Osswald (2010)</strong></td>
+                                <td>Playing prosocial (Lemmings), neutral (Tetris), or aggressive video games.</td>
+                                <td>57% of prosocial gamers helped pick up spilled pencils vs. 33% neutral / 28% aggressive.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Grant &amp; Gino (2010)</strong></td>
+                                <td>Cover letter feedback with vs. without a "Thank you" note.</td>
+                                <td>Gratitude doubled repeat helping (55% vs. 25%) by boosting self-worth.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Schnall, Roper, &amp; Fessler (2010)</strong></td>
+                                <td>Watching elevating kindness video vs. comedy (mirth) vs. ocean control.</td>
+                                <td>Feelings of elevation nearly doubled time volunteered (41 mins vs. 23/19 mins).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Twenge et al. (2007)</strong></td>
+                                <td>Telling participants they will end up lonely later in life (social exclusion).</td>
+                                <td>Social exclusion reduces empathy and sharply lowers charitable donations.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Zhong, Bohns, &amp; Gino (2010)</strong></td>
+                                <td>Dark vs. bright room / wearing dark sunglasses task.</td>
+                                <td>Darkness/anonymity increases dishonesty and reduces prosocial sharing.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DeVoe &amp; Pfeffer (2010)</strong></td>
+                                <td>Law students before and after practicing hourly billing.</td>
+                                <td>Putting an economic value on time reduces willingness to volunteer.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- D. Short Questions & Answers -->
+                <h3 style="margin: 1.5rem 0 0.75rem; color: var(--primary);">D. Important Short Questions &amp; Answers (2–4 Marks)</h3>
+                <details class="qa-item" open>
+                    <summary>1. What is the difference between Empathy-Altruism and Negative-State Relief?</summary>
+                    <p>In <strong>Empathy-Altruism</strong>, the helper focuses on the <em>victim's</em> pain and helps unselfishly out of compassion. In <strong>Negative-State Relief</strong>, the helper focuses on their <em>own</em> bad mood or discomfort and helps in order to make themselves feel better.</p>
+                </details>
+                <details class="qa-item" open>
+                    <summary>2. What are the three components of empathy?</summary>
+                    <p>(1) <strong>Emotional empathy</strong> (sharing others' feelings), (2) <strong>Empathic accuracy</strong> (accurately understanding others' thoughts/feelings), and (3) <strong>Empathic concern</strong> (caring for another's well-being).</p>
+                </details>
+                <details class="qa-item" open>
+                    <summary>3. What is Pluralistic Ignorance?</summary>
+                    <p>Pluralistic ignorance occurs in ambiguous emergencies when none of the bystanders react; because everyone remains calm to avoid embarrassment, each bystander assumes nothing serious is happening and nobody helps.</p>
+                </details>
+                <details class="qa-item" open>
+                    <summary>4. Why does gratitude increase future helping?</summary>
+                    <p>According to Grant and Gino (2010), saying "Thank you" increases the helper's feelings of <strong>self-worth</strong> (feeling valued by others), which motivates them to help again.</p>
+                </details>
+                <details class="qa-item" open>
+                    <summary>5. How does Reciprocal Altruism complement Kin Selection Theory?</summary>
+                    <p>Kin selection explains why we help biological relatives (shared genes), while reciprocal altruism explains why we help unrelated strangers—because if we help them today, they are likely to help us in the future, increasing our own survival.</p>
+                </details>
+                <details class="qa-item" open>
+                    <summary>6. What is the difference between Autonomous and Controlled helping?</summary>
+                    <p><strong>Autonomous helping</strong> comes from internal, voluntary choice and boosts well-being for both helper and recipient. <strong>Controlled helping</strong> comes from external pressure or obligation and produces far less positive feelings.</p>
+                </details>
+
+                <!-- E. One-Page Quick Revision Sheet -->
+                <div class="box-definition" style="margin-top: 1.5rem; background: #f0f9ff; border-color: #0284c7;">
+                    <span class="box-definition-label" style="color: #0369a1;">⚡ FINAL 2-MINUTE QUICK REVISION SHEET</span>
+                    <p style="font-weight: 500; font-size: 0.92rem; line-height: 1.7;">
+                        • <strong>Prosocial Behaviour:</strong> Actions intended to help others with no immediate benefit to the helper.<br>
+                        • <strong>6 Motives:</strong> (1) <em>Empathy-Altruism</em> (pure concern; Batson 1995 shocks), (2) <em>Negative-State Relief</em> (stop feeling bad; Cialdini 1981), (3) <em>Empathic Joy</em> (accomplishment + feedback; Smith 1989), (4) <em>Competitive Altruism</em> (boost status/reputation; Hardy &amp; Van Vugt 2006), (5) <em>Kin Selection &amp; Reciprocal Altruism</em> (shared genes + future return; Burnstein 1994), (6) <em>Defensive Helping</em> (protect ingroup status from outgroup threat; Nadler 2009).<br>
+                        • <strong>Diffusion of Responsibility:</strong> More bystanders &rarr; less individual responsibility &rarr; less helping (Darley &amp; Latané 1968: 1 person = 85%, 2 = 62%, 5 = 31%).<br>
+                        • <strong>5 Steps to Help (Latané &amp; Darley 1970):</strong> (1) Notice &rarr; (2) Interpret as emergency (avoid pluralistic ignorance) &rarr; (3) Accept responsibility &rarr; (4) Have skills/knowledge &rarr; (5) Decide to act (cognitive algebra).<br>
+                        • <strong>Increases Helping:</strong> Similarity, innocent victim, prosocial models, prosocial video games, gratitude (self-worth), positive mood, elevation.<br>
+                        • <strong>Reduces Helping:</strong> Social exclusion, darkness/anonymity, economic valuation of time (billable hours).
+                    </p>
+                </div>
+            </section>
+
+            <!-- PART 5: FINAL SOURCE AUDIT -->
+            <section id="audit-section">
+                <div class="major-section-header">
+                    <h2>Part 5: Final Source Audit &amp; Coverage Verification</h2>
+                    <span class="slide-tag">100% Verified</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source Item</th>
+                                <th>Slide / Textbook Location</th>
+                                <th>Status in Note</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Chapter 7 Title &amp; 3 Objectives</td>
+                                <td>Main PDF Slide 1 | Baron p. 289</td>
+                                <td>✅ Covered in Topic 1 &amp; Navigation</td>
+                            </tr>
+                            <tr>
+                                <td>Definition of Prosocial Behaviour</td>
+                                <td>Main PDF Slide 2 | Baron p. 290</td>
+                                <td>✅ Covered in Topic 1 &amp; Exam Q1</td>
+                            </tr>
+                            <tr>
+                                <td>Empathy-Altruism, 3 Components &amp; Batson (1995) Shock Study</td>
+                                <td>Main PDF Slides 3–6 | Baron pp. 291–292, 307–309</td>
+                                <td>✅ Covered in Topics 2, 3, Exam Q2 &amp; Q6</td>
+                            </tr>
+                            <tr>
+                                <td>Negative-State Relief Model (Cialdini et al., 1981)</td>
+                                <td>Main PDF Slide 7 | Baron p. 293</td>
+                                <td>✅ Covered in Topic 4 &amp; Exam Q2</td>
+                            </tr>
+                            <tr>
+                                <td>Empathic Joy Hypothesis &amp; Smith et al. (1989) Study</td>
+                                <td>Main PDF Slides 8–9 | Baron p. 293</td>
+                                <td>✅ Covered in Topic 5 &amp; Exam Q2</td>
+                            </tr>
+                            <tr>
+                                <td>Three Views of Prosocial Behaviour Diagram</td>
+                                <td>Main PDF Slide 10 | Baron Fig. 9.3 (p. 294)</td>
+                                <td>✅ Recreated visually in Topic 6</td>
+                            </tr>
+                            <tr>
+                                <td>Competitive Altruism &amp; Hardy-Van Vugt (2006) Game</td>
+                                <td>Main PDF Slides 11–13 | Baron p. 294</td>
+                                <td>✅ Covered in Topic 7 &amp; Exam Q2</td>
+                            </tr>
+                            <tr>
+                                <td>Kin Selection, Reciprocal Altruism &amp; Burnstein et al. (1994)</td>
+                                <td>Main PDF Slide 14 | Baron p. 295</td>
+                                <td>✅ Covered in Topic 8 &amp; Exam Q2</td>
+                            </tr>
+                            <tr>
+                                <td>Defensive Helping &amp; Nadler et al. (2009)</td>
+                                <td>Main PDF Slide 15 | Baron p. 295</td>
+                                <td>✅ Covered in Topic 9 &amp; Exam Q2</td>
+                            </tr>
+                            <tr>
+                                <td>Diffusion of Responsibility &amp; Darley-Latané (1968)</td>
+                                <td>Main PDF Slide 16 | Baron pp. 296–298</td>
+                                <td>✅ Covered in Topic 10 &amp; Exam Q3</td>
+                            </tr>
+                            <tr>
+                                <td>Crucial Steps in Deciding to Help (Latané &amp; Darley, 1970)</td>
+                                <td>Main PDF Slide 17 | Baron pp. 298–301 (Fig. 9.8)</td>
+                                <td>✅ Covered in Topic 11 (with Flowchart) &amp; Exam Q4</td>
+                            </tr>
+                            <tr>
+                                <td>Situational/Emotional Factors, Effects of Being Helped &amp; Aggression Comparison</td>
+                                <td>Main PDF Slide 1 Obj. 3 &amp; Slide 18 Ref | Baron pp. 301–319</td>
+                                <td>✅ Covered in Topics 12, 13 &amp; Exam Q5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const TOTAL_TOPICS = 13;
+        const STORAGE_KEY = 'ch7_prosocial_progress_v1';
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        function closeSidebarMobile() {
+            if (window.innerWidth <= 960) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        }
+
+        function loadProgress() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                for (let i = 1; i <= TOTAL_TOPICS; i++) {
+                    if (saved[i]) {
+                        applyTopicState(i, true);
+                    }
+                }
+                updateProgressBar();
+            } catch (e) {
+                console.warn('Storage unavailable', e);
+            }
+        }
+
+        function syncTopicCheck(topicId, isChecked) {
+            applyTopicState(topicId, isChecked);
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                saved[topicId] = isChecked;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+            } catch (e) {
+                console.warn('Storage unavailable', e);
+            }
+            updateProgressBar();
+        }
+
+        function applyTopicState(topicId, isChecked) {
+            const listItem = document.querySelector(`.checklist-item[data-topic="${topicId}"]`);
+            if (listItem) {
+                const cb = listItem.querySelector('input[type="checkbox"]');
+                if (cb) cb.checked = isChecked;
+                listItem.classList.toggle('completed', isChecked);
+            }
+            const cardCb = document.querySelector(`input[data-card-check="${topicId}"]`);
+            if (cardCb) {
+                cardCb.checked = isChecked;
+            }
+        }
+
+        function updateProgressBar() {
+            let count = 0;
+            for (let i = 1; i <= TOTAL_TOPICS; i++) {
+                const cb = document.querySelector(`.checklist-item[data-topic="${i}"] input`);
+                if (cb && cb.checked) count++;
+            }
+            const pct = Math.round((count / TOTAL_TOPICS) * 100);
+            document.getElementById('progress-text').textContent = `${count} / ${TOTAL_TOPICS} Topics (${pct}%)`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function resetProgress() {
+            for (let i = 1; i <= TOTAL_TOPICS; i++) {
+                applyTopicState(i, false);
+            }
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            updateProgressBar();
+        }
+
+        function expandAllQA() {
+            document.querySelectorAll('details.qa-item').forEach(d => d.open = true);
+        }
+
+        window.addEventListener('DOMContentLoaded', loadProgress);
+    </script>
+</body>
+</html>
