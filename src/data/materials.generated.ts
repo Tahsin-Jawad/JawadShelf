@@ -205,7 +205,7 @@ export const generatedCourses: CourseData[] = [
         "type": "HTML",
         "extension": "html",
         "url": "/materials/CSE%20302/Others/final_exam_preparation.html",
-        "sizeInBytes": 124820
+        "sizeInBytes": 153796
       }
     ]
   },
@@ -428,6 +428,51 @@ export const generatedCourses: CourseData[] = [
         "sizeInBytes": 608973
       },
       {
+        "id": "5. Social Identity.pdf",
+        "title": "5. Social Identity",
+        "filename": "5. Social Identity.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/GEN%20209/Chapters/5.%20Social%20Identity.pdf",
+        "sizeInBytes": 1020408
+      },
+      {
+        "id": "6. Conformity and social influence.pdf",
+        "title": "6. Conformity And Social Influence",
+        "filename": "6. Conformity and social influence.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/GEN%20209/Chapters/6.%20Conformity%20and%20social%20influence.pdf",
+        "sizeInBytes": 899456
+      },
+      {
+        "id": "7. Prosocial Behaviour.pdf",
+        "title": "7. Prosocial Behaviour",
+        "filename": "7. Prosocial Behaviour.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/GEN%20209/Chapters/7.%20Prosocial%20Behaviour.pdf",
+        "sizeInBytes": 834575
+      },
+      {
+        "id": "8. Social Group Influences.pdf",
+        "title": "8. Social Group Influences",
+        "filename": "8. Social Group Influences.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/GEN%20209/Chapters/8.%20Social%20Group%20Influences.pdf",
+        "sizeInBytes": 608143
+      },
+      {
+        "id": "9. Aggression.pdf",
+        "title": "9. Aggression",
+        "filename": "9. Aggression.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/GEN%20209/Chapters/9.%20Aggression.pdf",
+        "sizeInBytes": 770169
+      },
+      {
         "id": "Ch1 Intro to Psy-4-7.pdf",
         "title": "Ch1 Intro To Psy 4 7",
         "filename": "Ch1 Intro to Psy-4-7.pdf",
@@ -462,6 +507,51 @@ export const generatedCourses: CourseData[] = [
         "extension": "pdf",
         "url": "/materials/GEN%20209/Chapters/Chapter4-social-psychology-13th-robert-baron.pdf",
         "sizeInBytes": 3405139
+      },
+      {
+        "id": "Chapter5-social-psychology-baron-2002.pdf",
+        "title": "Chapter5 Social Psychology Baron 2002",
+        "filename": "Chapter5-social-psychology-baron-2002.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/GEN%20209/Chapters/Chapter5-social-psychology-baron-2002.pdf",
+        "sizeInBytes": 24223992
+      },
+      {
+        "id": "Chapter6-social-psychology-13th-baron.pdf",
+        "title": "Chapter6 Social Psychology 13th Baron",
+        "filename": "Chapter6-social-psychology-13th-baron.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/GEN%20209/Chapters/Chapter6-social-psychology-13th-baron.pdf",
+        "sizeInBytes": 2727098
+      },
+      {
+        "id": "Chapter7-social-psychology-13th-robert-baron-318-349.pdf",
+        "title": "Chapter7 Social Psychology 13th Robert Baron 318 349",
+        "filename": "Chapter7-social-psychology-13th-robert-baron-318-349.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/GEN%20209/Chapters/Chapter7-social-psychology-13th-robert-baron-318-349.pdf",
+        "sizeInBytes": 2397394
+      },
+      {
+        "id": "Chapter8-social-psychology-10th-Myers.pdf",
+        "title": "Chapter8 Social Psychology 10th Myers",
+        "filename": "Chapter8-social-psychology-10th-Myers.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/GEN%20209/Chapters/Chapter8-social-psychology-10th-Myers.pdf",
+        "sizeInBytes": 2695853
+      },
+      {
+        "id": "Chapter9-social-psychology-10th-Myers.pdf",
+        "title": "Chapter9 Social Psychology 10th Myers",
+        "filename": "Chapter9-social-psychology-10th-Myers.pdf",
+        "type": "PDF",
+        "extension": "pdf",
+        "url": "/materials/GEN%20209/Chapters/Chapter9-social-psychology-10th-Myers.pdf",
+        "sizeInBytes": 1958995
       }
     ],
     "others": []

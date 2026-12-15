@@ -638,6 +638,9 @@
 
     <div class="nav-group-title">Part 4: Final Revision</div>
     <a href="#revision" class="nav-link" onclick="closeSidebar()"><span>Last-Minute Cheat Sheet</span><span class="nav-marks">★</span></a>
+
+    <div class="nav-group-title">Part 5: All PDF Questions</div>
+    <a href="#pdf-all" class="nav-link" onclick="closeSidebar()"><span>All PDF Practice &amp; Prev. Qs</span><span class="nav-marks">Full</span></a>
   </aside>
 
   <!-- Main Content -->
@@ -1771,149 +1774,566 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- PART 3: COMPLETE SOLUTIONS TO ALL FOUR MODEL PAPERS                   -->
+    <!-- PART 5: ALL PDF PRACTICE PROBLEMS, PREVIOUS QUESTIONS & SAMPLE Qs     -->
     <!-- ===================================================================== -->
-    <div class="part-divider">
-      <h2>PART 3: Complete Step-by-Step Solutions to All 4 Model Papers</h2>
+    <div class="part-divider" id="pdf-all">
+      <h2>PART 5: Complete Solutions to All PDF Practice Problems, Previous Questions &amp; Sample Questions</h2>
     </div>
 
-    <!-- SOLUTIONS FOR MODEL PAPER 1 -->
-    <section id="sol1" class="chapter-section">
+    <section class="chapter-section">
       <div class="chapter-header">
-        <h3>Complete Solutions — Model Question Paper 01</h3>
-        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="sol1"> Mark Paper 1 Reviewed</label>
+        <div>
+          <h3>Master Archive of All Questions from Lectures 6–11 PDFs</h3>
+          <span style="font-size:0.85rem; color:var(--text-muted);">Every Practice Problem, Previous Exam Question &amp; Sample Exercise solved step by step (including 8-Step Table-Based Normalization)</span>
+        </div>
+        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="pdfall"> Mark All PDF Qs Complete</label>
       </div>
+
+      <!-- ==================== LEC 6 PDF QUESTIONS ==================== -->
+      <div class="theory-card">
+        <h4>Lecture 6 PDF — Practice Problems (Pages 32–38) <span class="pdf-ref">6.Entity Relationship Diagram.pdf</span></h4>
+      </div>
+
       <details class="qa-item" open>
-        <summary><span>Paper 1 — Complete Solutions (Sets 1 to 6)</span><span class="q-marks">60 Marks</span></summary>
+        <summary>
+          <span>Lec 6 – Practice 1 (Page 32): Online Book Store Database (Books, Authors, Publishers, Warehouses, Customers, Shopping Baskets)</span>
+          <span class="q-marks">ER Diagram</span>
+        </summary>
         <div class="qa-body">
+          <div class="bangla-exp">
+            <h5>১. প্রশ্ন বিশ্লেষণ (Bangla-English):</h5>
+            <p><strong>Original Question:</strong> Construct an ER diagram for an online book store database: Books have unique ISBN, title, year, price. Authors have name, address (unique together), homepage URL. Publishers have unique name, address, phone, website URL. Warehouses have unique code, address, phone, and stock copies of books. Customers have unique email, name, address, phone, and own shopping baskets (unique basketID) containing books with quantities.</p>
+            <ul>
+              <li><strong>Entities &amp; PKs:</strong> <code>Book</code> (<u>isbn</u>), <code>Author</code> (<u>name</u>, <u>address</u>), <code>Publisher</code> (<u>name</u>), <code>Warehouse</code> (<u>code</u>), <code>Customer</code> (<u>email_id</u>), <code>Shopping_Basket</code> (<u>basketID</u>).</li>
+              <li><strong>Relationships:</strong> <code>written_by</code> (Book M:N Author), <code>published_by</code> (Book N:1 Publisher), <code>stocks</code> (Warehouse M:N Book, descriptive attr: <code>number_of_copies</code>), <code>owns</code> (Customer 1:N Shopping_Basket), <code>contains</code> (Shopping_Basket M:N Book, descriptive attr: <code>quantity</code>).</li>
+            </ul>
+          </div>
           <div class="english-ans">
-            <p><strong>Set 1 Schema:</strong> Author(<u>name, address</u>, homepage_url), Publisher(<u>name</u>, address, phone_number, website_url), Book(<u>isbn</u>, title, year, price, pub_name(FK)), Written_By(<u>isbn, author_name, author_address</u>), Warehouse(<u>code</u>, address, phone_number), Stocks(<u>warehouse_code, isbn</u>, number_of_copies), Customer(<u>email_id</u>, name, address, phone_number), Shopping_Basket(<u>basketID</u>, cust_email(FK)), Contains(<u>basketID, isbn</u>, quantity).</p>
-            <p><strong>Set 2:</strong> Candidate Keys = <code>{EC, EI, EA}</code>. Minimal Cover = <code>{A → C, C → D, C → I, EC → A, EC → B, EI → C}</code>. Normal Form = <strong>3NF</strong> (all attributes are prime). Proof: <code>A → C</code> ⇒ <code>AB → CB</code> (Augmentation) ⇒ <code>AB → C</code> (Decomposition); combined with <code>AB → E</code> (Union) ⇒ <code>AB → CE</code>.</p>
-            <p><strong>Set 3 Final 3NF:</strong> DEPARTMENT(<u>DeptCode</u>, DeptLocation), EMPLOYEE(<u>EmpID</u>, EmpName, DeptCode(FK)), PROJECT(<u>ProjectNo</u>, ProjectTitle), WORKS_ON(<u>EmpID</u>(FK), <u>ProjectNo</u>(FK), HoursWorked).</p>
-            <p><strong>Set 4(c) Serial Order:</strong> <strong><code>T2 → T1 → T3</code></strong>.</p>
-            <p><strong>Set 6 B+ Tree (n=4):</strong> Root: <code>[15, 25, 35]</code>; Leaves: <code>[5, 10] → [15, 20] → [25, 30] → [35, 40, 45]</code>.</p>
+            <h5>2. Complete Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>Strong Entities:</strong> <code>Book(<u>isbn</u>, title, year, price)</code>, <code>Author(<u>name, address</u>, homepage_url)</code>, <code>Publisher(<u>name</u>, address, phone_number, website_url)</code>, <code>Warehouse(<u>code</u>, address, phone_number)</code>, <code>Customer(<u>email_id</u>, name, address, phone_number)</code>, <code>Shopping_Basket(<u>basketID</u>)</code>.</li>
+              <li><strong>Relationships:</strong> <code>written_by</code> (M:N), <code>published_by</code> (N:1 from Book to Publisher), <code>stocks</code> (M:N with <code>number_of_copies</code>), <code>owns</code> (1:N from Customer to Shopping_Basket), <code>contains</code> (M:N with <code>quantity</code>).</li>
+            </ul>
           </div>
         </div>
       </details>
-    </section>
 
-    <!-- SOLUTIONS FOR MODEL PAPER 2 -->
-    <section id="sol2" class="chapter-section">
-      <div class="chapter-header">
-        <h3>Complete Solutions — Model Question Paper 02</h3>
-        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="sol2"> Mark Paper 2 Reviewed</label>
-      </div>
-      <details class="qa-item" open>
-        <summary><span>Paper 2 — Complete Solutions (Sets 1 to 6)</span><span class="q-marks">60 Marks</span></summary>
+      <details class="qa-item">
+        <summary>
+          <span>Lec 6 – Practice 2 (Page 33): Course Management System (Students, Courses, Faculty, Weak Entity Review, Advising)</span>
+          <span class="q-marks">ER Diagram</span>
+        </summary>
         <div class="qa-body">
           <div class="english-ans">
-            <p><strong>Set 1 Schema:</strong> Faculty(<u>employee_id</u>, room_no, name, contact_no, email, join_date), Student(<u>student_id</u>, name, date_of_birth, street_name, postal_code, city, advisor_emp_id(FK)), Course(<u>course_code</u>, trimester, course_name, course_content), Review(<u>review_id, employee_id(FK)</u>, review_details, datetime), Conducts(<u>course_code, employee_id</u>), Enrolls(<u>student_id, course_code</u>).</p>
-            <p><strong>Set 2:</strong> Candidate Key = <code>{P}</code>; Minimal Cover = <code>{P → S, P → R, S → Q, Q → T, R → U}</code>; Normal Form = <strong>2NF</strong> (violates 3NF due to transitive dependencies <code>Q → T, R → U, S → Q</code>).</p>
-            <p><strong>Set 3 Final 3NF:</strong> CUSTOMER(<u>CustID</u>, CustName, CustCity), ORDERS(<u>OrderID</u>, OrderDate, CustID(FK)), ITEM(<u>ItemID</u>, ItemName), ORDER_DETAILS(<u>OrderID</u>(FK), <u>ItemID</u>(FK), Qty).</p>
-            <p><strong>Set 4(c):</strong> Cycle <code>T1 ↔ T2</code> ⇒ <strong>Not Conflict Serializable</strong>.</p>
-            <p><strong>Set 6 B+ Tree (n=3):</strong> Root <code>[30]</code>; Internal <code>[20]</code>, <code>[40]</code>; Leaves <code>[10] → [20, 25] → [30, 35] → [40, 50]</code>.</p>
+            <h5>Complete Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>Faculty (Strong Entity):</strong> <u>employee_id</u>, room_no, name, <em>contact_no</em> (Multivalued – Double Oval), email, join_date, <em>length_of_employment</em> (Derived – Dashed Oval).</li>
+              <li><strong>Student (Strong Entity):</strong> <u>student_id</u>, name, date_of_birth, <em>age</em> (Derived), <em>address</em> (Composite: street_name, postal_code, city).</li>
+              <li><strong>Course (Strong Entity):</strong> <u>course_code</u>, trimester, course_name, course_content.</li>
+              <li><strong>Review (Weak Entity – Double Rectangle):</strong> <span class="partial-k">review_id</span> (Partial Key – dashed underline), review_details, datetime. Connected to <code>Faculty</code> via Identifying Relationship <code>has_review</code> (Double Diamond, 1:N, Total participation on Review).</li>
+              <li><strong>Relationships:</strong> <code>advises</code> (Faculty 1:N Student), <code>conducts</code> (Faculty M:N Course), <code>enrolls</code> (Student M:N Course).</li>
+            </ul>
           </div>
         </div>
       </details>
-    </section>
 
-    <!-- SOLUTIONS FOR MODEL PAPER 3 -->
-    <section id="sol3" class="chapter-section">
-      <div class="chapter-header">
-        <h3>Complete Solutions — Model Question Paper 03</h3>
-        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="sol3"> Mark Paper 3 Reviewed</label>
-      </div>
-      <details class="qa-item" open>
-        <summary><span>Paper 3 — Complete Solutions (Sets 1 to 6)</span><span class="q-marks">60 Marks</span></summary>
+      <details class="qa-item">
+        <summary>
+          <span>Lec 6 – Practice 3 (Page 35): Job Portal System (Users, Job Posts, Offices, Weak Entity Review, Recursive Referral)</span>
+          <span class="q-marks">ER Diagram</span>
+        </summary>
         <div class="qa-body">
           <div class="english-ans">
-            <p><strong>Set 1 Schema:</strong> Department(<u>number</u>, name, mgr_ssn(FK), mgr_start_date), Dept_Locations(<u>dept_number, location</u>), Employee(<u>ssn</u>, name, address, salary, gender, birth_date, dept_no(FK), super_ssn(FK)), Project(<u>number</u>, name, location, dept_no(FK)), Works_On(<u>emp_ssn, proj_no</u>, hours_per_week), Dependent(<u>emp_ssn, first_name</u>, gender, birth_date, relationship).</p>
-            <p><strong>Set 2:</strong> Candidate Keys = <code>{AB, BC}</code>; Both <code>BE → CD</code> and <code>DE → AC</code> are Valid; Normal Form = <strong>2NF</strong>.</p>
-            <p><strong>Set 3 Final 3NF:</strong> MEMBERSHIP(<u>MemberType</u>, MaxBookLimit), MEMBER(<u>MemberID</u>, MemberName, MemberType(FK)), BOOK(<u>BookISBN</u>, BookTitle), BORROW(<u>MemberID</u>(FK), <u>BookISBN</u>(FK), IssueDate).</p>
-            <p><strong>Set 4(c) Serial Order:</strong> <strong><code>T1 → T3 → T2</code></strong>.</p>
-            <p><strong>Set 6 B+ Tree (n=4):</strong> Root: <code>[24, 36, 48]</code>; Leaves: <code>[12, 18] → [24, 30] → [36, 42] → [48, 54, 60]</code>.</p>
+            <h5>Complete Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>User (Strong Entity):</strong> <u>email</u>, name, address, date_of_birth, <em>age</em> (Derived), job_position, job_experience, <em>educational_qualification</em> (Multivalued – Double Oval).</li>
+              <li><strong>Job_Post (Strong Entity):</strong> <u>post_id</u>, date, time, contents, no_of_viewers.</li>
+              <li><strong>Office (Strong Entity):</strong> <u>office_id</u>, name, address, contact_no.</li>
+              <li><strong>Review (Weak Entity):</strong> <span class="partial-k">review_id</span> (Partial Key), date, time, review_details; linked to <code>Office</code> via Identifying Relationship <code>has_review</code> (Double Diamond, 1:N).</li>
+              <li><strong>Relationships:</strong> <code>refers</code> (Recursive on User, 1:N), <code>posts</code> (User 1:N Job_Post), <code>interested_in</code> (User M:N Job_Post), <code>belongs_to</code> (User M:N Office with descriptive attribute <code>role</code>).</li>
+            </ul>
           </div>
         </div>
       </details>
-    </section>
 
-    <!-- SOLUTIONS FOR MODEL PAPER 4 -->
-    <section id="sol4" class="chapter-section">
-      <div class="chapter-header">
-        <h3>Complete Solutions — Model Question Paper 04</h3>
-        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="sol4"> Mark Paper 4 Reviewed</label>
-      </div>
-      <details class="qa-item" open>
-        <summary><span>Paper 4 — Complete Solutions (Sets 1 to 6)</span><span class="q-marks">60 Marks</span></summary>
+      <details class="qa-item">
+        <summary>
+          <span>Lec 6 – Practice 6 (Page 38): Company Database (Departments, Projects, Employees, Weak Entity Dependent)</span>
+          <span class="q-marks">ER Diagram</span>
+        </summary>
         <div class="qa-body">
           <div class="english-ans">
-            <p><strong>Set 1 Schema:</strong> User(<u>email</u>, name, address, date_of_birth, job_position, job_experience, recruiter_email(FK)), User_Qualifications(<u>user_email, qualification</u>), Job_Post(<u>post_id</u>, date, time, contents, no_of_viewers, recruiter_email(FK)), Interested_In(<u>seeker_email, post_id</u>), Office(<u>office_id</u>, name, address, contact_no), Belongs_To(<u>user_email, office_id</u>, role), Office_Review(<u>review_id, office_id</u>, date, time, review_details).</p>
-            <p><strong>Set 2:</strong> Candidate Key = <code>{BE}</code>; Minimal Cover = <code>{A → C, AB → D, AB → E, C → G, C → D, D → F, G → A}</code>.</p>
-            <p><strong>Set 3 Final 3NF:</strong> PASSENGER(<u>TicketNo</u>, PassengerName), AIRCRAFT(<u>AircraftID</u>, AircraftModel), FLIGHT(<u>FlightCode</u>, Route, AircraftID(FK)), BOOKING(<u>TicketNo</u>(FK), <u>FlightCode</u>(FK), SeatNo).</p>
-            <p><strong>Set 4(c) Serial Order:</strong> <strong><code>T3 → T1 → T2</code></strong>.</p>
-            <p><strong>Set 6 B+ Tree (n=4):</strong> Root: <code>[24, 32, 48]</code>; Leaves: <code>[8, 16, 20] → [24, 28] → [32, 40] → [48, 56]</code>.</p>
+            <h5>Complete Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>Department:</strong> <u>number</u>, <u>name</u> (Candidate Keys), <em>locations</em> (Multivalued – Double Oval), <em>number_of_employees</em> (Derived – Dashed Oval).</li>
+              <li><strong>Project:</strong> <u>number</u>, <u>name</u>, location.</li>
+              <li><strong>Employee:</strong> <u>ssn</u>, name, address, salary, gender, birth_date.</li>
+              <li><strong>Dependent (Weak Entity):</strong> <span class="partial-k">first_name</span> (Partial Key), gender, birth_date, relationship; linked to <code>Employee</code> via Identifying Relationship <code>dependents_of</code> (Double Diamond, 1:N, Total participation on Dependent).</li>
+              <li><strong>Relationships:</strong> <code>controls</code> (Department 1:N Project), <code>works_for</code> (Department 1:N Employee), <code>manages</code> (Department 1:1 Employee with <code>start_date</code>), <code>works_on</code> (Employee M:N Project with <code>hours_per_week</code>), <code>supervises</code> (Recursive on Employee, 1:N).</li>
+            </ul>
           </div>
         </div>
       </details>
-    </section>
 
-    <!-- ===================================================================== -->
-    <!-- PART 4: LAST-MINUTE REVISION CHEAT SHEET                              -->
-    <!-- ===================================================================== -->
-    <div class="part-divider">
-      <h2>PART 4: Last-Minute Exam Revision &amp; Cheat Sheet</h2>
-    </div>
-
-    <section id="revision" class="chapter-section">
-      <div class="chapter-header">
-        <h3>Ultimate Quick-Review Guide (Exam Hall Checklist)</h3>
-        <label class="topic-check"><input type="checkbox" class="study-cb" data-id="rev"> Mark Final Revision Done</label>
+      <!-- ==================== LEC 7 PDF QUESTIONS ==================== -->
+      <div class="theory-card">
+        <h4>Lecture 7 PDF — Practice Problems (Pages 15–19) <span class="pdf-ref">7.ERD to Schema.pdf</span></h4>
       </div>
 
-      <div class="blueprint-grid">
-        <div class="theory-card">
-          <h4>1. ER &amp; Schema Golden Rules</h4>
-          <ul>
-            <li><strong>Strong Entity:</strong> Single Rectangle (<u>PK</u>).</li>
-            <li><strong>Weak Entity:</strong> Double Rectangle (<span class="partial-k">Partial Key</span>) + Double Diamond + Double Line. Schema PK = <code>(Parent_PK + Partial_Key)</code>.</li>
-            <li><strong>Derived Attribute:</strong> Dashed Oval in ERD → <strong>Omitted</strong> in Schema.</li>
-            <li><strong>Multivalued Attribute:</strong> Double Oval in ERD → <strong>New Table</strong> <code>(<u>Parent_PK, Attr</u>)</code> in Schema.</li>
-            <li><strong>1:N Relationship:</strong> Put 1-side's PK as FK inside <strong>N-side</strong> table.</li>
-            <li><strong>M:N Relationship:</strong> Create <strong>New Table</strong> <code>(<u>PK1, PK2</u>, desc_attrs)</code>.</li>
-          </ul>
+      <details class="qa-item">
+        <summary>
+          <span>Lec 7 – Practice 3 (Page 17): Hospital / Doctor – Patient – Ward – Nurse ER Diagram to Relational Schema</span>
+          <span class="q-marks">Schema</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Complete Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>Doctor</strong> (<u>doctor_id</u>, name, specialization, phone)</li>
+              <li><strong>Ward</strong> (<u>ward_no</u>, ward_name, floor)</li>
+              <li><strong>Nurse</strong> (<u>nurse_id</u>, name, shift, ward_no <code>(FK -> Ward.ward_no)</code>)</li>
+              <li><strong>Patient</strong> (<u>patient_id</u>, name, age, gender, admission_date, ward_no <code>(FK -> Ward.ward_no)</code>)</li>
+              <li><strong>Treats</strong> (<u>doctor_id</u> <code>(FK -> Doctor.doctor_id)</code>, <u>patient_id</u> <code>(FK -> Patient.patient_id)</code>, diagnosis, prescription)</li>
+              <li><strong>Patient_Report</strong> (<u>patient_id</u> <code>(FK -> Patient.patient_id)</code>, <u>report_no</u>, test_type, result) <em>[Weak entity mapping]</em></li>
+            </ul>
+          </div>
         </div>
+      </details>
 
-        <div class="theory-card">
-          <h4>2. FD &amp; Normalization Rules</h4>
-          <ul>
-            <li><strong>Candidate Key Trick:</strong> Attributes missing from RHS of all FDs <strong>must</strong> be inside every Candidate Key.</li>
-            <li><strong>1NF:</strong> Atomic values only (no repeating groups).</li>
-            <li><strong>2NF:</strong> 1NF + No Partial Dependency (Non-prime cannot depend on proper subset of CK).</li>
-            <li><strong>3NF:</strong> 2NF + No Transitive Dependency (For <code>X → Y</code>, either <code>X</code> is Superkey OR <code>Y</code> is Prime).</li>
-          </ul>
+      <details class="qa-item">
+        <summary>
+          <span>Lec 7 – Practice 4 (Page 18): University Course Enrollment &amp; Prerequisite ER Diagram to Relational Schema</span>
+          <span class="q-marks">Schema</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Complete Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>Department</strong> (<u>dept_name</u>, building, budget)</li>
+              <li><strong>Instructor</strong> (<u>ID</u>, name, salary, dept_name <code>(FK -> Department.dept_name)</code>)</li>
+              <li><strong>Student</strong> (<u>ID</u>, name, tot_cred, dept_name <code>(FK -> Department.dept_name)</code>, advisor_ID <code>(FK -> Instructor.ID)</code>)</li>
+              <li><strong>Course</strong> (<u>course_id</u>, title, credits, dept_name <code>(FK -> Department.dept_name)</code>)</li>
+              <li><strong>Prereq</strong> (<u>course_id</u> <code>(FK -> Course.course_id)</code>, <u>prereq_id</u> <code>(FK -> Course.course_id)</code>) <em>[Recursive M:N mapping]</em></li>
+              <li><strong>Section</strong> (<u>course_id</u> <code>(FK -> Course.course_id)</code>, <u>sec_id</u>, <u>semester</u>, <u>year</u>, building, room_number, time_slot_id) <em>[Weak entity mapping]</em></li>
+              <li><strong>Takes</strong> (<u>ID</u> <code>(FK -> Student.ID)</code>, <u>course_id</u>, <u>sec_id</u>, <u>semester</u>, <u>year</u>, grade)</li>
+              <li><strong>Teaches</strong> (<u>ID</u> <code>(FK -> Instructor.ID)</code>, <u>course_id</u>, <u>sec_id</u>, <u>semester</u>, <u>year</u>)</li>
+            </ul>
+          </div>
         </div>
+      </details>
 
-        <div class="theory-card">
-          <h4>3. Transaction &amp; Precedence Graph</h4>
-          <ul>
-            <li><strong>ACID:</strong> <strong>A</strong>tomicity, <strong>C</strong>onsistency, <strong>I</strong>solation, <strong>D</strong>urability.</li>
-            <li><strong>Conflict Pairs (Diff Tx, Same Item):</strong> <code>R-W</code>, <code>W-R</code>, <code>W-W</code>. (<code>R-R</code> is NOT a conflict).</li>
-            <li><strong>Edge Direction:</strong> Earlier conflicting operation <code>T<sub>i</sub></code> → Later conflicting operation <code>T<sub>j</sub></code>.</li>
-            <li><strong>Result:</strong> Cycle = Not Serializable. No Cycle = Serializable → Write <strong>only</strong> Serial Order (e.g., <code>T2 → T1 → T3</code>).</li>
-          </ul>
-        </div>
-
-        <div class="theory-card">
-          <h4>4. Indexing &amp; B+ Tree</h4>
-          <ul>
-            <li><strong>Dense Index:</strong> Entry for every search key.</li>
-            <li><strong>Sparse Index:</strong> Entry for some keys (requires sorted file).</li>
-            <li><strong>B+ Tree Order <code>n</code>:</strong> Max keys = <code>n - 1</code>; Non-leaf children: <code>⌈n/2⌉</code> to <code>n</code>; Leaf keys: <code>⌈(n-1)/2⌉</code> to <code>n - 1</code>.</li>
-            <li><strong>Leaf Split:</strong> Copy middle key up to parent (stays in right leaf).</li>
-            <li><strong>Internal Split:</strong> Push middle key up (do NOT repeat in internal node).</li>
-          </ul>
-        </div>
+      <!-- ==================== LEC 8 PDF QUESTIONS ==================== -->
+      <div class="theory-card">
+        <h4>Lecture 8 PDF — All Practice Problems &amp; Previous Questions (Pages 25a–28) <span class="pdf-ref">8. Functional Dependency.pdf</span></h4>
       </div>
+
+      <details class="qa-item">
+        <summary>
+          <span>Lec 8 – Practice (Page 25a): Given R(A, B, C, D, E, G) and F = {AB → C, AC → B, AD → E, B → D, BC → A, E → G}. Prove whether AB → G is valid using Armstrong's Axioms.</span>
+          <span class="q-marks">FD Proof</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Complete Step-by-Step Proof (English):</h5>
+            <ol>
+              <li><code>AB → C</code> &nbsp;[Given]</li>
+              <li><code>B → D</code> &nbsp;[Given]</li>
+              <li><code>AB → AD</code> &nbsp;[Applying <strong>Augmentation Rule</strong> on (2) with A]</li>
+              <li><code>AD → E</code> &nbsp;[Given]</li>
+              <li><code>AB → E</code> &nbsp;[Applying <strong>Transitivity Rule</strong> on (3) and (4)]</li>
+              <li><code>E → G</code> &nbsp;[Given]</li>
+              <li><code>AB → G</code> &nbsp;[Applying <strong>Transitivity Rule</strong> on (5) and (6)] — <strong>Hence Valid.</strong></li>
+            </ol>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>Lec 8 – Practice (Page 26a): Find all Candidate Keys and Minimal Cover for R(A, B, C, D, E, F) with F = {AB → CD, BC → DE, EF → A, D → E, E → F}.</span>
+          <span class="q-marks">CK &amp; Min Cover</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Complete Step-by-Step Solution (English):</h5>
+            <p><strong>1. Candidate Keys:</strong><br>
+            • Attribute <code>B</code> never appears on the RHS of any FD ⇒ <code>B</code> must be in every Candidate Key.<br>
+            • <code>B⁺ = {B}</code> (not a superkey).<br>
+            • <code>AB⁺ = {A, B, C, D, E, F}</code> ⇒ <strong><code>AB</code></strong> is a Candidate Key.<br>
+            • <code>BC⁺ = {B, C, D, E, F, A}</code> ⇒ <strong><code>BC</code></strong> is a Candidate Key.<br>
+            • <code>BD⁺ = {B, D, E, F, A, C}</code> ⇒ <strong><code>BD</code></strong> is a Candidate Key.<br>
+            • <code>BE⁺ = {B, E, F, A, C, D}</code> ⇒ <strong><code>BE</code></strong> is a Candidate Key.<br>
+            • <code>BF⁺ = {B, F, A, C, D, E}</code> ⇒ <strong><code>BF</code></strong> is a Candidate Key.<br>
+            <strong>All Candidate Keys:</strong> <code>{AB, BC, BD, BE, BF}</code>.</p>
+            <p><strong>2. Minimal Cover:</strong><br>
+            • Split RHS: <code>{AB → C, AB → D, BC → D, BC → E, EF → A, D → E, E → F}</code><br>
+            • Remove Extraneous LHS: In <code>BC → D</code> and <code>BC → E</code>, <code>C</code> is extraneous? Check <code>B⁺ = {B}</code>, <code>C⁺ = {C}</code> (neither determines D or E). In <code>EF → A</code>, since <code>E → F</code>, <code>E⁺ = {E, F, A, ...}</code> contains A! Thus <code>F</code> is extraneous in <code>EF → A</code>, simplifying it to <code>E → A</code>.<br>
+            • Remove Redundant FDs: Now <code>E → A</code>, <code>AB → C</code>, <code>AB → D</code>, <code>BC → D</code>, <code>BC → E</code>, <code>D → E</code>, <code>E → F</code>. Notice <code>BC → E</code> is redundant because <code>BC → D</code> and <code>D → E</code> give <code>BC → E</code> by transitivity.<br>
+            <strong>Final Minimal Cover:</strong> <code>{AB → C, AB → D, BC → D, E → A, D → E, E → F}</code>.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>Lec 8 – Previous Question (Page 28): Given R(A, B, C, D, E, I) and F = {A → C, AB → C, C → DI, CD → I, EC → AB, EI → C}. Find Candidate Keys and Minimal Cover.</span>
+          <span class="q-marks">Prev. Exam Q</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Complete Step-by-Step Solution (English):</h5>
+            <p><strong>1. Candidate Keys:</strong><br>
+            • Attribute <code>E</code> is missing from the RHS of all FDs ⇒ <code>E</code> must be in every Candidate Key.<br>
+            • <code>EC⁺ = {E, C, D, I, A, B}</code> ⇒ <strong><code>EC</code></strong> is a Candidate Key.<br>
+            • <code>EI⁺ = {E, I, C, D, A, B}</code> ⇒ <strong><code>EI</code></strong> is a Candidate Key.<br>
+            • <code>EA⁺ = {E, A, C, D, I, B}</code> ⇒ <strong><code>EA</code></strong> is a Candidate Key.<br>
+            • <code>EB⁺ = {E, B}</code> (not a superkey); <code>ED⁺ = {E, D}</code> (not a superkey).<br>
+            <strong>All Candidate Keys:</strong> <code>{EC, EI, EA}</code>.</p>
+            <p><strong>2. Minimal Cover:</strong><br>
+            • Step 1 (Split RHS): <code>{A → C, AB → C, C → D, C → I, CD → I, EC → A, EC → B, EI → C}</code><br>
+            • Step 2 (Remove Extraneous LHS): In <code>AB → C</code>, <code>A → C</code> already holds ⇒ <code>B</code> is extraneous (gives <code>A → C</code>). In <code>CD → I</code>, <code>C → I</code> already holds ⇒ <code>D</code> is extraneous (gives <code>C → I</code>).<br>
+            • Step 3 (Remove Redundant FDs): None of <code>{A → C, C → D, C → I, EC → A, EC → B, EI → C}</code> can be derived from the others.<br>
+            <strong>Final Minimal Cover:</strong> <code>{A → C, C → D, C → I, EC → A, EC → B, EI → C}</code>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- ==================== LEC 9 PDF NORMALIZATION QUESTIONS (MANDATORY 8-STEP TABLE-BASED) ==================== -->
+      <div class="theory-card">
+        <h4>Lecture 9 PDF — All Normalization Practice &amp; Previous Questions (Mandatory 8-Step Table-Based Solutions) <span class="pdf-ref">9. Normalization.pdf (Pages 44–62)</span></h4>
+      </div>
+
+      <!-- Lec 9 Problem 1: R(A, B, C, D, E, F) (Page 48-56) -->
+      <details class="qa-item" open>
+        <summary>
+          <span>Lec 9 – Practice 1 (Pages 48–56): Normalize R(A, B, C, D, E, F) with F = {AB → C, C → D, C → E, E → F, F → A} up to 3NF (8-Step Table-Based Method)</span>
+          <span class="q-marks">8-Step Table</span>
+        </summary>
+        <div class="qa-body">
+          <div class="bangla-exp">
+            <h5>Step 1: Understand the Given Question</h5>
+            <ul>
+              <li><strong>Given Relation:</strong> <code>R(A, B, C, D, E, F)</code></li>
+              <li><strong>Given Functional Dependencies:</strong> <code>F = {AB → C, C → D, C → E, E → F, F → A}</code></li>
+              <li><strong>Requirement:</strong> Determine the Candidate Keys, identify the current Normal Form, and decompose <code>R</code> step by step into <strong>3NF</strong> using a sample data table.</li>
+            </ul>
+          </div>
+
+          <div class="english-ans">
+            <h5>Step 2: Create or Show the Original Table (Illustrative Sample Data)</h5>
+            <p>Since no data table was provided in the question, we construct an <strong>Illustrative Sample Data</strong> table strictly consistent with <code>F = {AB → C, C → D, C → E, E → F, F → A}</code>. Each row represents a valid tuple satisfying every dependency.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+                <tbody>
+                  <tr><td>a1</td><td>b1</td><td>c1</td><td>d1</td><td>e1</td><td>f1</td></tr>
+                  <tr><td>a1</td><td>b2</td><td>c2</td><td>d2</td><td>e2</td><td>f2</td></tr>
+                  <tr><td>a2</td><td>b1</td><td>c3</td><td>d3</td><td>e3</td><td>f3</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h5>Step 3: Find Candidate Keys</h5>
+            <ul>
+              <li>Attribute <code>B</code> never appears on the RHS of any FD ⇒ <code>B</code> must be in every Candidate Key.</li>
+              <li><code>B⁺ = {B}</code> (Not a superkey).</li>
+              <li><code>AB⁺ = {A, B, C, D, E, F}</code> (using <code>AB → C</code>, <code>C → DE</code>, <code>E → F</code>) ⇒ <strong><code>AB</code></strong> is minimal, hence a Candidate Key.</li>
+              <li>Since <code>F → A</code>, replacing <code>A</code> with <code>F</code> gives <code>FB⁺ = {F, B, A, C, D, E}</code> ⇒ <strong><code>FB</code></strong> is a Candidate Key.</li>
+              <li>Since <code>E → F</code>, replacing <code>F</code> with <code>E</code> gives <code>EB⁺ = {E, B, F, A, C, D}</code> ⇒ <strong><code>EB</code></strong> is a Candidate Key.</li>
+              <li>Since <code>C → E</code>, replacing <code>E</code> with <code>C</code> gives <code>CB⁺ = {C, B, D, E, F, A}</code> ⇒ <strong><code>CB</code></strong> is a Candidate Key.</li>
+              <li><strong>All Candidate Keys:</strong> <code>{AB, FB, EB, CB}</code>.</li>
+            </ul>
+
+            <h5>Step 4: Identify Prime and Non-Prime Attributes</h5>
+            <ul>
+              <li><strong>Prime Attributes:</strong> <code>{A, B, C, E, F}</code> (each belongs to at least one Candidate Key).</li>
+              <li><strong>Non-Prime Attributes:</strong> <code>{D}</code> (does not belong to any Candidate Key).</li>
+            </ul>
+
+            <h5>Step 5: Check 1NF</h5>
+            <p>All attributes in the table contain atomic (single) values with no repeating groups. Therefore, <code>R</code> satisfies <strong>1NF</strong>.</p>
+
+            <h5>Step 6: Check 2NF &amp; Decompose</h5>
+            <ul>
+              <li><strong>Violation Check:</strong> In <code>C → D</code>, the RHS attribute <code>D</code> is a <strong>Non-Prime Attribute</strong>, while the LHS <code>C</code> is a <strong>proper subset</strong> of Candidate Key <code>CB</code>. Thus, <code>C → D</code> is a <strong>Partial Dependency</strong>, violating 2NF.</li>
+              <li><strong>Decomposition into 2NF Tables:</strong> Remove the partially dependent attribute <code>D</code> into a separate relation <code>R2(<u>C</u>, D)</code> and keep <code>R1(<u>A, B</u>, C, E, F)</code>.</li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th colspan="5">R1 (<u>A, B</u>, C, E, F) — FK: C references R2(C)</th><th colspan="2">R2 (<u>C</u>, D)</th></tr>
+                <tr><th><u>A</u></th><th><u>B</u></th><th>C (FK)</th><th>E</th><th>F</th><th><u>C</u></th><th>D</th></tr></thead>
+                <tbody>
+                  <tr><td>a1</td><td>b1</td><td>c1</td><td>e1</td><td>f1</td><td>c1</td><td>d1</td></tr>
+                  <tr><td>a1</td><td>b2</td><td>c2</td><td>e2</td><td>f2</td><td>c2</td><td>d2</td></tr>
+                  <tr><td>a2</td><td>b1</td><td>c3</td><td>e3</td><td>f3</td><td>c3</td><td>d3</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h5>Step 7: Check 3NF</h5>
+            <ul>
+              <li>In <code>R2(<u>C</u>, D)</code>: Only FD is <code>C → D</code> where <code>C</code> is a Superkey ⇒ Satisfies 3NF.</li>
+              <li>In <code>R1(<u>A, B</u>, C, E, F)</code>: Candidate Keys are <code>{AB, FB, EB, CB}</code>. Every attribute in <code>R1</code> is a <strong>Prime Attribute</strong>! Hence, for every FD (<code>AB → C, C → E, E → F, F → A</code>), the RHS is a Prime Attribute. No transitive dependency on any non-prime attribute exists.</li>
+            </ul>
+
+            <h5>Step 8: Final Verification</h5>
+            <p>Both resulting relations <strong><code>R1(<u>A, B</u>, C, E, F)</code></strong> and <strong><code>R2(<u>C</u>, D)</code></strong> are in <strong>3NF</strong>, lossless-join, and dependency-preserving.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- Lec 9 Problem 2: R(A, B, C, D, E, F, G, H) (Page 58) -->
+      <details class="qa-item">
+        <summary>
+          <span>Lec 9 – Practice 2 (Page 58): Normalize R(A, B, C, D, E, F, G, H) with F = {A → B, ABCD → E, EF → G, EF → H, ACDF → EG} up to 3NF (8-Step Table-Based Method)</span>
+          <span class="q-marks">8-Step Table</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Step 1: Understand the Given Question</h5>
+            <p><strong>Relation:</strong> <code>R(A, B, C, D, E, F, G, H)</code><br>
+            <strong>FDs:</strong> <code>F = {A → B, ABCD → E, EF → G, EF → H, ACDF → EG}</code></p>
+
+            <h5>Step 2: Create Original Table (Illustrative Sample Data)</h5>
+            <p>Each row represents a tuple consistent with all given FDs (notice <code>A → B</code>, <code>ACD → E</code> since <code>A → B</code> makes <code>B</code> redundant in <code>ABCD → E</code>, and <code>EF → GH</code>).</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead>
+                <tbody>
+                  <tr><td>a1</td><td>b1</td><td>c1</td><td>d1</td><td>e1</td><td>f1</td><td>g1</td><td>h1</td></tr>
+                  <tr><td>a1</td><td>b1</td><td>c2</td><td>d1</td><td>e2</td><td>f1</td><td>g2</td><td>h2</td></tr>
+                  <tr><td>a2</td><td>b2</td><td>c1</td><td>d2</td><td>e1</td><td>f1</td><td>g1</td><td>h1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h5>Step 3: Find Candidate Keys</h5>
+            <ul>
+              <li>Attributes <code>A, C, D, F</code> never appear on the RHS of any FD ⇒ <code>{A, C, D, F}</code> must be inside every Candidate Key.</li>
+              <li>Compute <code>ACDF⁺</code>: Start with <code>{A, C, D, F}</code> → add <code>B</code> (via <code>A → B</code>) → add <code>E</code> (via <code>ABCD → E</code>) → add <code>G, H</code> (via <code>EF → G, EF → H</code>) = <code>{A, B, C, D, E, F, G, H}</code>.</li>
+              <li>No proper subset of <code>ACDF</code> determines all attributes. Thus, the unique <strong>Candidate Key = <code>{ACDF}</code></strong>.</li>
+            </ul>
+
+            <h5>Step 4: Identify Prime and Non-Prime Attributes</h5>
+            <ul>
+              <li><strong>Prime Attributes:</strong> <code>{A, C, D, F}</code></li>
+              <li><strong>Non-Prime Attributes:</strong> <code>{B, E, G, H}</code></li>
+            </ul>
+
+            <h5>Step 5: Check 1NF</h5>
+            <p>All cells contain atomic values; hence <code>R</code> is in <strong>1NF</strong>.</p>
+
+            <h5>Step 6: Check 2NF &amp; Decompose</h5>
+            <ul>
+              <li><strong>Partial Dependencies:</strong>
+                <ol>
+                  <li><code>A → B</code> (<code>B</code> is non-prime; <code>A ⊂ ACDF</code>)</li>
+                  <li><code>ACD → E</code> (derived from <code>A → B</code> and <code>ABCD → E</code>; <code>E</code> is non-prime; <code>ACD ⊂ ACDF</code>)</li>
+                </ol>
+              </li>
+              <li><strong>Decompose into 2NF Relations:</strong>
+                <ul>
+                  <li><code>R1(<u>A</u>, B)</code></li>
+                  <li><code>R2(<u>A, C, D</u>, E)</code></li>
+                  <li><code>R3(<u>A, C, D, F</u>, G, H)</code></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th colspan="2">R1 (<u>A</u>, B)</th><th colspan="4">R2 (<u>A, C, D</u>, E)</th><th colspan="6">R3 (<u>A, C, D, F</u>, G, H)</th></tr>
+                <tr><th><u>A</u></th><th>B</th><th><u>A</u></th><th><u>C</u></th><th><u>D</u></th><th>E</th><th><u>A</u></th><th><u>C</u></th><th><u>D</u></th><th><u>F</u></th><th>G</th><th>H</th></tr></thead>
+                <tbody>
+                  <tr><td>a1</td><td>b1</td><td>a1</td><td>c1</td><td>d1</td><td>e1</td><td>a1</td><td>c1</td><td>d1</td><td>f1</td><td>g1</td><td>h1</td></tr>
+                  <tr><td>a2</td><td>b2</td><td>a1</td><td>c2</td><td>d1</td><td>e2</td><td>a1</td><td>c2</td><td>d1</td><td>f1</td><td>g2</td><td>h2</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h5>Step 7: Check 3NF &amp; Decompose</h5>
+            <ul>
+              <li><code>R1(<u>A</u>, B)</code> and <code>R2(<u>A, C, D</u>, E)</code> have no transitive dependencies ⇒ Both are in <strong>3NF</strong>.</li>
+              <li>In <code>R3(<u>A, C, D, F</u>, G, H)</code>, since <code>ACD → E</code> holds in the schema, <code>ACDF → EF → G</code> and <code>ACDF → EF → H</code> create a <strong>Transitive Dependency</strong> (<code>ACDF → EF</code> and <code>EF → GH</code>, where <code>EF</code> is not a superkey and <code>G, H</code> are non-prime).</li>
+              <li><strong>Decompose <code>R3</code> into 3NF:</strong>
+                <ul>
+                  <li><code>R3_a(<u>E, F</u>, G, H)</code></li>
+                  <li><code>R3_b(<u>A, C, D, F</u>)</code> <em>(Retains the primary key of R to ensure lossless join)</em></li>
+                </ul>
+              </li>
+            </ul>
+
+            <h5>Step 8: Final Verification</h5>
+            <p>Final 3NF Relations: <strong><code>R1(<u>A</u>, B)</code></strong>, <strong><code>R2(<u>A, C, D</u>, E)</code></strong>, <strong><code>R3_a(<u>E, F</u>, G, H)</code></strong>, and <strong><code>R3_b(<u>A, C, D, F</u>)</code></strong>. Every determinant in every table is a superkey, so all relations satisfy <strong>3NF</strong>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- Lec 9 Problem 3: R(A, B, C, D, E, F, G, H, I, J) (Page 60) -->
+      <details class="qa-item">
+        <summary>
+          <span>Lec 9 – Practice 3 (Page 60): Normalize R(A, B, C, D, E, F, G, H, I, J) with F = {AB → C, A → DE, B → F, F → GH, D → IJ} up to 3NF (8-Step Table-Based Method)</span>
+          <span class="q-marks">8-Step Table</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Step 1: Understand the Given Question</h5>
+            <p><strong>Relation:</strong> <code>R(A, B, C, D, E, F, G, H, I, J)</code><br>
+            <strong>FDs:</strong> <code>F = {AB → C, A → DE, B → F, F → GH, D → IJ}</code></p>
+
+            <h5>Step 2: Create Original Table (Illustrative Sample Data)</h5>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr></thead>
+                <tbody>
+                  <tr><td>a1</td><td>b1</td><td>c1</td><td>d1</td><td>e1</td><td>f1</td><td>g1</td><td>h1</td><td>i1</td><td>j1</td></tr>
+                  <tr><td>a1</td><td>b2</td><td>c2</td><td>d1</td><td>e1</td><td>f2</td><td>g2</td><td>h2</td><td>i1</td><td>j1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h5>Step 3: Find Candidate Keys</h5>
+            <ul>
+              <li><code>A</code> and <code>B</code> never appear on the RHS ⇒ <code>AB</code> must be in every Candidate Key.</li>
+              <li><code>AB⁺ = {A, B, C, D, E, F, G, H, I, J}</code> ⇒ Unique <strong>Candidate Key = <code>{AB}</code></strong>.</li>
+            </ul>
+
+            <h5>Step 4: Identify Prime and Non-Prime Attributes</h5>
+            <ul>
+              <li><strong>Prime Attributes:</strong> <code>{A, B}</code></li>
+              <li><strong>Non-Prime Attributes:</strong> <code>{C, D, E, F, G, H, I, J}</code></li>
+            </ul>
+
+            <h5>Step 5: Check 1NF</h5>
+            <p>All values are atomic; <code>R</code> satisfies <strong>1NF</strong>.</p>
+
+            <h5>Step 6: Check 2NF &amp; Decompose</h5>
+            <ul>
+              <li><strong>Partial Dependencies:</strong> <code>A → DE</code> (and transitively <code>A → IJ</code>) and <code>B → F</code> (and transitively <code>B → GH</code>).</li>
+              <li><strong>Decompose into 2NF Relations:</strong>
+                <ul>
+                  <li><code>R1(<u>A, B</u>, C)</code></li>
+                  <li><code>R2(<u>A</u>, D, E, I, J)</code></li>
+                  <li><code>R3(<u>B</u>, F, G, H)</code></li>
+                </ul>
+              </li>
+            </ul>
+
+            <h5>Step 7: Check 3NF &amp; Decompose</h5>
+            <ul>
+              <li>In <code>R1(<u>A, B</u>, C)</code>: No transitive dependency ⇒ Satisfies <strong>3NF</strong>.</li>
+              <li>In <code>R2(<u>A</u>, D, E, I, J)</code>: Transitive dependency <code>A → D → IJ</code> violates 3NF. Decompose into <strong><code>R2_a(<u>A</u>, D, E)</code></strong> (<code>D</code> is FK) and <strong><code>R2_b(<u>D</u>, I, J)</code></strong>.</li>
+              <li>In <code>R3(<u>B</u>, F, G, H)</code>: Transitive dependency <code>B → F → GH</code> violates 3NF. Decompose into <strong><code>R3_a(<u>B</u>, F)</code></strong> (<code>F</code> is FK) and <strong><code>R3_b(<u>F</u>, G, H)</code></strong>.</li>
+            </ul>
+
+            <h5>Step 8: Final Verification</h5>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Final 3NF Relation</th><th>Attributes (<u>PK</u> &amp; FK)</th><th>Sample Row 1</th><th>Sample Row 2</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>R1</strong></td><td><u>A</u>, <u>B</u>, C</td><td>(a1, b1, c1)</td><td>(a1, b2, c2)</td></tr>
+                  <tr><td><strong>R2_a</strong></td><td><u>A</u>, D <code>(FK -> R2_b)</code>, E</td><td>(a1, d1, e1)</td><td>—</td></tr>
+                  <tr><td><strong>R2_b</strong></td><td><u>D</u>, I, J</td><td>(d1, i1, j1)</td><td>—</td></tr>
+                  <tr><td><strong>R3_a</strong></td><td><u>B</u>, F <code>(FK -> R3_b)</code></td><td>(b1, f1)</td><td>(b2, f2)</td></tr>
+                  <tr><td><strong>R3_b</strong></td><td><u>F</u>, G, H</td><td>(f1, g1, h1)</td><td>(f2, g2, h2)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Lec 9 Problem 4: Previous Question R(A, B, C, D, E, F) (Page 62) -->
+      <details class="qa-item">
+        <summary>
+          <span>Lec 9 – Previous Question (Page 62): Normalize R(A, B, C, D, E, F) with F = {A → C, C → D, B → E, E → F} up to 3NF (8-Step Table-Based Method)</span>
+          <span class="q-marks">Prev. Exam Q</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Step 1: Understand the Given Question</h5>
+            <p><strong>Relation:</strong> <code>R(A, B, C, D, E, F)</code> | <strong>FDs:</strong> <code>F = {A → C, C → D, B → E, E → F}</code></p>
+
+            <h5>Step 2: Create Original Table (Illustrative Sample Data)</h5>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+                <tbody>
+                  <tr><td>a1</td><td>b1</td><td>c1</td><td>d1</td><td>e1</td><td>f1</td></tr>
+                  <tr><td>a1</td><td>b2</td><td>c1</td><td>d1</td><td>e2</td><td>f2</td></tr>
+                  <tr><td>a2</td><td>b1</td><td>c2</td><td>d2</td><td>e1</td><td>f1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h5>Step 3 &amp; Step 4: Candidate Key &amp; Attribute Classification</h5>
+            <ul>
+              <li><code>AB⁺ = {A, B, C, D, E, F}</code> ⇒ Unique <strong>Candidate Key = <code>{AB}</code></strong>.</li>
+              <li><strong>Prime Attributes:</strong> <code>{A, B}</code> | <strong>Non-Prime Attributes:</strong> <code>{C, D, E, F}</code>.</li>
+            </ul>
+
+            <h5>Step 5 &amp; Step 6: 1NF to 2NF Decomposition</h5>
+            <p><code>R</code> is in 1NF. Partial dependencies <code>A → CD</code> and <code>B → EF</code> violate 2NF. Decompose into:<br>
+            • <code>R1(<u>A, B</u>)</code><br>
+            • <code>R2(<u>A</u>, C, D)</code><br>
+            • <code>R3(<u>B</u>, E, F)</code></p>
+
+            <h5>Step 7 &amp; Step 8: 2NF to 3NF Decomposition &amp; Final Verification</h5>
+            <ul>
+              <li>In <code>R2(<u>A</u>, C, D)</code>: Transitive dependency <code>A → C → D</code> violates 3NF ⇒ Split into <strong><code>R2_a(<u>A</u>, C)</code></strong> and <strong><code>R2_b(<u>C</u>, D)</code></strong>.</li>
+              <li>In <code>R3(<u>B</u>, E, F)</code>: Transitive dependency <code>B → E → F</code> violates 3NF ⇒ Split into <strong><code>R3_a(<u>B</u>, E)</code></strong> and <strong><code>R3_b(<u>E</u>, F)</code></strong>.</li>
+              <li><strong>Final 3NF Schema:</strong> <code>R1(<u>A, B</u>)</code>, <code>R2_a(<u>A</u>, C)</code>, <code>R2_b(<u>C</u>, D)</code>, <code>R3_a(<u>B</u>, E)</code>, <code>R3_b(<u>E</u>, F)</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- ==================== LEC 10 & LEC 11 PDF QUESTIONS ==================== -->
+      <div class="theory-card">
+        <h4>Lecture 10 &amp; Lecture 11 PDF — Remaining Practice &amp; Sample Questions <span class="pdf-ref">10_indexing.pdf &amp; 11_Transaction.pdf</span></h4>
+      </div>
+
+      <details class="qa-item">
+        <summary>
+          <span>Lec 10 – Sample Exercise (Page 19): Calculate Min/Max Children &amp; Keys for Non-Leaf and Leaf Nodes in a B+ Tree of Order n = 4 and n = 6.</span>
+          <span class="q-marks">B+ Tree Math</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Complete Exam-Style Answer (English):</h5>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Order (n)</th><th>Node Type</th><th>Min Children</th><th>Max Children</th><th>Min Keys</th><th>Max Keys</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>n = 4</strong></td><td>Non-Leaf (Internal)</td><td><code>⌈4/2⌉ = 2</code></td><td><code>4</code></td><td><code>2 - 1 = 1</code></td><td><code>4 - 1 = 3</code></td></tr>
+                  <tr><td><strong>n = 4</strong></td><td>Leaf Node</td><td>—</td><td>—</td><td><code>⌈(4-1)/2⌉ = 2</code></td><td><code>4 - 1 = 3</code></td></tr>
+                  <tr><td><strong>n = 6</strong></td><td>Non-Leaf (Internal)</td><td><code>⌈6/2⌉ = 3</code></td><td><code>6</code></td><td><code>3 - 1 = 2</code></td><td><code>6 - 1 = 5</code></td></tr>
+                  <tr><td><strong>n = 6</strong></td><td>Leaf Node</td><td>—</td><td>—</td><td><code>⌈(6-1)/2⌉ = 3</code></td><td><code>6 - 1 = 5</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa-item">
+        <summary>
+          <span>Lec 11 – Sample Schedules (Pages 17–21 &amp; 28–29): Test Conflict Serializability &amp; Serial Order for Schedules S1 (Serial), S2 (Interleaved Consistent), and S3 (Cyclic).</span>
+          <span class="q-marks">Transaction</span>
+        </summary>
+        <div class="qa-body">
+          <div class="english-ans">
+            <h5>Complete Exam-Style Answer (English):</h5>
+            <ul>
+              <li><strong>Schedule 1 &amp; 2 (Lec 11, Pages 17–18 – Serial Schedules):</strong> <code>T1</code> executes completely before <code>T2</code> (or <code>T2</code> before <code>T1</code>). Always consistent and trivially serializable (<code>T1 → T2</code> and <code>T2 → T1</code> respectively).</li>
+              <li><strong>Schedule 3 (Lec 11, Page 19 – Interleaved):</strong> <code>T1: R(A), W(A)</code> then <code>T2: R(A), W(A)</code> then <code>T1: R(B), W(B)</code> then <code>T2: R(B), W(B)</code>.
+                <br>• Conflicts on A: <code>T1: W(A)</code> before <code>T2: R(A)</code> ⇒ <code>T1 → T2</code>.
+                <br>• Conflicts on B: <code>T1: W(B)</code> before <code>T2: R(B)</code> ⇒ <code>T1 → T2</code>.
+                <br>• No cycle ⇒ <strong>Conflict Serializable</strong>. Serial Order: <strong><code>T1 → T2</code></strong>.</li>
+              <li><strong>Cyclic Example (Lec 11, Page 29):</strong> <code>T1: R(A)</code>, <code>T2: W(A)</code> (edge <code>T1 → T2</code>), followed by <code>T2: R(B)</code>, <code>T1: W(B)</code> (edge <code>T2 → T1</code>). Cycle <code>T1 ↔ T2</code> exists ⇒ <strong>Not Conflict Serializable</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
     </section>
 
   </main>
