@@ -536,6 +536,15 @@ export const generatedCourses: CourseData[] = [
         "extension": "html",
         "url": "/materials/GEN%20209/Others/chapter_9_aggression_complete_study_note.html",
         "sizeInBytes": 172064
+      },
+      {
+        "id": "Social_Psychology_Complete_Final_Exam_Preparation.html",
+        "title": "Social Psychology Complete Final Exam Preparation",
+        "filename": "Social_Psychology_Complete_Final_Exam_Preparation.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/GEN%20209/Others/Social_Psychology_Complete_Final_Exam_Preparation.html",
+        "sizeInBytes": 856680
       }
     ]
   }
