@@ -340,6 +340,69 @@ export const generatedCourses: CourseData[] = [
     "chapters": [],
     "others": [
       {
+        "id": "Chapter_5_claude.html",
+        "title": "Chapter 5 Claude",
+        "filename": "Chapter_5_claude.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/GEN%20203/Others/Chapter_5_claude.html",
+        "sizeInBytes": 37111
+      },
+      {
+        "id": "chapter_5_social_identity_study_guide.html",
+        "title": "Chapter 5 Social Identity Study Guide",
+        "filename": "chapter_5_social_identity_study_guide.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/GEN%20203/Others/chapter_5_social_identity_study_guide.html",
+        "sizeInBytes": 253739
+      },
+      {
+        "id": "chapter_6_conformity_and_social_influence_study_guide.html",
+        "title": "Chapter 6 Conformity And Social Influence Study Guide",
+        "filename": "chapter_6_conformity_and_social_influence_study_guide.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/GEN%20203/Others/chapter_6_conformity_and_social_influence_study_guide.html",
+        "sizeInBytes": 174348
+      },
+      {
+        "id": "Chapter_7_claude.html",
+        "title": "Chapter 7 Claude",
+        "filename": "Chapter_7_claude.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/GEN%20203/Others/Chapter_7_claude.html",
+        "sizeInBytes": 46736
+      },
+      {
+        "id": "chapter_7_prosocial_behaviour_complete_study_10_mark_exam_guide.html",
+        "title": "Chapter 7 Prosocial Behaviour Complete Study 10 Mark Exam Guide",
+        "filename": "chapter_7_prosocial_behaviour_complete_study_10_mark_exam_guide.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/GEN%20203/Others/chapter_7_prosocial_behaviour_complete_study_10_mark_exam_guide.html",
+        "sizeInBytes": 180977
+      },
+      {
+        "id": "chapter_8_social_group_influences_complete_university_study_guide.html",
+        "title": "Chapter 8 Social Group Influences Complete University Study Guide",
+        "filename": "chapter_8_social_group_influences_complete_university_study_guide.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/GEN%20203/Others/chapter_8_social_group_influences_complete_university_study_guide.html",
+        "sizeInBytes": 151108
+      },
+      {
+        "id": "chapter_9_aggression_complete_study_note.html",
+        "title": "Chapter 9 Aggression Complete Study Note",
+        "filename": "chapter_9_aggression_complete_study_note.html",
+        "type": "HTML",
+        "extension": "html",
+        "url": "/materials/GEN%20203/Others/chapter_9_aggression_complete_study_note.html",
+        "sizeInBytes": 172064
+      },
+      {
         "id": "climate_change_complete_study_notes_exam_bank.html",
         "title": "Climate Change Complete Study Notes Exam Bank",
         "filename": "climate_change_complete_study_notes_exam_bank.html",
